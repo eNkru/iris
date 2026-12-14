@@ -27,7 +27,7 @@ jobs:
 
       # Reads the pnpm version from `packageManager` in the root package.json
       # so CI cannot drift from the developer toolchain.
-      - uses: pnpm/action-setup@v4
+      - uses: pnpm/action-setup@v6
 
       - uses: actions/setup-node@v4
         with:
