@@ -1,0 +1,43 @@
+name: CI
+
+# Verification that ran only on developer machines until now: typecheck, lint
+# and the vitest suite. GitHub's default CodeQL setup covers scanning but says
+# nothing about whether the code compiles or the tests pass.
+on:
+  push:
+    branches: [main]
+  pull_request:
+  workflow_dispatch:
+
+# A newer push to the same branch makes the in-flight run obsolete.
+concurrency:
+  group: ${{ github.workflow }}-${{ github.ref }}
+  cancel-in-progress: true
+
+permissions:
+  contents: read
+
+jobs:
+  verify:
+    name: typecheck · lint · test
+    runs-on: ubuntu-latest
+    timeout-minutes: 15
+    steps:
+      - uses: actions/checkout@v4
+
+      # Reads the pnpm version from `packageManager` in the root package.json
+      # so CI cannot drift from the developer toolchain.
+      - uses: pnpm/action-setup@v4
+
+      - uses: actions/setup-node@v4
+        with:
+          node-version: 22
+          cache: pnpm
+
+      # `--frozen-lockfile` fails the build when the lockfile is out of sync
+      # with the manifests, which is the common "works on my machine" cause.
+      - run: pnpm install --frozen-lockfile
+
+      - run: pnpm -r typecheck
+      - run: pnpm -r lint
+      - run: pnpm test
