@@ -1,0 +1,23 @@
+version: 2
+
+# The repo has dependabot *alerts* but not security *updates* (and no config),
+# so advisories accumulated to 32 open alerts before anyone noticed. This adds
+# weekly version updates and keeps the noise reviewable:
+# - minor/patch bumps arrive as one grouped PR;
+# - majors stay individual, because each one needs a migration judgement call.
+# Security PRs are separate — enable "Dependabot security updates" in
+# Settings → Code security, which this file does not control.
+updates:
+  - package-ecosystem: npm
+    directory: /
+    schedule:
+      interval: weekly
+    open-pull-requests-limit: 5
+    groups:
+      minor-and-patch:
+        update-types: [minor, patch]
+
+  - package-ecosystem: github-actions
+    directory: /
+    schedule:
+      interval: weekly
