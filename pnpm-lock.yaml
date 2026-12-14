@@ -43,7 +43,7 @@ importers:
     dependencies:
       '@hono/node-server':
         specifier: ^2.1.12
-        version: 2.1.12(hono@4.13.26)
+        version: 2.1.12(hono@5.0.1)
       '@iris/api':
         specifier: workspace:*
         version: link:../../packages/api
@@ -78,8 +78,8 @@ importers:
         specifier: ^12.4.1
         version: 12.11.1
       hono:
-        specifier: ^4.13.26
-        version: 4.13.26
+        specifier: ^5.0.1
+        version: 5.0.1
       react:
         specifier: ^19.3.1
         version: 19.3.1
@@ -1830,9 +1830,9 @@ packages:
     resolution: {integrity: sha512-EykJT/Q1KjTWctppgIAgfSO0tKVuZUjhgMr17kqTumMl6Afv3EISleU7qZUzoXDFTAHTDC4NOoG/ZxU3EvlMPQ==}
     engines: {node: '>=8'}
 
-  hono@4.13.26:
-    resolution: {integrity: sha512-VHFrQfA69ha3J0bpxZ0P0GgoKVv6vMH6kmhYC5jmWfRrDt3z5GspR7UrCSyDAc63reI9VvsfdWvPUXjzNU3xYQ==}
-    engines: {node: '>=16.9.0'}
+  hono@5.0.1:
+    resolution: {integrity: sha512-siurwv4W+0FS3eK2HSrvq01HB3HPC4dQCKtjiKVArZfCFgZldKjAqjrSJwjGTFY3oDjOrholT29hcV/VzMiiWw==}
+    engines: {node: '>=22.12.0'}
 
   html-encoding-sniffer@6.0.0:
     resolution: {integrity: sha512-CV9TW3Y3f8/wT0BRFc1/KAVQ3TUHiXmaAb6VW9vtiMFf7SLoMd1PdAc4W3KFOFETBJUb90KatHqlsZMWV+R9Gg==}
@@ -3052,9 +3052,9 @@ snapshots:
     optionalDependencies:
       '@noble/hashes': 2.2.0
 
-  '@hono/node-server@2.1.12(hono@4.13.26)':
+  '@hono/node-server@2.1.12(hono@5.0.1)':
     dependencies:
-      hono: 4.13.26
+      hono: 5.0.1
 
   '@humanfs/core@0.19.2':
     dependencies:
@@ -4063,7 +4063,7 @@ snapshots:
 
   has-flag@4.0.0: {}
 
-  hono@4.13.26: {}
+  hono@5.0.1: {}
 
   html-encoding-sniffer@6.0.0(@noble/hashes@2.2.0):
     dependencies:
