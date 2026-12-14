@@ -20,16 +20,16 @@
     "@iris/database": "workspace:*",
     "@iris/prices": "workspace:*",
     "@iris/utils": "workspace:*",
-    "@orpc/client": "^1.0.0",
-    "@orpc/server": "^1.0.0",
-    "@orpc/zod": "^1.0.0",
-    "drizzle-orm": "^0.45.2",
+    "@orpc/client": "^1.17.3",
+    "@orpc/server": "^1.17.3",
+    "@orpc/zod": "^1.17.3",
+    "drizzle-orm": "^0.45.4",
     "zod": "^4.6.7"
   },
   "devDependencies": {
     "@types/node": "^22.0.0",
     "eslint": "^9.0.0",
     "typescript": "^5.6.0",
-    "typescript-eslint": "^8.0.0"
+    "typescript-eslint": "^8.75.0"
   }
 }
