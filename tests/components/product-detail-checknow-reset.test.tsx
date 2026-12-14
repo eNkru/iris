@@ -51,12 +51,27 @@ function makeQC() {
   return new QueryClient({ defaultOptions: { mutations: { retry: false } } });
 }
 
-/** Let real microtasks + the React Query setTimeout(0) scheduler flush. */
-async function settle() {
-  for (let i = 0; i < 10; i++) {
+/**
+ * Pump React + React Query's setTimeout(0) scheduler until the probe's effect
+ * count stops growing, or a deadline expires.
+ *
+ * A fixed number of ticks made this test flaky under parallel load: the buggy
+ * loop only exceeds the assertion threshold after enough scheduling turns, and
+ * a busy worker can starve those turns (observed as `effects === 10` instead of
+ * `> 10`). Polling for quiescence is deterministic — the fixed deps settle at 1
+ * run, the buggy deps keep incrementing until the deadline.
+ */
+async function settle(utils: ReturnType<typeof render>) {
+  let last = -1;
+  let stableTicks = 0;
+  const deadline = Date.now() + 2_000;
+  while (Date.now() < deadline && stableTicks < 3) {
     await act(async () => {
       await new Promise((r) => setTimeout(r, 5));
     });
+    const { effects } = counts(utils);
+    stableTicks = effects === last ? stableTicks + 1 : 0;
+    last = effects;
   }
 }
 
@@ -75,7 +90,7 @@ describe("ProductDetailPage check-now reset effect (regression for 8941ff0)", ()
         <Probe id="p-1" deps="fixed" />
       </QueryClientProvider>,
     );
-    await settle();
+    await settle(utils);
     const { renders, effects } = counts(utils);
     expect(effects).toBe(1);
     expect(renders).toBeLessThan(5);
@@ -89,7 +104,7 @@ describe("ProductDetailPage check-now reset effect (regression for 8941ff0)", ()
         <Probe id="p-1" deps="buggy" />
       </QueryClientProvider>,
     );
-    await settle();
+    await settle(utils);
     const { renders, effects } = counts(utils);
     expect(effects).toBeGreaterThan(10);
     expect(renders).toBeGreaterThan(10);

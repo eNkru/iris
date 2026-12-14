@@ -84,3 +84,31 @@ export function shouldAlert(
   }
   return { shouldAlert: false, direction: null };
 }
+
+/**
+ * The price at (or below) which the *next* fall alert would fire, starting
+ * from `currentPrice` — the inverse of `shouldAlert` for the "fall" direction.
+ *
+ * Used to draw a reference line on the price chart (detail page), so it must
+ * mirror `shouldAlert` exactly: `fallAbs` and `fallPct` are OR-ed there, so the
+ * easier trigger wins here — the highest of the candidate prices.
+ *
+ * Returns null when no fall threshold is configured (`null` rules or the
+ * default "alert on any change" carry no absolute price to draw) and when the
+ * derived price is not positive.
+ */
+export function fallAlertPrice(
+  currentPrice: number,
+  rules: AlertRules | null,
+): number | null {
+  if (!rules || !Number.isFinite(currentPrice) || currentPrice <= 0) return null;
+
+  const { fallAbs, fallPct } = rules;
+  const candidates: number[] = [];
+  if (fallAbs !== undefined) candidates.push(currentPrice - fallAbs);
+  if (fallPct !== undefined) candidates.push(currentPrice * (1 - fallPct / 100));
+  if (candidates.length === 0) return null;
+
+  const price = roundToCent(Math.max(...candidates));
+  return price > 0 ? price : null;
+}

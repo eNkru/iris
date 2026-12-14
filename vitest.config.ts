@@ -20,6 +20,10 @@ const sharedResolveAlias = {
   // More-specific aliases MUST come before the bare package alias so that
   // `@iris/database/drizzle/schema/sqlite` is not captured by the bare
   // `@iris/database` entry (longest-prefix match).
+  "@iris/prices/alert-rules": resolve(
+    __dirname,
+    "packages/prices/src/pipeline/alert-rules.ts",
+  ),
   "@iris/prices/pipeline": resolve(__dirname, "packages/prices/src/pipeline/index.ts"),
   "@iris/prices": resolve(__dirname, "packages/prices/src/index.ts"),
   "@iris/utils/format": resolve(__dirname, "packages/utils/src/lib/format.ts"),

@@ -1,4 +1,4 @@
-import { and, asc, eq } from "drizzle-orm";
+import { and, desc, eq } from "drizzle-orm";
 import { ORPCError } from "@orpc/server";
 import { db } from "@iris/database";
 import { priceReadings, products } from "@iris/database/drizzle/schema/sqlite";
@@ -31,17 +31,21 @@ export const getProduct = protectedProcedure
       throw new ORPCError("NOT_FOUND", { message: "Product not found" });
     }
 
-    const history = await db
+    // `limit` must trim the OLDEST readings, not the newest: ordered ascending
+    // it would return the first 1000 changes and silently drop everything
+    // recent, so a long-tracked product's chart would stop years in the past.
+    // Fetch newest-first, then reverse for the chart's ascending series.
+    const recent = await db
       .select()
       .from(priceReadings)
       .where(eq(priceReadings.productId, id))
-      .orderBy(asc(priceReadings.checkedAt), asc(priceReadings.id))
+      .orderBy(desc(priceReadings.checkedAt), desc(priceReadings.id))
       .limit(limit);
 
     return {
       success: true as const,
       reason: "Product fetched",
       product: toProductOutput(row),
-      history: history.map(toPriceReadingOutput),
+      history: recent.reverse().map(toPriceReadingOutput),
     };
   });

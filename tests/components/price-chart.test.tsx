@@ -27,6 +27,9 @@ vi.mock("../../apps/web/src/lib/i18n", () => ({
         "chart.all": "All",
         "chart.price": "Price",
         "chart.priceWithCurrency": "Price ({currency})",
+        "chart.allTimeLow": "all-time low {price}",
+        "chart.alertAt": "alert at {price}",
+        "chart.now": "now {price}",
       };
       const template = translations[key] ?? key;
       if (!vars) return template;
@@ -70,12 +73,30 @@ class ResizeObserverMock {
   disconnect() {}
 }
 
-function renderChart(historyValue: readonly unknown[] = history) {
+function renderChart(
+  historyValue: readonly unknown[] = history,
+  alertPrice: number | null = null,
+  fallbackPrice: number | null = null,
+  fallbackCheckedAt: Date | null = null,
+) {
   return render(
     <MemoryRouter>
-      <PriceChart history={historyValue as never} currency={null} />
+      <PriceChart
+        history={historyValue as never}
+        currency={null}
+        alertPrice={alertPrice}
+        fallbackPrice={fallbackPrice}
+        fallbackCheckedAt={fallbackCheckedAt}
+      />
     </MemoryRouter>,
   );
+}
+
+/** Day labels on the X axis, e.g. "Nov 22" — one per visible tick. */
+function dayTicks(container: HTMLElement): string[] {
+  return Array.from(container.querySelectorAll("svg text"))
+    .map((node) => node.textContent ?? "")
+    .filter((text) => /^[A-Z][a-z]{2} \d{1,2}$/.test(text));
 }
 
 describe("PriceChart", () => {
@@ -122,7 +143,78 @@ describe("PriceChart", () => {
     expect(tooltip).toHaveTextContent("Price");
   });
 
-  it("renders the empty state when there are no readings", () => {
+  it("marks the latest price with a \"now\" label", () => {
+    renderChart();
+
+    expect(screen.getByText("now 110.00")).toBeInTheDocument();
+  });
+
+  it("draws the all-time low as a reference line over the whole history", () => {
+    // Lowest reading is 100 (3 days ago) — not the first point of the visible
+    // range, and below the last price, so the line must come from history.
+    renderChart();
+
+    expect(screen.getByText("all-time low 100.00")).toBeInTheDocument();
+  });
+
+  it("draws an alert reference line when the product has a fall threshold", () => {
+    const { container } = renderChart(history, 95);
+
+    expect(screen.getByText("alert at 95.00")).toBeInTheDocument();
+    // Two dashed reference lines (all-time low + alert) on top of the series.
+    const dashed = container.querySelectorAll('svg line[stroke-dasharray="5 4"]');
+    expect(dashed).toHaveLength(2);
+  });
+
+  it("omits the alert line when no fall threshold is configured", () => {
+    renderChart(history, null);
+
+    expect(screen.queryByText(/^alert at/)).not.toBeInTheDocument();
+  });
+
+  it("includes the reference lines in the image label for screen readers", () => {
+    renderChart(history, 95);
+
+    const label = screen.getByRole("img").getAttribute("aria-label") ?? "";
+    expect(label).toContain("Daily price trend chart");
+    expect(label).toContain("all-time low 100.00");
+    expect(label).toContain("alert at 95.00");
+  });
+
+  it("carries the last known price into the selected window when it has not changed recently", () => {
+    const oldReading = reading(90, 249);
+    const { container } = renderChart([oldReading]);
+
+    // No reading fell within the default 30-day window, but the price is still
+    // known. The prior change point seeds a flat series across the window.
+    expect(container.querySelector("svg")).not.toBeNull();
+    expect(screen.getByText("now 249.00")).toBeInTheDocument();
+    expect(
+      screen.queryByText("No price changes in the selected period."),
+    ).not.toBeInTheDocument();
+  });
+
+  it("spans the whole window for a legacy row whose creation date is known", () => {
+    const created = new Date(Date.now() - 45 * MS_PER_DAY);
+    const { container } = renderChart([], null, 249, created);
+
+    // A point dated "now" alone would collapse the X axis to a single tick.
+    // Seeding at createdAt (the semantics of insert-on-change) spans the window.
+    expect(dayTicks(container).length).toBeGreaterThan(1);
+  });
+
+  it("shows the legacy current price when the product has no stored history", () => {
+    const { container } = renderChart([], null, 249);
+
+    expect(container.querySelector("svg")).not.toBeNull();
+    expect(screen.getByText("now 249.00")).toBeInTheDocument();
+    expect(screen.queryByText("all-time low 249.00")).toBeInTheDocument();
+    expect(
+      screen.queryByText("No price changes in the selected period."),
+    ).not.toBeInTheDocument();
+  });
+
+  it("renders the empty state when there are no readings or legacy current price", () => {
     render(
       <MemoryRouter>
         <PriceChart history={[]} currency={null} />

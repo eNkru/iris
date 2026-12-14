@@ -467,6 +467,26 @@ When showing "last checked" style freshness, render a relative value from `forma
 
 Relative times are client-side only — keep them inside `AuthGate`-gated (client-resolved) pages to avoid SSR/hydration mismatch.
 
+## Price Chart (hand-rolled SVG, change-point data)
+
+`price_readings` is a **change-point** series: a row is inserted only when the
+price changes (R9), so long stable periods have no rows at all. Never treat
+"no rows in the selected range" as "no data":
+
+- **Seed the window.** Keep the last reading *before* the range cutoff and
+  carry it forward, so a product whose price has not moved for months renders a
+  flat line instead of the empty state. Without this, the oldest and most
+  stable products are exactly the ones that look empty.
+- **Never trim the newest rows.** When applying a `limit` to history, order
+  newest-first and reverse afterwards (`products.get`). An ascending
+  `orderBy(asc) … limit(n)` silently drops every recent change.
+- **Legacy rows**: a product with a `currentPrice` but zero readings is one
+  that never changed price since tracking began — render a flat line seeded at
+  `createdAt` (`fallbackPrice` / `fallbackCheckedAt`), not "no history".
+- **Reference lines** (all-time low, next alert price, "now") must join the
+  Y-domain through `makeGeometry(data, width, referencePrices)` so they can
+  never be clipped, and carry their values in the SVG `aria-label`.
+
 ## Best Practices
 
 1. **Server First**: Default to Server Components

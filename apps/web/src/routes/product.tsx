@@ -3,6 +3,7 @@ import { Link, useParams } from "react-router";
 import { ORPCError } from "@orpc/client";
 import { useCheckNow, useProduct } from "../hooks/use-products";
 import { formatRelativeTime } from "@iris/utils/format";
+import { fallAlertPrice } from "@iris/prices/alert-rules";
 import { AppShell } from "../components/app-shell";
 import { AuthGate } from "../components/auth-gate";
 import { PriceChart } from "../components/price-chart";
@@ -83,6 +84,14 @@ export function ProductDetailPage() {
   }
 
   const { product, history } = data;
+
+  // Price at which the next drop alert fires, given the current price and the
+  // product's rules. null when only "alert on any change" is configured — there
+  // is no absolute price to draw in that case.
+  const alertPrice =
+    product.currentPrice === null
+      ? null
+      : fallAlertPrice(product.currentPrice, product.alertRules);
 
   return (
     <AuthGate>
@@ -218,7 +227,13 @@ export function ProductDetailPage() {
           <h2 className="mb-4 text-base font-semibold tracking-tight text-stone-900 dark:text-stone-100">
             {t("detail.priceHistory")}
           </h2>
-          <PriceChart history={history} currency={product.currency} />
+          <PriceChart
+            history={history}
+            currency={product.currency}
+            alertPrice={alertPrice}
+            fallbackPrice={product.currentPrice}
+            fallbackCheckedAt={product.createdAt}
+          />
         </Card>
 
         <Card>
