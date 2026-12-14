@@ -67,6 +67,10 @@ export default defineConfig({
         replacement: resolve(__dirname, "../../packages/database/src/index.ts"),
       },
       {
+        find: "@iris/prices/alert-rules",
+        replacement: resolve(__dirname, "../../packages/prices/src/pipeline/alert-rules.ts"),
+      },
+      {
         find: "@iris/prices/pipeline",
         replacement: resolve(__dirname, "../../packages/prices/src/pipeline/index.ts"),
       },

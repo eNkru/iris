@@ -18,6 +18,17 @@ const MS_PER_DAY = 24 * 60 * 60 * 1000;
 
 type DailyPoint = { checkedAt: Date; price: number };
 
+/** A horizontal reference line drawn over the series (low-water mark, alert trigger). */
+interface ReferenceLine {
+  value: number;
+  label: string;
+  /** Which end of the plot the label hugs (opposite ends keep labels apart). */
+  side: "start" | "end";
+  /** Label offset from its line in px; negative = above the line. */
+  dy: number;
+  color: string;
+}
+
 /**
  * Expand the compact change-point series into a continuous daily series.
  * The DB only stores a reading when the price changes (R9), so days with no
@@ -30,7 +41,7 @@ type DailyPoint = { checkedAt: Date; price: number };
  * before the first known reading).
  */
 function fillDailyGaps(
-  readings: ProductHistory,
+  readings: readonly Pick<DailyPoint, "checkedAt" | "price">[],
   cutoff: number | null,
 ): DailyPoint[] {
   if (readings.length === 0) return [];
@@ -129,8 +140,17 @@ interface ChartGeometry {
  * Compute every SVG coordinate from the (already gap-filled, daily) data.
  * A stepped area uses `stepAfter` semantics: each point extends horizontally
  * to the next X first, then vertically to the next Y.
+ *
+ * `referencePrices` (all-time low, alert trigger) join the Y-domain so their
+ * dashed lines are always inside the plot — they are the reason the reader can
+ * tell "is now good?" without hovering, so silently clipping one away would be
+ * worse than a slightly compressed series.
  */
-function makeGeometry(data: DailyPoint[], width: number): ChartGeometry {
+function makeGeometry(
+  data: DailyPoint[],
+  width: number,
+  referencePrices: readonly number[] = [],
+): ChartGeometry {
   const n = data.length;
   const innerW = Math.max(0, width - PADDING.left - PADDING.right);
   const innerH = CHART_HEIGHT - PADDING.top - PADDING.bottom;
@@ -154,8 +174,8 @@ function makeGeometry(data: DailyPoint[], width: number): ChartGeometry {
   if (!first) return empty;
 
   const prices = data.map((point) => point.price);
-  let min = Math.min(...prices);
-  let max = Math.max(...prices);
+  let min = Math.min(...prices, ...referencePrices);
+  let max = Math.max(...prices, ...referencePrices);
   if (min === max) {
     // Flat series (single price): keep the line visible mid-plot instead of
     // collapsing the Y-domain into a division by zero.
@@ -232,13 +252,35 @@ function useContainerWidth<T extends HTMLElement>() {
  * known price) and renders a dependency-free stepped area chart so flat
  * periods and change points are visually clear. `currency` (when known) is
  * shown in the tooltip and Y-axis ticks (R11/R9).
+ *
+ * When the product tracks mostly one flat price, the line alone answers
+ * "did it change?" but not "should I buy now?". Two dashed reference lines
+ * answer that: the all-time low and the price at which the next alert fires
+ * (`alertPrice`), plus a "now" marker on the latest reading.
  */
 export function PriceChart({
   history,
   currency,
+  alertPrice = null,
+  fallbackPrice = null,
+  fallbackCheckedAt = null,
 }: {
   history: ProductHistory;
   currency: string | null;
+  /** Current price for legacy rows created before history capture was enabled. */
+  fallbackPrice?: number | null;
+  /**
+   * When the fallback price was known, i.e. the product's `createdAt`: under
+   * insert-on-change (R9) "no readings" means "the price has not changed since
+   * tracking started", so the flat line legitimately spans creation → today.
+   */
+  fallbackCheckedAt?: Date | null;
+  /**
+   * Price at which the next price-drop alert would fire (derived from the
+   * product's alert rules by `fallAlertPrice`); null = no fall threshold is
+   * configured, so no alert reference line is drawn.
+   */
+  alertPrice?: number | null;
 }) {
   const { t } = useI18n();
   const [searchParams, setSearchParams] = useSearchParams();
@@ -257,22 +299,86 @@ export function PriceChart({
     { value: "all", label: t("chart.all") },
   ] as const;
 
+  // Older products may have currentPrice but no price_readings rows (created
+  // before the change-point history table/capture was enabled). Show the
+  // current known price as a single-point flat series instead of an empty chart.
+  const readings = useMemo<
+    readonly Pick<DailyPoint, "checkedAt" | "price">[]
+  >(
+    () =>
+      history.length === 0 && fallbackPrice !== null
+        ? [{ checkedAt: fallbackCheckedAt ?? new Date(), price: fallbackPrice }]
+        : history,
+    [history, fallbackPrice, fallbackCheckedAt],
+  );
+
   const data = useMemo(() => {
     if (range === "all") {
-      return fillDailyGaps(history, null);
+      return fillDailyGaps(readings, null);
     }
     const cutoff = Date.now() - (range === "7d" ? 7 : 30) * MS_PER_DAY;
-    const filtered = history.filter(
+
+    // History stores change points only (R9), not every poll. Keep the last
+    // reading before the window as a seed so a stable price still spans the
+    // selected range. Without it, products with no changes in the last 7/30d
+    // produce an empty chart even though their known price is valid.
+    let prior: (typeof readings)[number] | undefined;
+    for (const reading of readings) {
+      if (reading.checkedAt.getTime() >= cutoff) break;
+      prior = reading;
+    }
+    const inRange = readings.filter(
       (reading) => reading.checkedAt.getTime() >= cutoff,
     );
-    return fillDailyGaps(filtered, cutoff);
-  }, [history, range]);
+    const windowHistory = prior ? [prior, ...inRange] : inRange;
+    return fillDailyGaps(windowHistory, cutoff);
+  }, [readings, range]);
 
   const [containerRef, width] = useContainerWidth<HTMLDivElement>();
   const [hovered, setHovered] = useState<number | null>(null);
   const gradientId = useId().replace(/:/g, "");
 
-  const geometry = useMemo(() => makeGeometry(data, width), [data, width]);
+  // All-time low over the whole returned history (not just the selected
+  // range) — the "low-water mark" the current price is judged against.
+  const lowestPrice = useMemo(
+    () => (readings.length === 0 ? null : Math.min(...readings.map((r) => r.price))),
+    [readings],
+  );
+
+  const references = useMemo(() => {
+    const list: ReferenceLine[] = [];
+    if (lowestPrice !== null) {
+      list.push({
+        value: lowestPrice,
+        label: t("chart.allTimeLow", {
+          price: formatPrice(lowestPrice, currency),
+        }),
+        side: "start",
+        dy: 13,
+        color: "var(--text-muted)",
+      });
+    }
+    if (alertPrice !== null) {
+      list.push({
+        value: alertPrice,
+        label: t("chart.alertAt", { price: formatPrice(alertPrice, currency) }),
+        side: "end",
+        dy: -6,
+        color: "var(--accent-hover)",
+      });
+    }
+    return list;
+  }, [lowestPrice, alertPrice, currency, t]);
+
+  const geometry = useMemo(
+    () =>
+      makeGeometry(
+        data,
+        width,
+        references.map((reference) => reference.value),
+      ),
+    [data, width, references],
+  );
 
   if (data.length === 0) {
     return (
@@ -284,6 +390,14 @@ export function PriceChart({
   }
 
   const hoveredPoint = hovered === null ? null : (data[hovered] ?? null);
+  const latestPoint = data[data.length - 1] ?? null;
+
+  // The reference lines carry the "is now good?" answer, so they also have to
+  // reach screen readers — the SVG is a single `role="img"`, whose children
+  // are not announced on their own.
+  const ariaLabel = [t("chart.ariaLabel"), ...references.map((r) => r.label)].join(
+    ". ",
+  );
 
   const handleMouseMove = (event: ReactMouseEvent<SVGSVGElement>): void => {
     if (geometry.innerW <= 0) return;
@@ -312,7 +426,7 @@ export function PriceChart({
         ref={containerRef}
         className="relative h-72 w-full"
         role="img"
-        aria-label={t("chart.ariaLabel")}
+        aria-label={ariaLabel}
       >
         <svg
           width="100%"
@@ -350,6 +464,67 @@ export function PriceChart({
               stroke="var(--chart-line)"
               strokeWidth={2}
             />
+          ) : null}
+
+          {/* Reference lines: all-time low (label below the line, left) and the
+              next alert trigger (label above, right) — opposite corners so the
+              two labels never collide when both prices are close. */}
+          {references.map((reference) => {
+            const y = geometry.yAt(reference.value);
+            const labelY = Math.min(
+              Math.max(y + reference.dy, PADDING.top + 8),
+              PADDING.top + geometry.innerH - 2,
+            );
+            return (
+              <g key={`ref-${reference.label}`}>
+                <line
+                  x1={PADDING.left}
+                  x2={PADDING.left + geometry.innerW}
+                  y1={y}
+                  y2={y}
+                  stroke={reference.color}
+                  strokeWidth={1.25}
+                  strokeDasharray="5 4"
+                />
+                <text
+                  x={reference.side === "start" ? PADDING.left + 4 : PADDING.left + geometry.innerW}
+                  y={labelY}
+                  textAnchor={reference.side}
+                  fill={reference.color}
+                  fontSize={12}
+                >
+                  {reference.label}
+                </text>
+              </g>
+            );
+          })}
+
+          {/* "Now" marker on the latest point, so the right-hand end of the
+              series is readable without hovering. */}
+          {latestPoint ? (
+            <g>
+              <circle
+                cx={geometry.xAt(geometry.n - 1)}
+                cy={geometry.yAt(latestPoint.price)}
+                r={4.5}
+                fill="var(--surface)"
+                stroke="var(--chart-dot)"
+                strokeWidth={2.5}
+              />
+              <text
+                x={geometry.xAt(geometry.n - 1) - 8}
+                y={Math.max(
+                  geometry.yAt(latestPoint.price) - 10,
+                  PADDING.top + 10,
+                )}
+                textAnchor="end"
+                fill="var(--chart-dot)"
+                fontSize={12}
+                fontWeight={600}
+              >
+                {t("chart.now", { price: formatPrice(latestPoint.price, currency) })}
+              </text>
+            </g>
           ) : null}
 
           {/* Y-axis tick labels, right-aligned in the left padding. */}

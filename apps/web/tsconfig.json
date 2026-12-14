@@ -20,6 +20,7 @@
       "@iris/database/drizzle/queries": ["../../packages/database/src/drizzle/queries/index.ts"],
       "@iris/database/drizzle/client": ["../../packages/database/src/drizzle/client.ts"],
       "@iris/database": ["../../packages/database/src/index.ts"],
+      "@iris/prices/alert-rules": ["../../packages/prices/src/pipeline/alert-rules.ts"],
       "@iris/prices/pipeline": ["../../packages/prices/src/pipeline/index.ts"],
       "@iris/prices/scheduler": ["../../packages/prices/src/scheduler/scheduler.ts"],
       "@iris/prices/notifications": ["../../packages/prices/src/notifications/index.ts"],
