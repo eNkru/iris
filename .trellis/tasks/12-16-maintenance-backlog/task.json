@@ -1,0 +1,31 @@
+{
+  "id": "maintenance-backlog",
+  "name": "maintenance-backlog",
+  "title": "后续工程维护与发布加固",
+  "description": "Review-identified follow-up work: align esbuild override, enable GitHub automated security fixes, add container runtime smoke coverage, and make Argus acceptance tests runnable in CI or clearly documented.",
+  "status": "planning",
+  "dev_type": null,
+  "scope": null,
+  "package": null,
+  "priority": "P2",
+  "creator": "Howard Ju",
+  "assignee": "Howard Ju",
+  "createdAt": "2026-12-16",
+  "completedAt": null,
+  "branch": null,
+  "base_branch": "main",
+  "worktree_path": null,
+  "commit": null,
+  "pr_url": null,
+  "subtasks": [],
+  "children": [
+    "12-16-align-esbuild-override",
+    "12-16-enable-dependabot-security-fixes",
+    "12-16-docker-runtime-smoke-test",
+    "12-16-argus-acceptance-test-workflow"
+  ],
+  "parent": null,
+  "relatedFiles": [],
+  "notes": "",
+  "meta": {}
+}
