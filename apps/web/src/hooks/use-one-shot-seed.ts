@@ -13,7 +13,9 @@ export function useOneShotSeed<T>(data: T | undefined, seed: (data: T) => void):
   // Keep the latest seed callback without retriggering the effect when it is
   // an inline arrow (re-created every render).
   const seedRef = useRef(seed);
-  seedRef.current = seed;
+  useEffect(() => {
+    seedRef.current = seed;
+  });
 
   useEffect(() => {
     if (data !== undefined && !seededRef.current) {

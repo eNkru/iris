@@ -316,6 +316,10 @@ export function PriceChart({
     if (range === "all") {
       return fillDailyGaps(readings, null);
     }
+    // The chart window is anchored to the current time by design; reading the
+    // clock while building the memonised series keeps the "last 7/30 days"
+    // range honest without re-rendering just to refresh the cutoff.
+    // eslint-disable-next-line react-hooks/purity
     const cutoff = Date.now() - (range === "7d" ? 7 : 30) * MS_PER_DAY;
 
     // History stores change points only (R9), not every poll. Keep the last

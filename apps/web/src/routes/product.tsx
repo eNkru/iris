@@ -25,7 +25,10 @@ export function ProductDetailPage() {
   const id = params?.id ?? "";
   const { data, isLoading, isError, error } = useProduct(id);
   const checkNow = useCheckNow();
-  const [checkError, setCheckError] = useState<string | null>(null);
+  const [checkError, setCheckError] = useState<{
+    id: string;
+    message: string;
+  } | null>(null);
 
   // Reset stale mutation state when navigating between products so the
   // previous product's check-now result/banner doesn't render on the new one.
@@ -39,9 +42,12 @@ export function ProductDetailPage() {
   // stable React Query method, so calling it on an `id` change is sufficient.
   useEffect(() => {
     checkNow.reset();
-    setCheckError(null);
     // eslint-disable-next-line react-hooks/exhaustive-deps
   }, [id]);
+
+  // Scope the error banner to the product it came from, so navigating to a
+  // different product hides the previous product's failure without an effect.
+  const checkErrorMessage = checkError?.id === id ? checkError.message : null;
 
   if (isLoading) {
     return (
@@ -167,7 +173,11 @@ export function ProductDetailPage() {
                 checkNow.mutate(
                   { id: product.id },
                   {
-                    onError: () => setCheckError(t("detail.checkError")),
+                    onError: () =>
+                      setCheckError({
+                        id: product.id,
+                        message: t("detail.checkError"),
+                      }),
                   },
                 );
               }}
@@ -179,9 +189,9 @@ export function ProductDetailPage() {
                 t("detail.checkNow")
               )}
             </ButtonSecondary>
-            {checkError ? (
+            {checkErrorMessage ? (
               <div className="mt-2">
-                <ErrorBox message={checkError} />
+                <ErrorBox message={checkErrorMessage} />
               </div>
             ) : null}
             {checkNow.data?.check.status === "changed" ? (
