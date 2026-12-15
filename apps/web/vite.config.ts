@@ -24,79 +24,79 @@ export default defineConfig({
       // shorter prefix swallowing the subpath import.
       {
         find: "@iris/auth/client",
-        replacement: resolve(__dirname, "../../packages/auth/src/client.ts"),
+        replacement: resolve(import.meta.dirname, "../../packages/auth/src/client.ts"),
       },
       {
         find: "@iris/auth",
-        replacement: resolve(__dirname, "../../packages/auth/src/index.ts"),
+        replacement: resolve(import.meta.dirname, "../../packages/auth/src/index.ts"),
       },
       {
         find: "@iris/api/orpc/router",
-        replacement: resolve(__dirname, "../../packages/api/src/orpc/router.ts"),
+        replacement: resolve(import.meta.dirname, "../../packages/api/src/orpc/router.ts"),
       },
       {
         find: "@iris/api/orpc/procedures",
-        replacement: resolve(__dirname, "../../packages/api/src/orpc/procedures.ts"),
+        replacement: resolve(import.meta.dirname, "../../packages/api/src/orpc/procedures.ts"),
       },
       {
         find: "@iris/api",
-        replacement: resolve(__dirname, "../../packages/api/src/index.ts"),
+        replacement: resolve(import.meta.dirname, "../../packages/api/src/index.ts"),
       },
       {
         find: "@iris/database/drizzle/schema/auth",
-        replacement: resolve(__dirname, "../../packages/database/src/drizzle/schema/auth.ts"),
+        replacement: resolve(import.meta.dirname, "../../packages/database/src/drizzle/schema/auth.ts"),
       },
       {
         find: "@iris/database/drizzle/schema/sqlite",
-        replacement: resolve(__dirname, "../../packages/database/src/drizzle/schema/sqlite.ts"),
+        replacement: resolve(import.meta.dirname, "../../packages/database/src/drizzle/schema/sqlite.ts"),
       },
       {
         find: "@iris/database/drizzle/schema",
-        replacement: resolve(__dirname, "../../packages/database/src/drizzle/schema/index.ts"),
+        replacement: resolve(import.meta.dirname, "../../packages/database/src/drizzle/schema/index.ts"),
       },
       {
         find: "@iris/database/drizzle/queries",
-        replacement: resolve(__dirname, "../../packages/database/src/drizzle/queries/index.ts"),
+        replacement: resolve(import.meta.dirname, "../../packages/database/src/drizzle/queries/index.ts"),
       },
       {
         find: "@iris/database/drizzle/client",
-        replacement: resolve(__dirname, "../../packages/database/src/drizzle/client.ts"),
+        replacement: resolve(import.meta.dirname, "../../packages/database/src/drizzle/client.ts"),
       },
       {
         find: "@iris/database",
-        replacement: resolve(__dirname, "../../packages/database/src/index.ts"),
+        replacement: resolve(import.meta.dirname, "../../packages/database/src/index.ts"),
       },
       {
         find: "@iris/prices/alert-rules",
-        replacement: resolve(__dirname, "../../packages/prices/src/pipeline/alert-rules.ts"),
+        replacement: resolve(import.meta.dirname, "../../packages/prices/src/pipeline/alert-rules.ts"),
       },
       {
         find: "@iris/prices/pipeline",
-        replacement: resolve(__dirname, "../../packages/prices/src/pipeline/index.ts"),
+        replacement: resolve(import.meta.dirname, "../../packages/prices/src/pipeline/index.ts"),
       },
       {
         find: "@iris/prices/scheduler",
-        replacement: resolve(__dirname, "../../packages/prices/src/scheduler/scheduler.ts"),
+        replacement: resolve(import.meta.dirname, "../../packages/prices/src/scheduler/scheduler.ts"),
       },
       {
         find: "@iris/prices/notifications",
-        replacement: resolve(__dirname, "../../packages/prices/src/notifications/index.ts"),
+        replacement: resolve(import.meta.dirname, "../../packages/prices/src/notifications/index.ts"),
       },
       {
         find: "@iris/prices",
-        replacement: resolve(__dirname, "../../packages/prices/src/index.ts"),
+        replacement: resolve(import.meta.dirname, "../../packages/prices/src/index.ts"),
       },
       {
         find: "@iris/utils/enum-types",
-        replacement: resolve(__dirname, "../../packages/utils/src/lib/enum-types.ts"),
+        replacement: resolve(import.meta.dirname, "../../packages/utils/src/lib/enum-types.ts"),
       },
       {
         find: "@iris/utils/format",
-        replacement: resolve(__dirname, "../../packages/utils/src/lib/format.ts"),
+        replacement: resolve(import.meta.dirname, "../../packages/utils/src/lib/format.ts"),
       },
       {
         find: "@iris/utils",
-        replacement: resolve(__dirname, "../../packages/utils/src/index.ts"),
+        replacement: resolve(import.meta.dirname, "../../packages/utils/src/index.ts"),
       },
     ],
   },
