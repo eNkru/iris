@@ -12,7 +12,8 @@ import { resolve } from "node:path";
  *   Vite transforms the `.ts` sources natively.
  * - `server.proxy` forwards `/api` to the dev Hono server on :3001 so the
  *   single `pnpm dev` command runs Vite + tsx concurrently. The dev script
- *   passes `PORT=3001` to `tsx watch server.ts` so the two agree; production
+ *   passes `PORT=3001` to `node --watch --import tsx server.ts` (cross-env
+ *   keeps that shell-agnostic on Windows) so the two agree; production
  *   (`node dist-server/server.cjs`) keeps the default :3000.
  * - `build.outDir` is `dist`, served by the Hono production server.
  */
