@@ -53,6 +53,12 @@ docker compose up --build -d
 
 Then open <http://localhost:3000>. All application data is stored in the `iris-data` Docker volume.
 
+On a NAS (QNAP Container Station, Synology, older Docker < 25) `docker save` output is rejected as "Invalid File Format" — those only read the pre-Docker-25 archive layout. Build, then export a legacy tar:
+
+```bash
+scripts/export-legacy-tar.sh iris:2.0.0   # → ./iris-2.0.0-legacy.tar
+```
+
 ## Local development
 
 ```bash
