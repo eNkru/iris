@@ -483,9 +483,31 @@ price changes (R9), so long stable periods have no rows at all. Never treat
 - **Legacy rows**: a product with a `currentPrice` but zero readings is one
   that never changed price since tracking began — render a flat line seeded at
   `createdAt` (`fallbackPrice` / `fallbackCheckedAt`), not "no history".
-- **Reference lines** (all-time low, next alert price, "now") must join the
-  Y-domain through `makeGeometry(data, width, referencePrices)` so they can
-  never be clipped, and carry their values in the SVG `aria-label`.
+- **Reference lines** (all-time low, next alert price, "now") must be readable
+  without hovering and carry their values in the SVG `aria-label`.
+- **The all-time low is a point, not a threshold.** Only the alert price stays a
+  dashed line across the plot (it is a level the user configured, usually ahead
+  of the series). The low is marked where the price reached it — a ring plus an
+  in-place `all-time low $82.00 · Nov 5` label — and is **excluded from the
+  Y-domain**. Otherwise a low from outside the selected range stretches the axis
+  down to a price that is not plotted: a flat 100 line glued to the top border
+  over a huge empty fill.
+- **Every low state has a home.** Low inside the window → ring + label at the
+  drop (label right-aligned near the right edge, left-aligned near the start, so
+  it cannot run into the "now" label). Low older than the window → a `▼` tag on
+  the plot's bottom edge (the axis does not cover that price at all). Either
+  way a summary line under the chart states `now · all-time low · date · n%
+  above the low` — the one place the answer survives every range.
+- **Don't double-mark the low.** When the current price *is* the low, the "now"
+  dot and label would land on the low marker; the low marker then stands in for
+  both, and the summary reads "at the all-time low".
+- **Percent, not raw dy.** Round to whole percent at ≥10% and to one decimal
+  below, so a 0.4% gap does not print "at the all-time low".
+- **Guard the Y-domain against micro-moves.** A floor of ~4% of the price level
+  stops a 0.4% wobble (99.6 → 100) from being drawn as a full-height cliff, and
+  also replaces the old `±0.5` flat-series hack. Padding is asymmetric (6%
+  below, 12% above) so a price sitting at a new high is not glued to the top
+  border, where the "now" label had no room.
 
 ## Best Practices
 

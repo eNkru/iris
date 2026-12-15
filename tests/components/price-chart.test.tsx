@@ -27,7 +27,9 @@ vi.mock("../../apps/web/src/lib/i18n", () => ({
         "chart.all": "All",
         "chart.price": "Price",
         "chart.priceWithCurrency": "Price ({currency})",
-        "chart.allTimeLow": "all-time low {price}",
+        "chart.lowTag": "all-time low {price} · {date}",
+        "chart.aboveLow": "{percent} above the all-time low",
+        "chart.atLow": "at the all-time low",
         "chart.alertAt": "alert at {price}",
         "chart.now": "now {price}",
       };
@@ -149,21 +151,91 @@ describe("PriceChart", () => {
     expect(screen.getByText("now 110.00")).toBeInTheDocument();
   });
 
-  it("draws the all-time low as a reference line over the whole history", () => {
-    // Lowest reading is 100 (3 days ago) — not the first point of the visible
-    // range, and below the last price, so the line must come from history.
+  it("marks the all-time low at the point where the price reached it", () => {
+    // 120 for a week, a two-day dip to 100, back to 120, now 110: the low is a
+    // point on the line, not a level to draw across the whole plot.
+    const { container } = renderChart([
+      reading(8, 120),
+      reading(6, 100),
+      reading(4, 120),
+      reading(0, 110),
+    ]);
+
+    const ring = container.querySelector('svg circle[stroke="var(--text-muted)"]');
+    expect(ring).not.toBeNull();
+    // Drawn at the dip: on the lowest level of the series, and not pinned to
+    // the left edge of the plot.
+    const ringY = Number(ring?.getAttribute("cy"));
+    const series = container.querySelectorAll("svg path")[1];
+    const seriesYs = [...(series?.getAttribute("d") ?? "").matchAll(/[\d.]+ ([\d.]+)/g)].map(
+      (match) => Number(match[1]),
+    );
+    expect(ringY).toBeCloseTo(Math.max(...seriesYs), 1);
+    expect(Number(ring?.getAttribute("cx"))).toBeGreaterThan(96);
+    // No horizontal reference line for the low any more (only the alert gets one).
+    expect(container.querySelectorAll('svg line[stroke-dasharray="5 4"]')).toHaveLength(0);
+    // The label carries both the value and when it happened.
+    expect(screen.getByText(/^all-time low 100\.00 · /)).toBeInTheDocument();
+  });
+
+  it("does not stretch the Y-axis down to a low outside the selected range", () => {
+    // The 82 low is 60 days old, i.e. outside the default 30-day window, so the
+    // price visible in the window is flat at 249 and the axis must stay there.
+    const { container } = renderChart([
+      reading(90, 249),
+      reading(60, 82),
+      reading(58, 249),
+    ]);
+
+    expect(screen.queryByText("82.00")).not.toBeInTheDocument();
+    // The off-chart tag reports the level instead, with a chevron marker.
+    expect(container.querySelector('svg path[fill="var(--text-muted)"]')).not.toBeNull();
+    expect(screen.getByText(/^all-time low 82\.00 · /)).toBeInTheDocument();
+  });
+
+  it("reports the distance from the all-time low as text under the chart", () => {
     renderChart();
 
-    expect(screen.getByText("all-time low 100.00")).toBeInTheDocument();
+    // 110 now against a 100 low.
+    expect(screen.getByText(/10% above the all-time low/)).toBeInTheDocument();
+  });
+
+  it("drops the separate \"now\" label when the price is at its all-time low", () => {
+    const { container } = renderChart([reading(5, 120), reading(1, 100)]);
+
+    // The low marker sits on the latest price, so a second marker and label in
+    // the same corner would only collide with it.
+    const labels = [...container.querySelectorAll("svg text")].map(
+      (node) => node.textContent ?? "",
+    );
+    expect(labels.filter((text) => text.startsWith("now "))).toHaveLength(0);
+    expect(screen.getByText(/^all-time low 100\.00 · /)).toBeInTheDocument();
+    expect(screen.getByText(/at the all-time low/)).toBeInTheDocument();
+  });
+
+  it("does not stretch a sub-percent move across the whole plot", () => {
+    const { container } = renderChart([
+      reading(5, 100),
+      reading(4, 99.6),
+      reading(2, 100),
+    ]);
+
+    // Y-domain floor (4% of the price level): 100 → 99.6 must stay a small
+    // step, not a cliff that suggests a crash.
+    const series = container.querySelectorAll("svg path")[1];
+    const ys = [...(series?.getAttribute("d") ?? "").matchAll(/[\d.]+ ([\d.]+)/g)].map(
+      (match) => Number(match[1]),
+    );
+    expect(Math.max(...ys) - Math.min(...ys)).toBeLessThan(252 * 0.35);
   });
 
   it("draws an alert reference line when the product has a fall threshold", () => {
     const { container } = renderChart(history, 95);
 
     expect(screen.getByText("alert at 95.00")).toBeInTheDocument();
-    // Two dashed reference lines (all-time low + alert) on top of the series.
+    // One dashed reference line: the alert threshold. The low is a marker.
     const dashed = container.querySelectorAll('svg line[stroke-dasharray="5 4"]');
-    expect(dashed).toHaveLength(2);
+    expect(dashed).toHaveLength(1);
   });
 
   it("omits the alert line when no fall threshold is configured", () => {
@@ -179,6 +251,7 @@ describe("PriceChart", () => {
     expect(label).toContain("Daily price trend chart");
     expect(label).toContain("all-time low 100.00");
     expect(label).toContain("alert at 95.00");
+    expect(label).toContain("10% above the all-time low");
   });
 
   it("carries the last known price into the selected window when it has not changed recently", () => {
@@ -208,7 +281,8 @@ describe("PriceChart", () => {
 
     expect(container.querySelector("svg")).not.toBeNull();
     expect(screen.getByText("now 249.00")).toBeInTheDocument();
-    expect(screen.queryByText("all-time low 249.00")).toBeInTheDocument();
+    expect(screen.getByText(/^all-time low 249\.00 · /)).toBeInTheDocument();
+    expect(screen.getByText(/at the all-time low/)).toBeInTheDocument();
     expect(
       screen.queryByText("No price changes in the selected period."),
     ).not.toBeInTheDocument();

@@ -180,7 +180,9 @@ const en = {
   "chart.all": "All",
   "chart.price": "Price",
   "chart.priceWithCurrency": "Price ({currency})",
-  "chart.allTimeLow": "all-time low {price}",
+  "chart.lowTag": "all-time low {price} · {date}",
+  "chart.aboveLow": "{percent} above the all-time low",
+  "chart.atLow": "at the all-time low",
   "chart.alertAt": "alert at {price}",
   "chart.now": "now {price}",
 
@@ -417,7 +419,9 @@ const zh: Dictionary = {
   "chart.all": "全部",
   "chart.price": "价格",
   "chart.priceWithCurrency": "价格（{currency}）",
-  "chart.allTimeLow": "历史最低 {price}",
+  "chart.lowTag": "历史最低 {price} · {date}",
+  "chart.aboveLow": "高于历史最低 {percent}",
+  "chart.atLow": "正处于历史最低",
   "chart.alertAt": "提醒价 {price}",
   "chart.now": "当前 {price}",
 
