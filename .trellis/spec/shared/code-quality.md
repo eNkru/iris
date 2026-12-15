@@ -241,16 +241,35 @@ function processOrder(order: Order) {
 ## Lint and Type Check Before Commit
 
 ```bash
-# MUST pass before every commit
+# MUST pass before every commit (root scripts; each one runs across all packages)
+pnpm typecheck
 pnpm lint
-pnpm type-check
+pnpm test
 
 # Production build check (catches additional issues)
 pnpm build
 
 # Or combined
-pnpm lint && pnpm type-check && pnpm build
+pnpm typecheck && pnpm lint && pnpm test && pnpm build
 ```
+
+---
+
+## Cross-Platform npm Scripts
+
+Scripts in `package.json` must run on Windows too — contributors run them from
+PowerShell or `cmd.exe`, where `concurrently` spawns each command through
+`cmd.exe` rather than a POSIX shell.
+
+| Don't | Do |
+| ----- | -- |
+| `PORT=3001 node server.ts` (POSIX env assignment → `'PORT' is not recognized`) | `cross-env PORT=3001 node server.ts` |
+| `rm -rf dist` / `cp a b` / `NODE_ENV=x cmd` | `rimraf dist`, or a Node script (`node -e "..."`) |
+| `tsx watch server.ts` under `concurrently` on Windows (the watcher never starts) | `node --watch --import tsx server.ts` |
+
+Verify with `cmd /c "pnpm dev"`, not just from Git Bash — MSYS shells hide the
+breakage. Two processes are involved here: Vite on :5173 and the Hono server on
+:3001 (Vite proxies `/api` to it).
 
 ---
 
