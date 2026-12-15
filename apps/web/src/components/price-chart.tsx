@@ -18,7 +18,7 @@ const MS_PER_DAY = 24 * 60 * 60 * 1000;
 
 type DailyPoint = { checkedAt: Date; price: number };
 
-/** A horizontal reference line drawn over the series (low-water mark, alert trigger). */
+/** A horizontal reference line drawn over the series (the alert trigger). */
 interface ReferenceLine {
   value: number;
   label: string;
@@ -141,10 +141,16 @@ interface ChartGeometry {
  * A stepped area uses `stepAfter` semantics: each point extends horizontally
  * to the next X first, then vertically to the next Y.
  *
- * `referencePrices` (all-time low, alert trigger) join the Y-domain so their
- * dashed lines are always inside the plot — they are the reason the reader can
- * tell "is now good?" without hovering, so silently clipping one away would be
- * worse than a slightly compressed series.
+ * `referencePrices` (the alert trigger) join the Y-domain so their dashed lines
+ * are always inside the plot — they are the reason the reader can tell "is now
+ * good?" without hovering, so silently clipping one away would be worse than a
+ * slightly compressed series. The all-time low is deliberately *not* passed in:
+ * it may predate the range, and forcing it into the domain flattens the visible
+ * series against one edge.
+ *
+ * The domain then gets a floor of ~4% of the price level (so micro-moves are
+ * not blown up into full-height swings) and asymmetric padding, heavier above
+ * the maximum (so a series sitting at its high is not glued to the top border).
  */
 function makeGeometry(
   data: DailyPoint[],
@@ -176,16 +182,27 @@ function makeGeometry(
   const prices = data.map((point) => point.price);
   let min = Math.min(...prices, ...referencePrices);
   let max = Math.max(...prices, ...referencePrices);
-  if (min === max) {
-    // Flat series (single price): keep the line visible mid-plot instead of
-    // collapsing the Y-domain into a division by zero.
+
+  // Y-domain floor: at least ~4% of the price level. A flat series would
+  // otherwise divide by zero, and a 0.4% wobble (99.6 → 100) would stretch
+  // across the whole plot and read as a crash.
+  let span = max - min;
+  const floor = Math.abs((min + max) / 2) * 0.04;
+  if (span < floor) {
+    const grow = (floor - span) / 2;
+    min -= grow;
+    max += grow;
+  } else if (span === 0) {
     min -= 0.5;
     max += 0.5;
-  } else {
-    const pad = (max - min) * 0.05;
-    min -= pad;
-    max += pad;
   }
+
+  // Asymmetric padding: extra headroom above the maximum so a price at a new
+  // high (the common case — the series hugs the top) is not drawn against the
+  // plot border, and the "now" marker label has room above it.
+  span = max - min;
+  min -= span * 0.06;
+  max += span * 0.12;
 
   const yAt = (price: number) =>
     PADDING.top + (1 - (price - min) / (max - min)) * innerH;
@@ -254,9 +271,12 @@ function useContainerWidth<T extends HTMLElement>() {
  * shown in the tooltip and Y-axis ticks (R11/R9).
  *
  * When the product tracks mostly one flat price, the line alone answers
- * "did it change?" but not "should I buy now?". Two dashed reference lines
- * answer that: the all-time low and the price at which the next alert fires
- * (`alertPrice`), plus a "now" marker on the latest reading.
+ * "did it change?" but not "should I buy now?". The answers are layered: a
+ * dashed line at the price where the next alert fires (`alertPrice`), a ring
+ * marking the day the price hit its all-time low, and a summary line under the
+ * chart (`now · all-time low · n% above the low`). The low is a point rather
+ * than a line across the plot so that a low from outside the selected range
+ * cannot stretch the Y-axis.
  */
 export function PriceChart({
   history,
@@ -349,19 +369,34 @@ export function PriceChart({
     [readings],
   );
 
+  // When the price first *reached* its low: the date reported in the summary
+  // line and on the off-chart tag.
+  const lowestAt = useMemo(() => {
+    if (lowestPrice === null) return null;
+    return readings.find((r) => r.price <= lowestPrice + 1e-9)?.checkedAt ?? null;
+  }, [readings, lowestPrice]);
+
+  // Where the visible series touches the low. `-1` = the low happened outside
+  // the selected range, so there is no point on the line to mark: the chart
+  // axes stay scaled to what is actually plotted and the low becomes a tag.
+  // Prefer the day the price *dropped to* the low over a seeded flat day.
+  const lowIndex = useMemo(() => {
+    if (lowestPrice === null) return -1;
+    return data.findIndex((point, index) => {
+      const previous = data[index - 1];
+      return (
+        point.price <= lowestPrice + 1e-9 &&
+        (previous === undefined || previous.price > lowestPrice + 1e-9)
+      );
+    });
+  }, [data, lowestPrice]);
+
+  // Only the alert threshold stays a horizontal reference line: it is a price
+  // the user configured, usually ahead of the series. The all-time low is a
+  // historical point, so it is marked where it happened instead of being
+  // allowed to stretch the Y-domain over prices that are not on screen.
   const references = useMemo(() => {
     const list: ReferenceLine[] = [];
-    if (lowestPrice !== null) {
-      list.push({
-        value: lowestPrice,
-        label: t("chart.allTimeLow", {
-          price: formatPrice(lowestPrice, currency),
-        }),
-        side: "start",
-        dy: 13,
-        color: "var(--text-muted)",
-      });
-    }
     if (alertPrice !== null) {
       list.push({
         value: alertPrice,
@@ -372,7 +407,7 @@ export function PriceChart({
       });
     }
     return list;
-  }, [lowestPrice, alertPrice, currency, t]);
+  }, [alertPrice, currency, t]);
 
   const geometry = useMemo(
     () =>
@@ -396,12 +431,89 @@ export function PriceChart({
   const hoveredPoint = hovered === null ? null : (data[hovered] ?? null);
   const latestPoint = data[data.length - 1] ?? null;
 
+  const bottomY = PADDING.top + geometry.innerH;
+  const plotRight = PADDING.left + geometry.innerW;
+
+  // Calendar day, same format as the X-axis ticks. Short forms keep the in-plot
+  // labels narrow ("Nov 5" rather than "Nov 5, 2025").
+  const dateLabel = (date: Date | null | undefined): string =>
+    date ? date.toLocaleDateString(undefined, { month: "short", day: "numeric" }) : "";
+
+  const lowPoint = lowIndex >= 0 ? data[lowIndex] : undefined;
+
+  // Which reading *established* the price level at the marker. The gap-filled
+  // series carries a price forward, so the day a level appears in the window can
+  // be later than the day the low was recorded (a flat product shows its low at
+  // the window start); the label should name the real date, same as the summary.
+  const lowDate = (() => {
+    if (!lowPoint) return null;
+    const dayEnd = endOfDay(lowPoint.checkedAt).getTime();
+    let established: Date | null = null;
+    for (const reading of readings) {
+      if (reading.checkedAt.getTime() > dayEnd) break;
+      established = reading.checkedAt;
+    }
+    return established ?? lowPoint.checkedAt;
+  })();
+
+  const lowX = lowPoint ? geometry.xAt(lowIndex) : 0;
+  const lowY = lowPoint ? geometry.yAt(lowPoint.price) : 0;
+  const nowY = latestPoint ? geometry.yAt(latestPoint.price) : 0;
+
+  // When the current price *is* the all-time low, a separate "now" marker and
+  // label would land on the low marker and both labels would fight for the
+  // right-hand corner. The low marker then carries the latest point too.
+  const lowNearNow = lowPoint !== undefined && Math.abs(lowY - nowY) < 16 && lowX > plotRight - 200;
+
+  // Keep the low label inside the plot: right-aligned near the right edge so it
+  // grows leftwards away from the "now" label, left-aligned near the start.
+  const lowAnchor: "start" | "middle" | "end" =
+    lowX > plotRight - 190 ? "end" : lowX < PADDING.left + 90 ? "start" : "middle";
+  const lowLabelX = lowAnchor === "end" ? lowX - 8 : lowAnchor === "start" ? lowX + 8 : lowX;
+  const lowLabelY = Math.max(lowY - 10, PADDING.top + 10);
+
+  // The numbers the reference lines exist to answer, plain text under the
+  // chart: they stay readable in every range, including ranges whose window
+  // does not contain the low at all.
+  const aboveLowPercent =
+    lowestPrice !== null && lowestPrice > 0 && latestPoint
+      ? ((latestPoint.price - lowestPrice) / lowestPrice) * 100
+      : null;
+  const summaryParts: string[] = [];
+  if (latestPoint) {
+    summaryParts.push(
+      t("chart.now", { price: formatPrice(latestPoint.price, currency) }),
+    );
+  }
+  if (lowestPrice !== null) {
+    summaryParts.push(
+      t("chart.lowTag", {
+        price: formatPrice(lowestPrice, currency),
+        date: dateLabel(lowestAt),
+      }),
+    );
+  }
+  if (aboveLowPercent !== null) {
+    // One decimal below 10% keeps a 0.4% gap from rounding to "at the low".
+    const percent =
+      aboveLowPercent >= 10
+        ? String(Math.round(aboveLowPercent))
+        : String(Number(aboveLowPercent.toFixed(1)));
+    summaryParts.push(
+      aboveLowPercent > 0.05
+        ? t("chart.aboveLow", { percent: `${percent}%` })
+        : t("chart.atLow"),
+    );
+  }
+
   // The reference lines carry the "is now good?" answer, so they also have to
   // reach screen readers — the SVG is a single `role="img"`, whose children
   // are not announced on their own.
-  const ariaLabel = [t("chart.ariaLabel"), ...references.map((r) => r.label)].join(
-    ". ",
-  );
+  const ariaLabel = [
+    t("chart.ariaLabel"),
+    ...references.map((r) => r.label),
+    ...summaryParts,
+  ].join(". ");
 
   const handleMouseMove = (event: ReactMouseEvent<SVGSVGElement>): void => {
     if (geometry.innerW <= 0) return;
@@ -475,10 +587,18 @@ export function PriceChart({
               two labels never collide when both prices are close. */}
           {references.map((reference) => {
             const y = geometry.yAt(reference.value);
-            const labelY = Math.min(
-              Math.max(y + reference.dy, PADDING.top + 8),
-              PADDING.top + geometry.innerH - 2,
-            );
+            const bottom = PADDING.top + geometry.innerH;
+            // Put the label on the roomier side of its line. A line near the
+            // bottom edge would otherwise clamp its label onto the line itself,
+            // leaving a dashed stroke through the middle of the text.
+            const edge = geometry.innerH * 0.12;
+            const dy =
+              bottom - y < edge
+                ? -6
+                : y - PADDING.top < edge
+                  ? 13
+                  : reference.dy;
+            const labelY = Math.min(Math.max(y + dy, PADDING.top + 10), bottom - 4);
             return (
               <g key={`ref-${reference.label}`}>
                 <line
@@ -496,6 +616,12 @@ export function PriceChart({
                   textAnchor={reference.side}
                   fill={reference.color}
                   fontSize={12}
+                  // Halo so the label stays legible over the area fill and does
+                  // not visually merge with a grid line passing behind it.
+                  stroke="var(--surface)"
+                  strokeWidth={3}
+                  strokeLinejoin="round"
+                  paintOrder="stroke"
                 >
                   {reference.label}
                 </text>
@@ -503,28 +629,85 @@ export function PriceChart({
             );
           })}
 
+          {/* All-time low: a historical *point*, not a threshold — mark the day
+              the price reached it instead of stretching the Y-axis down to a
+              level the selected range may not even contain. */}
+          {lowPoint ? (
+            <g>
+              <circle
+                cx={lowX}
+                cy={lowY}
+                r={4.5}
+                fill="var(--surface)"
+                stroke="var(--text-muted)"
+                strokeWidth={2.5}
+              />
+              <text
+                x={lowLabelX}
+                y={lowLabelY}
+                textAnchor={lowAnchor}
+                fill="var(--text-muted)"
+                fontSize={12}
+                stroke="var(--surface)"
+                strokeWidth={3}
+                strokeLinejoin="round"
+                paintOrder="stroke"
+              >
+                {t("chart.lowTag", {
+                  price: formatPrice(lowPoint.price, currency),
+                  date: dateLabel(lowDate),
+                })}
+              </text>
+            </g>
+          ) : lowestPrice !== null ? (
+            // The low happened before the selected range: tag it against the
+            // bottom edge (the axis no longer covers that price at all).
+            <g>
+              <path
+                d={`M ${PADDING.left + 6} ${bottomY - 16} l 4 6 l 4 -6 z`}
+                fill="var(--text-muted)"
+              />
+              <text
+                x={PADDING.left + 20}
+                y={bottomY - 10}
+                fill="var(--text-muted)"
+                fontSize={12}
+                stroke="var(--surface)"
+                strokeWidth={3}
+                strokeLinejoin="round"
+                paintOrder="stroke"
+              >
+                {t("chart.lowTag", {
+                  price: formatPrice(lowestPrice, currency),
+                  date: dateLabel(lowestAt),
+                })}
+              </text>
+            </g>
+          ) : null}
+
           {/* "Now" marker on the latest point, so the right-hand end of the
               series is readable without hovering. */}
-          {latestPoint ? (
+          {latestPoint && !lowNearNow ? (
             <g>
               <circle
                 cx={geometry.xAt(geometry.n - 1)}
-                cy={geometry.yAt(latestPoint.price)}
+                cy={nowY}
                 r={4.5}
                 fill="var(--surface)"
                 stroke="var(--chart-dot)"
                 strokeWidth={2.5}
               />
               <text
-                x={geometry.xAt(geometry.n - 1) - 8}
-                y={Math.max(
-                  geometry.yAt(latestPoint.price) - 10,
-                  PADDING.top + 10,
-                )}
+                x={plotRight - 8}
+                y={Math.max(nowY - 10, PADDING.top + 10)}
                 textAnchor="end"
                 fill="var(--chart-dot)"
                 fontSize={12}
                 fontWeight={600}
+                stroke="var(--surface)"
+                strokeWidth={3}
+                strokeLinejoin="round"
+                paintOrder="stroke"
               >
                 {t("chart.now", { price: formatPrice(latestPoint.price, currency) })}
               </text>
@@ -599,6 +782,15 @@ export function PriceChart({
           </div>
         ) : null}
       </div>
+
+      {/* The low/now answer as text, independent of the selected range: the
+          in-plot marker disappears when the low is older than the window, this
+          line does not. */}
+      {summaryParts.length > 0 ? (
+        <p className="mt-1 text-xs text-stone-500 dark:text-stone-400">
+          {summaryParts.join(" · ")}
+        </p>
+      ) : null}
     </div>
   );
 }
