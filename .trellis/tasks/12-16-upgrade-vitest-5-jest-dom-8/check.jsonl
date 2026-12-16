@@ -1,0 +1,2 @@
+{"file": ".trellis/spec/shared/testing.md", "reason": "Verify test projects, preflight behavior, and hermetic test boundary."}
+{"file": ".trellis/spec/shared/code-quality.md", "reason": "Quality gate expectations and code rules."}

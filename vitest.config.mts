@@ -2,8 +2,8 @@ import { defineConfig } from "vitest/config";
 import { resolve } from "node:path";
 
 /**
- * Resolve aliases shared across every project. `projects` in vitest 4 do NOT
- * inherit `resolve.alias` from the parent config — each project has its own
+ * Resolve aliases shared across every project. `projects` do NOT inherit
+ * `resolve.alias` from the parent config — each project has its own
  * Vite scope. We extract shared aliases into a helper to keep the project
  * blocks below DRY.
  */
@@ -43,9 +43,9 @@ const sharedResolveAlias = {
 export default defineConfig({
   test: {
     setupFiles: ["./tests/setup.ts"],
-    // vitest 4 removed `environmentMatchGlobs`; split the suite by environment
+    // vitest 4+ removed `environmentMatchGlobs`; split the suite by environment
     // via `projects`. Each project carries its own copy of the workspace alias
-    // map (vitest 4 projects do NOT inherit `resolve.alias` from the parent).
+    // map (projects do NOT inherit `resolve.alias` from the parent).
     projects: [
       {
         test: {

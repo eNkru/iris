@@ -151,7 +151,10 @@
 
 | Package | Version | Description |
 |---------|---------|-------------|
-| @playwright/test | ^1.x | E2E testing |
+| vitest | ^5.1.x | Unit/component/acceptance test runner (paired with @testing-library/jest-dom 8) |
+| @testing-library/jest-dom | ^8.0.x | DOM matchers for vitest 5+ only |
+| jsdom | ^30.x | Component test DOM environment |
+| @playwright/test | ^1.x | E2E testing (not currently wired) |
 
 ---
 
@@ -170,10 +173,17 @@
 When updating dependencies:
 
 1. Check compatibility with React 19 and Next.js 15
-2. Update pnpm overrides if changing React or Drizzle versions
-3. Run `pnpm install` from the root directory
-4. Run `pnpm type-check` to verify TypeScript compatibility
-5. Run `pnpm build` to ensure production build works
+2. Update pnpm overrides in `pnpm-workspace.yaml` when changing pinned dependencies (e.g. `vitest`, `esbuild`)
+3. Run `pnpm install` from the root directory and verify `pnpm install --frozen-lockfile`
+4. Run `pnpm -r typecheck`, `pnpm -r lint`, `pnpm test`, `pnpm -r build`
+
+### Vitest 5 + jest-dom 8 binding
+
+`vitest` (root devDependency and `pnpm-workspace.yaml` override) and
+`@testing-library/jest-dom` must be upgraded together: jest-dom 8 supports
+only vitest >=5, and jest-dom 7 does not support vitest 5. Never merge one
+side alone. Verify `pnpm test` (224 tests) and the acceptance preflight (`exit 2`
+without `ARGUS_API_TOKEN`) after changing either.
 
 ---
 
