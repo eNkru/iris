@@ -895,3 +895,39 @@ Enabled GitHub automated security fixes and documented the Dependabot governance
 ### Next Steps
 
 - Start the last maintenance child task: argus-acceptance-test-workflow.
+
+
+## Session 25: Add Argus acceptance preflight and docs
+<!-- trellis-session: v=2 fp=27614f7c6358ab3b -->
+
+**Date**: 2026-12-16
+**Task**: Add Argus acceptance preflight and docs
+**Branch**: `main`
+
+### Summary
+
+Added an Argus acceptance preflight runner with distinct failure exit codes and secret-safe output, unit tests for all failure/healthy paths, and documentation/spec coverage for local runs and future CI opt-in. PR #88 merged and the task was archived.
+
+### Main Changes
+
+- Added scripts/argus-acceptance-preflight.mjs and test:acceptance:check; test:acceptance now runs preflight before vitest.
+- Added 6 unit tests covering missing token, invalid URL, unreachable, timeout, unhealthy and healthy paths without leaking the token.
+- Added docs/acceptance-testing.md and .trellis/spec/shared/testing.md; updated README files and .env.example.
+
+### Git Commits
+
+| Hash | Message |
+|------|---------|
+| `f4f3bd5` | test(acceptance): add Argus preflight and document live test workflow |
+
+### Testing
+
+- [OK] pnpm test (22 files / 224 tests), typecheck, lint, build pass; preflight exits 2/3 for missing token/unreachable; live Argus run not executed and documented.
+
+### Status
+
+[OK] **Completed**
+
+### Next Steps
+
+- Review remaining Dependabot PRs (#82 semver security bump plus grouped majors) and decide whether to archive parent maintenance-backlog task.

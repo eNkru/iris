@@ -8,7 +8,7 @@
 
 <!-- @@@auto:current-status -->
 - **Active File**: `journal-1.md`
-- **Total Sessions**: 24
+- **Total Sessions**: 25
 - **Last Active**: 2026-12-16
 <!-- @@@/auto:current-status -->
 
@@ -19,7 +19,7 @@
 <!-- @@@auto:active-documents -->
 | File | Lines | Status |
 |------|-------|--------|
-| `journal-1.md` | ~897 | Active |
+| `journal-1.md` | ~933 | Active |
 <!-- @@@/auto:active-documents -->
 
 ---
@@ -29,6 +29,7 @@
 <!-- @@@auto:session-history -->
 | # | Date | Title | Commits | Branch |
 |---|------|-------|---------|--------|
+| 25 | 2026-12-16 | Add Argus acceptance preflight and docs | `f4f3bd5` | `main` |
 | 24 | 2026-12-16 | Enable Dependabot security updates | `5be2b5d` | `main` |
 | 23 | 2026-12-16 | Add Docker runtime smoke test | `17eec49` | `main` |
 | 22 | 2026-12-16 | Align workspace esbuild version | `a3d743a` | `fix/align-esbuild-override` |
