@@ -84,6 +84,21 @@ pnpm dev
 | `pnpm db:migrate` | 应用迁移 |
 | `pnpm db:seed` | 填充数据库 |
 | `pnpm db:studio` | 打开 Drizzle Studio |
+| `pnpm test` | 运行与外部环境隔离的 unit + component 测试（不需要 Argus、网络或 secret） |
+| `pnpm test:acceptance:check` | 对 live Argus 环境做 preflight 检查（token、URL、`/health`） |
+| `pnpm test:acceptance` | preflight + 针对 live Argus 的验收测试 |
+
+### 测试
+
+```bash
+pnpm test                   # 与外部环境隔离的 unit + component 测试——CI 运行这一层
+pnpm test:acceptance:check  # 运行验收测试前检查 Argus token/URL 与 /health
+pnpm test:acceptance        # preflight + live Argus 验收测试
+```
+
+默认 `pnpm test` 在 CI 中运行，不依赖 Argus、网络或任何 secret。
+`pnpm test:acceptance` 需要可达的 Argus 服务、匹配的 `ARGUS_API_TOKEN` 以及访问真实电商站点的网络；前置条件、失败语义、断言范围和 CI opt-in 规则见
+[docs/acceptance-testing.md](docs/acceptance-testing.md)。
 
 ## 配置
 

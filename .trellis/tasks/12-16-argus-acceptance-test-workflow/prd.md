@@ -19,9 +19,9 @@
 
 ## 验收标准
 
-- [ ] `pnpm test` 在无 Argus token 时仍通过。
-- [ ] `pnpm test:acceptance` 的使用说明包含启动 Argus、配置变量、健康检查和安全清理步骤。
-- [ ] 在 token 缺失、Argus 不可达、health 超时三种场景下，输出语义清晰且不会泄露 secret。
-- [ ] 若添加 opt-in CI job，普通 CI 不运行该 job；job 的 secret、权限、超时和失败状态已记录。
-- [ ] 在可用 Argus 环境运行时，plain 与 Akamai 两个场景按现有 contract 验证；无法提供外部服务时，保留可审计的 skipped/blocked 说明而非伪造通过。
-- [ ] 相关部署/开发文档和 Trellis spec 已更新。
+- [x] `pnpm test` 在无 Argus token 时仍通过。
+- [x] `pnpm test:acceptance` 的使用说明包含启动 Argus、配置变量、健康检查和安全清理步骤。
+- [x] 在 token 缺失、Argus 不可达、health 超时三种场景下，输出语义清晰且不会泄露 secret。
+- [x] 若添加 opt-in CI job，普通 CI 不运行该 job；job 的 secret、权限、超时和失败状态已记录。
+- [x] 在可用 Argus 环境运行时，plain 与 Akamai 两个场景按现有 contract 验证；无法提供外部服务时，保留可审计的 skipped/blocked 说明而非伪造通过。
+- [x] 相关部署/开发文档和 Trellis spec 已更新。

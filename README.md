@@ -91,6 +91,23 @@ For a production-like local run, use `docker compose up --build -d`; no Postgres
 | `pnpm db:migrate` | Apply migrations |
 | `pnpm db:seed` | Seed the database |
 | `pnpm db:studio` | Open Drizzle Studio |
+| `pnpm test` | Run hermetic unit + component tests (no Argus, network or secrets) |
+| `pnpm test:acceptance:check` | Preflight a live Argus environment (token, URL, `/health`) |
+| `pnpm test:acceptance` | Preflight + live Argus acceptance suite |
+
+### Testing
+
+```bash
+pnpm test                   # hermetic unit + component suites — runs in CI
+pnpm test:acceptance:check  # verify Argus token/URL and /health before a live run
+pnpm test:acceptance        # preflight + live Argus acceptance suite
+```
+
+The default `pnpm test` runs in CI and never requires Argus, network access or
+secrets. `pnpm test:acceptance` needs a reachable Argus service, a matching
+`ARGUS_API_TOKEN` and network access to real storefronts; see
+[docs/acceptance-testing.md](docs/acceptance-testing.md) for prerequisites,
+failure semantics, what is asserted and CI opt-in rules.
 
 ## Configuration
 
