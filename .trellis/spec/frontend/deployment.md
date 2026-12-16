@@ -76,6 +76,10 @@ Rules (verified on Vite 6 + Hono 4):
 - Build steps: `pnpm --filter @iris/web build` (Vite) +
   `pnpm --filter @iris/web server:build` (esbuild → `dist-server/server.cjs`).
 - Entrypoint: `node dist-server/server.cjs` (via `docker-entrypoint.sh`).
+  The entrypoint must be LF inside the image; a CRLF copy fails with
+  `exec: /usr/local/bin/iris-app-start: not found`. `.gitattributes` pins
+  `*.sh` to `eol=lf`, and the runner stage runs `sed -i 's/\r$//'` on
+  `/usr/local/bin/iris-app-start` before `chmod +x` for tarball/zip contexts.
 
 ### Critical: do NOT `rm -rf apps packages` mid-build
 
@@ -91,6 +95,35 @@ Rules (verified on Vite 6 + Hono 4):
 >
 > **Fix**: Do NOT `rm -rf apps packages` in any layer before `COPY . .`. The
 > few extra `package.json` stubs add negligible size; the symlinks must survive.
+
+### Docker runtime smoke test
+
+`scripts/docker-smoke.sh` is the repeatable runtime check for the built image
+(no CI job, no production secrets):
+
+```bash
+scripts/docker-smoke.sh --image iris:2.0.0 [--build] [--keep] [--dry-run]
+# Windows: wsl -e bash -lc 'cd /mnt/c/Works/iris && scripts/docker-smoke.sh --build'
+```
+
+It starts a throwaway container on a named volume with `NODE_ENV=production`,
+`DATABASE_PATH=/app/data/iris.db`, a per-run smoke `BETTER_AUTH_SECRET`, an
+unreachable `ARGUS_BASE_URL` and a fake `ARGUS_API_TOKEN`; it never reads
+`.env`, never publishes a host port and never contacts argus. Checks:
+
+- entrypoint migrator log + fresh `/app/data/iris.db`, writable by uid 1000
+- container reports `healthy` through the compose healthcheck command
+  (`wget -qO- http://localhost:3000/api/rpc/health/check`) and that endpoint
+  returns `{ success: true, status: "ok" }`
+- unauthenticated `GET /` → 302 to `/login?redirectTo=%2F`; `GET /login` → 200
+  SPA HTML; one fingerprinted `/assets/*.js` → 200
+- runs as non-root `node` (uid 1000)
+- `docker restart` logs `no pending migrations` and keeps the
+  `__drizzle_migrations` row count unchanged
+- container and volume are removed on exit; failure prints `docker logs`
+
+The [QNAP deployment guide](../../../docs/qnap-deployment.md#runtime-smoke-test-recommended-before-shipping)
+documents the same procedure for operators.
 
 ## Compose topology
 

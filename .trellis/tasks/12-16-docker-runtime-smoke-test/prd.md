@@ -19,9 +19,9 @@
 
 ## 验收标准
 
-- [ ] 从当前 Dockerfile 构建或明确使用已验证的 `iris:2.0.0` 镜像启动临时容器。
-- [ ] 容器状态 healthy，`GET /api/rpc/health/check` 返回成功 JSON。
-- [ ] `/login` 或 `/` 的预期 auth redirect、至少一个 fingerprinted `/assets/*` 资源返回成功。
-- [ ] 容器内用户不是 root，`/app/data` 可写，migration 已创建/验证 SQLite 数据库。
-- [ ] 停止并删除 smoke 资源后，宿主机没有遗留生产数据、临时容器或监听端口。
-- [ ] 将可复用命令或必要环境变量写入部署文档/规范；不要把 secret 写进脚本。
+- [x] 从当前 Dockerfile 构建或明确使用已验证的 `iris:2.0.0` 镜像启动临时容器。
+- [x] 容器状态 healthy，`GET /api/rpc/health/check` 返回成功 JSON。
+- [x] `/login` 或 `/` 的预期 auth redirect、至少一个 fingerprinted `/assets/*` 资源返回成功。
+- [x] 容器内用户不是 root，`/app/data` 可写，migration 已创建/验证 SQLite 数据库。
+- [x] 停止并删除 smoke 资源后，宿主机没有遗留生产数据、临时容器或监听端口。
+- [x] 将可复用命令或必要环境变量写入部署文档/规范；不要把 secret 写进脚本。
