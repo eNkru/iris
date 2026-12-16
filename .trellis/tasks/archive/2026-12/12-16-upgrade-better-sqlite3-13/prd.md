@@ -25,7 +25,7 @@ Dependabot PR #85 将 `better-sqlite3` 从 12.11.1 升级到 13.2.0。该包是�
 - [x] 迁移在全新 DB 与 v12 创建的已有 DB 上均成功且重启后无 pending migrations。
 - [x] `scripts/docker-smoke.sh --build` 通过（容器内迁移、健康检查、重启幂等均成功）。
 - [x] 无无关依赖改动，无 secrets/临时 DB/构建产物提交。
-- [ ] Dependabot #85 已关闭并引用合入提交。
+- [x] Dependabot #85 已关闭并引用合入提交。
 
 ## 非目标
 
