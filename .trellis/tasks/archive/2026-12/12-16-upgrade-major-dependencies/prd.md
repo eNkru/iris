@@ -30,11 +30,11 @@ Dependabot 打开的三个 major 升级 PR 当前 CI 均为绿色，但按 `.git
 
 ## 父任务验收标准
 
-- [ ] 两个子任务均完成并有对应本地验证记录。
-- [ ] 合并后 `pnpm install --frozen-lockfile`、`pnpm -r typecheck`、`pnpm -r lint`、`pnpm test`、`pnpm -r build`、`pnpm audit` 通过。
-- [ ] Docker runtime smoke test 在新 better-sqlite3 下通过。
-- [ ] Dependabot PR #85、#86、#87 已合并或关闭并注明对应提交。
-- [ ] 相关 Trellis spec（`dependencies.md`、`testing.md`）已更新。
+- [x] 两个子任务均完成并有对应本地验证记录。
+- [x] 合并后 `pnpm install --frozen-lockfile`、`pnpm -r typecheck`、`pnpm -r lint`、`pnpm test`、`pnpm -r build`、`pnpm audit` 通过。
+- [x] Docker runtime smoke test 在新 better-sqlite3 下通过。
+- [x] Dependabot PR #85、#86、#87 已合并或关闭并注明对应提交。
+- [x] 相关 Trellis spec（`dependencies.md`、`testing.md`）已更新。
 
 ## 非目标
 
