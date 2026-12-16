@@ -1,67 +1,92 @@
 @import "tailwindcss";
 @custom-variant dark (&:where(.dark, .dark *));
 
+@theme {
+  --font-sans:
+    "Inter", ui-sans-serif, system-ui, -apple-system, BlinkMacSystemFont,
+    "Segoe UI", sans-serif;
+  --font-serif:
+    "Source Serif 4", "Iowan Old Style", "Palatino Linotype", Georgia, Cambria,
+    "Times New Roman", serif;
+  --font-mono:
+    "JetBrains Mono", ui-monospace, SFMono-Regular, Menlo, Consolas, monospace;
+}
+
 /*
- * Iris: a bright, warm shopping companion. Coral is the action color; green
- * signals savings. Keep these semantic tokens separate from Tailwind's stone
- * and status utility scales so dark:* utilities retain their intended shades.
+ * Iris — editorial price watch.
+ *
+ * Design language: docs/design-md/anthropic/DESIGN.md. Warm ivory paper
+ * (canvas), oat surfaces, ink controls and 1px hairlines carry the interface;
+ * color is reserved for semantics and chart marks. No shadows, gradients or
+ * brand hue on controls. Keep these semantic tokens separate from Tailwind's
+ * stone and status utility scales so dark:* utilities retain intended shades.
  */
 :root {
   color-scheme: light;
-  --page: #fff8f2;
-  --surface: #fffefd;
-  --surface-raised: #ffffff;
-  --surface-muted: #fff0e7;
-  --border-subtle: #f0ddd1;
-  --text: #302821;
-  --text-muted: #786c62;
-  --accent: #c94b32;
-  --accent-hover: #ad3927;
-  --accent-fg: #ffffff;
-  --accent-strong: #a63f2b;
-  --accent-muted: #ffe7dd;
-  --accent-ring: #d96c53;
-  --deal: #167452;
-  --deal-muted: #e4f5ec;
-  --warning: #925718;
-  --warning-muted: #fff1d7;
-  --danger: #b42318;
-  --danger-muted: #ffebe8;
-  --chart-grid: #f0e4dc;
-  --chart-axis: #786c62;
-  --chart-line: #c94b32;
-  --chart-dot: #a63f2b;
-  --chart-area: #c94b32;
-  --chart-area-fill: #c94b321c;
+  --page: #faf9f5;
+  --surface: #f5f4ed;
+  --surface-raised: #faf9f5;
+  --surface-muted: #e8e6dc;
+  --border-subtle: #dedcd1;
+  --border-strong: #c2c0b6;
+  --text: #141413;
+  --text-muted: #5e5d59;
+  --accent: #141413;
+  --accent-hover: #30302e;
+  --accent-fg: #faf9f5;
+  --accent-strong: #141413;
+  --accent-muted: #e8e6dc;
+  --accent-ring: #87867f;
+  --deal: #3d6b4f;
+  --deal-muted: #e7ede4;
+  --warning: #7a5b24;
+  --warning-muted: #efe7d3;
+  --danger: #9c3d30;
+  --danger-muted: #f3e1dc;
+  --chart-grid: #dedcd1;
+  --chart-axis: #5e5d59;
+  --chart-line: #141413;
+  --chart-dot: #5e5d59;
+  --chart-area: #141413;
+  --chart-area-fill: #14141314;
+  --footer: #141413;
+  --footer-text: #faf9f5;
+  --footer-muted: #b0aea5;
+  --footer-hairline: #3d3d3a;
 }
 
 .dark {
   color-scheme: dark;
-  --page: #191614;
-  --surface: #24201d;
-  --surface-raised: #2c2622;
-  --surface-muted: #30241f;
-  --border-subtle: #453830;
-  --text: #fff7f1;
-  --text-muted: #c2b2a7;
-  --accent: #ff896b;
-  --accent-hover: #ff9d83;
-  --accent-fg: #2b1711;
-  --accent-strong: #ffad96;
-  --accent-muted: #49291f;
-  --accent-ring: #ff9a80;
-  --deal: #79d5ad;
-  --deal-muted: #183b2d;
-  --warning: #f2c27a;
-  --warning-muted: #44351f;
-  --danger: #ff9b91;
-  --danger-muted: #472321;
-  --chart-grid: #403630;
-  --chart-axis: #c2b2a7;
-  --chart-line: #ff896b;
-  --chart-dot: #ffb49e;
-  --chart-area: #ff896b;
-  --chart-area-fill: #ff896b20;
+  --page: #141413;
+  --surface: #1d1d1b;
+  --surface-raised: #242422;
+  --surface-muted: #262624;
+  --border-subtle: #3d3d3a;
+  --border-strong: #54534e;
+  --text: #faf9f5;
+  --text-muted: #b0aea5;
+  --accent: #faf9f5;
+  --accent-hover: #e8e6dc;
+  --accent-fg: #141413;
+  --accent-strong: #faf9f5;
+  --accent-muted: #30302e;
+  --accent-ring: #b0aea5;
+  --deal: #a3c9ae;
+  --deal-muted: #23342a;
+  --warning: #e0bf83;
+  --warning-muted: #3a3021;
+  --danger: #f0a092;
+  --danger-muted: #3d2622;
+  --chart-grid: #30302e;
+  --chart-axis: #b0aea5;
+  --chart-line: #faf9f5;
+  --chart-dot: #d7d5cc;
+  --chart-area: #faf9f5;
+  --chart-area-fill: #faf9f51a;
+  --footer: #0d0d0c;
+  --footer-text: #faf9f5;
+  --footer-muted: #87867f;
+  --footer-hairline: #2f2f2c;
 }
 
 @layer base {
@@ -71,11 +96,11 @@
 
   body {
     min-width: 320px;
-    background:
-      radial-gradient(ellipse at 12% -18%, color-mix(in srgb, var(--accent-muted) 72%, transparent), transparent 42rem),
-      var(--page);
+    background: var(--page);
     color: var(--text);
-    font-family: ui-sans-serif, system-ui, -apple-system, BlinkMacSystemFont, "Segoe UI", sans-serif;
+    font-family: var(--font-sans);
+    font-size: 17px;
+    line-height: 1.5;
     -webkit-font-smoothing: antialiased;
     -moz-osx-font-smoothing: grayscale;
   }
@@ -87,7 +112,7 @@
   }
 
   ::selection {
-    background: var(--accent-muted);
+    background: var(--surface-muted);
     color: var(--text);
   }
 }

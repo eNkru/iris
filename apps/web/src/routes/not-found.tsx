@@ -18,7 +18,7 @@ export function NotFoundPage() {
     <AuthGate>
       <AppShell>
         <PageHeader title={t("notFound.title")} description={t("notFound.description")} />
-        <Card className="max-w-md">
+        <Card className="mt-8 max-w-md">
           <Button onClick={() => navigate("/")}>{t("notFound.backHome")}</Button>
         </Card>
       </AppShell>

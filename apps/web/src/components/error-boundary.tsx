@@ -58,14 +58,14 @@ function ErrorFallback({ error }: { error: Error }) {
   return (
     <main className="flex min-h-screen items-center justify-center bg-[var(--page)] px-4 py-16 sm:px-6">
       <Card className="max-w-md space-y-4">
-        <h1 className="text-xl font-bold text-[var(--text)]">
+        <h1 className="text-2xl font-bold tracking-tight text-[var(--text)]">
           {t("errorBoundary.title")}
         </h1>
-        <p className="text-sm leading-relaxed text-[var(--text-muted)]">
+        <p className="font-serif text-base leading-relaxed text-[var(--text-muted)]">
           {t("errorBoundary.description")}
         </p>
         {import.meta.env.DEV && error.message ? (
-          <pre className="overflow-auto rounded-xl bg-[var(--surface-muted)] p-3 text-xs text-[var(--text-muted)]">
+          <pre className="overflow-auto rounded-lg border border-[var(--border-subtle)] bg-[var(--surface-muted)] p-3 font-mono text-xs text-[var(--text-muted)]">
             {error.message}
           </pre>
         ) : null}
@@ -77,7 +77,7 @@ function ErrorFallback({ error }: { error: Error }) {
             reload (which would drop in-memory state anyway). */}
         <a
           href="/"
-          className="text-sm font-semibold text-[var(--text-muted)] underline transition-colors hover:text-[var(--accent-strong)]"
+          className="inline-flex min-h-10 items-center text-sm font-semibold text-[var(--text-muted)] underline underline-offset-4 transition-colors hover:text-[var(--text)] focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-[var(--accent-ring)] focus-visible:ring-offset-2 focus-visible:ring-offset-[var(--page)]"
         >
           {t("errorBoundary.backProducts")}
         </a>

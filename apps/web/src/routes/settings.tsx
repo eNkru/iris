@@ -3,7 +3,7 @@ import { AppShell } from "../components/app-shell";
 import { AuthGate } from "../components/auth-gate";
 import { ChannelsSection } from "../components/channels-section";
 import { UserSettingsSection } from "../components/user-settings-section";
-import { Card, PageHeader } from "../components/ui";
+import { PageHeader } from "../components/ui";
 import { useSession } from "../hooks/use-session";
 import { useI18n } from "../lib/i18n";
 
@@ -14,7 +14,7 @@ export function SettingsPage() {
 
   return (
     <AuthGate>
-      <AppShell mainClassName="space-y-6">
+      <AppShell mainClassName="space-y-10">
         <PageHeader
           title={t("settings.title")}
           description={t("settings.signedInAs", {
@@ -23,28 +23,30 @@ export function SettingsPage() {
           })}
         />
 
-        <Card>
-          <h2 className="mb-4 text-lg font-bold tracking-tight text-[var(--text)]">
-            {t("settings.alertChannels")}
-          </h2>
-          <ChannelsSection />
-        </Card>
-
-        <Card>
-          <h2 className="mb-4 text-lg font-bold tracking-tight text-[var(--text)]">
-            {t("settings.yourSettings")}
-          </h2>
-          <UserSettingsSection />
-        </Card>
-
-        {isAdmin ? (
-          <Card className="border-[var(--accent)]/20">
-            <h2 className="mb-4 text-lg font-bold tracking-tight text-[var(--text)]">
-              {t("settings.globalAdmin")}
+        <div className="divide-y divide-[var(--border-subtle)] border-t border-[var(--border-subtle)]">
+          <section className="py-8 sm:py-10">
+            <h2 className="mb-6 text-2xl font-bold tracking-tight text-[var(--text)]">
+              {t("settings.alertChannels")}
             </h2>
-            <AdminSettingsSection />
-          </Card>
-        ) : null}
+            <ChannelsSection />
+          </section>
+
+          <section className="py-8 sm:py-10">
+            <h2 className="mb-6 text-2xl font-bold tracking-tight text-[var(--text)]">
+              {t("settings.yourSettings")}
+            </h2>
+            <UserSettingsSection />
+          </section>
+
+          {isAdmin ? (
+            <section className="py-8 sm:py-10">
+              <h2 className="mb-6 text-2xl font-bold tracking-tight text-[var(--text)]">
+                {t("settings.globalAdmin")}
+              </h2>
+              <AdminSettingsSection />
+            </section>
+          ) : null}
+        </div>
       </AppShell>
     </AuthGate>
   );

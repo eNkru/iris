@@ -1,0 +1,4 @@
+{"file": "docs/design-md/anthropic/DESIGN.md", "reason": "Verify implemented tokens/typography/components match the design spec."}
+{"file": ".trellis/spec/frontend/css-layout.md", "reason": "Verify semantic token contract, dark mode, focus and touch accessibility remain intact."}
+{"file": ".trellis/spec/frontend/components.md", "reason": "Verify component/a11y/feedback conventions were not broken by restyling."}
+{"file": ".trellis/spec/shared/testing.md", "reason": "Run the required test gates before presenting the preview."}

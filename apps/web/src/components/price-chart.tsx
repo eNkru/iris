@@ -762,13 +762,13 @@ export function PriceChart({
         {hovered !== null && hoveredPoint ? (
           <div
             data-testid="chart-tooltip"
-            className="pointer-events-none absolute z-10 rounded-lg border px-2 py-1 text-xs shadow-sm"
+            className="pointer-events-none absolute z-10 rounded-lg border px-2.5 py-1.5 text-xs tabular-nums"
             style={{
               left: geometry.xAt(hovered),
               top: geometry.yAt(hoveredPoint.price),
               transform: "translate(-50%, calc(-100% - 10px))",
               backgroundColor: "var(--surface)",
-              borderColor: "var(--chart-grid)",
+              borderColor: "var(--border-strong)",
               color: "var(--text)",
             }}
           >

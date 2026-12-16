@@ -317,6 +317,21 @@ export function SearchCommandPalette() {
 }
 ```
 
+## Iris Editorial UI Tokens
+
+Shared web primitives in `apps/web/src/components/ui.tsx` consume the semantic
+CSS variables declared in `apps/web/src/index.css`. Keep page surfaces on warm
+ivory/oat, primary actions ink-filled, and use hairline borders instead of
+shadows. Use `font-serif` for reading-oriented copy and prices, `font-mono`
+uppercase for metadata, and keep the brand mark on `currentColor` so it follows
+the active ink/ivory theme. Fonts must remain local-only (system fallbacks are
+required; no remote font imports).
+
+When restyling lists or settings sections, prefer ruled rows (`border-t`,
+`divide-y`) over nested cards. Keep image thumbnails at 4px radius, cards at or
+below 16px, and mobile controls at least 44px high. Preserve semantic roles,
+labels, keyboard focus styles, and existing translated strings.
+
 ## Styling with Tailwind
 
 ### Component Styling Pattern

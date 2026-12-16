@@ -3,7 +3,7 @@ import { AppFooter } from "./app-footer";
 import { AppNav } from "./app-nav";
 
 /**
- * Authenticated app chrome: sticky nav, flex-growing main (max-w-5xl), footer
+ * Authenticated app chrome: sticky nav, flex-growing main (max-w-6xl), footer
  * pinned to the bottom of the viewport when content is short.
  */
 export function AppShell({
@@ -18,7 +18,7 @@ export function AppShell({
     <div className="flex min-h-screen flex-col bg-[var(--page)] text-[var(--text)]">
       <AppNav />
       <main
-        className={`mx-auto w-full max-w-6xl flex-1 px-4 py-6 sm:px-6 sm:py-9 lg:px-8 ${mainClassName}`}
+        className={`mx-auto w-full max-w-6xl flex-1 px-4 py-8 sm:px-6 sm:py-10 lg:px-8 lg:py-12 ${mainClassName}`}
       >
         {children}
       </main>

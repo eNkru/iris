@@ -97,19 +97,19 @@ export function ChannelsSection() {
       ) : null}
 
       {channels.length > 0 ? (
-        <div className="space-y-2">
+        <div className="border-t border-[var(--border-subtle)]">
           {channels.map((channel) => {
             const lang = channelLanguage(channel);
             return (
               <div
                 key={channel.id}
-                className="flex flex-col gap-3 rounded-2xl border border-[var(--border-subtle)] bg-[var(--surface-raised)] px-4 py-3 sm:flex-row sm:items-center sm:justify-between"
+                className="flex flex-col gap-3 border-b border-[var(--border-subtle)] py-4 sm:flex-row sm:items-center sm:justify-between sm:gap-6"
               >
-                <div>
-                  <p className="text-sm font-semibold text-[var(--text)]">
+                <div className="min-w-0">
+                  <p className="text-[15px] font-semibold text-[var(--text)]">
                     {t("channels.rowTitle", { id: String(channel.config.chatId ?? "?") })}
                   </p>
-                  <p className="text-xs text-[var(--text-muted)]">
+                  <p className="mt-0.5 font-mono text-[11px] uppercase tracking-[0.06em] text-[var(--text-muted)]">
                     {channel.enabled ? t("channels.enabled") : t("channels.disabled")}
                   </p>
                 </div>
@@ -157,10 +157,10 @@ export function ChannelsSection() {
           })}
         </div>
       ) : (
-        <p className="text-sm text-[var(--text-muted)]">{t("channels.empty")}</p>
+        <p className="font-serif text-[15px] text-[var(--text-muted)]">{t("channels.empty")}</p>
       )}
 
-      <form onSubmit={onSubmit} className="max-w-md space-y-3">
+      <form onSubmit={onSubmit} className="max-w-md space-y-4 border-t border-[var(--border-subtle)] pt-6">
         <div>
           <Label htmlFor="chat-id">{t("channels.chatIdLabel")}</Label>
           <Input
@@ -175,7 +175,7 @@ export function ChannelsSection() {
           />
           <p className="mt-1 text-xs text-[var(--text-muted)]">
             {t("channels.chatIdHint")}
-            <code className="ml-1 rounded-md bg-[var(--surface-muted)] px-1.5 py-0.5 text-[var(--text)]">123456789</code>.
+            <code className="ml-1 rounded-[4px] border border-[var(--border-subtle)] bg-[var(--surface-muted)] px-1.5 py-0.5 font-mono text-[12px] text-[var(--text)]">123456789</code>.
           </p>
         </div>
         <div>

@@ -10,9 +10,9 @@ export function ThemeToggle() {
 
   const label =
     theme === "dark" ? t("nav.toggleTheme.dark") : t("nav.toggleTheme");
-  const iconClass = "h-5 w-5";
+  const iconClass = "h-[18px] w-[18px]";
   const buttonClass =
-    "inline-flex h-11 w-11 items-center justify-center rounded-xl border border-[var(--border-subtle)] bg-[var(--surface)] text-[var(--text-muted)] shadow-sm transition-colors hover:bg-[var(--surface-muted)] focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-[var(--accent-ring)] focus-visible:ring-offset-2 focus-visible:ring-offset-[var(--page)]";
+    "inline-flex h-11 w-11 items-center justify-center rounded-lg border border-[var(--border-subtle)] bg-[var(--surface)] text-[var(--text-muted)] transition-colors hover:border-[var(--border-strong)] hover:bg-[var(--surface-muted)] hover:text-[var(--text)] focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-[var(--accent-ring)] focus-visible:ring-offset-2 focus-visible:ring-offset-[var(--page)] sm:h-9 sm:w-9";
 
   return (
     <button

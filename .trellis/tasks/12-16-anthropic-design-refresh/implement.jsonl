@@ -1,0 +1,4 @@
+{"file": "docs/design-md/anthropic/DESIGN.md", "reason": "Target design language spec copied from awesome-design-md; source of palette, typography, spacing, components and do/don't rules."}
+{"file": ".trellis/spec/frontend/css-layout.md", "reason": "Frontend CSS and layout rules, semantic color token contract, dark mode and touch target requirements."}
+{"file": ".trellis/spec/frontend/components.md", "reason": "Component styling, semantic HTML, accessibility and UI feedback conventions to preserve during restyle."}
+{"file": ".trellis/spec/frontend/quality.md", "reason": "Frontend quality gates and verification expectations."}

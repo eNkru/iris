@@ -15,10 +15,8 @@ import { useI18n } from "../lib/i18n";
 import { TelegramHelpTooltip } from "./telegram-help-tooltip";
 import {
   Badge,
-  Button,
   ButtonDanger,
   ButtonSecondary,
-  Card,
   ErrorBox,
   Spinner,
   SuccessBox,
@@ -170,12 +168,12 @@ export function ProductList() {
     );
 
   const listToolbar = (
-    <div className="flex flex-wrap items-center gap-3">
-      <div className="mr-auto flex items-baseline gap-2">
-        <h2 className="text-xl font-bold tracking-tight text-[var(--text)]">
+    <div className="flex flex-wrap items-center gap-x-3 gap-y-3">
+      <div className="mr-auto flex items-baseline gap-2.5">
+        <h2 className="text-2xl font-bold leading-tight tracking-tight text-[var(--text)] sm:text-[1.75rem]">
           {t("home.tracked")}
         </h2>
-        <span className="rounded-full bg-[var(--surface-muted)] px-2.5 py-1 text-xs font-semibold text-[var(--text-muted)]">
+        <span className="rounded-full border border-[var(--border-subtle)] bg-[var(--surface)] px-2.5 py-0.5 font-mono text-[11px] font-medium leading-5 text-[var(--text-muted)]">
           {products.length}
         </span>
       </div>
@@ -186,7 +184,7 @@ export function ProductList() {
           aria-label={t("productList.sendSummary")}
           onClick={handleSendSummary}
           disabled={sendSummary.isPending}
-          className="min-w-0 px-3 sm:px-4"
+          className="min-w-0"
         >
           {sendSummary.isPending ? (
             <Spinner label={t("productList.sending")} />
@@ -214,40 +212,41 @@ export function ProductList() {
     return (
       <div className="space-y-5">
         {listToolbar}
-        <Card className="flex min-h-56 flex-col items-center justify-center gap-3 bg-[linear-gradient(140deg,var(--surface),var(--surface-muted))] py-10 text-center">
-          <span className="grid h-14 w-14 place-items-center rounded-2xl bg-[var(--deal-muted)] text-[var(--deal)]" aria-hidden="true">
-            <svg viewBox="0 0 24 24" fill="none" className="h-7 w-7" stroke="currentColor" strokeWidth="1.8" strokeLinecap="round" strokeLinejoin="round">
+        <div className="flex min-h-56 flex-col items-center justify-center gap-3 rounded-xl border border-[var(--border-subtle)] bg-[var(--surface)] px-6 py-10 text-center">
+          <span className="grid h-14 w-14 place-items-center rounded-[4px] border border-[var(--border-subtle)] bg-[var(--surface-muted)] text-[var(--text-muted)]" aria-hidden="true">
+            <svg viewBox="0 0 24 24" fill="none" className="h-6 w-6" stroke="currentColor" strokeWidth="1.7" strokeLinecap="round" strokeLinejoin="round">
               <path d="M5 8.5h14l-1.3 12H6.3L5 8.5Z" />
               <path d="M9 9V6a3 3 0 0 1 6 0v3" />
               <path d="M9 13h6" />
             </svg>
           </span>
-          <p className="text-lg font-bold text-[var(--text)]">
+          <p className="text-xl font-bold tracking-tight text-[var(--text)]">
             {t("productList.emptyTitle")}
           </p>
-          <p className="max-w-sm text-sm leading-relaxed text-[var(--text-muted)]">
+          <p className="max-w-sm font-serif text-base leading-relaxed text-[var(--text-muted)]">
             {t("productList.empty")}
           </p>
-        </Card>
+        </div>
         {actionError ? <ErrorBox message={actionError} /> : null}
       </div>
     );
   }
 
   return (
-    <div id="product-list" className="space-y-3">
+    <div id="product-list" className="space-y-5">
       {listToolbar}
       {actionError ? <ErrorBox message={actionError} /> : null}
+      <div className="border-t border-[var(--border-subtle)]">
       {products.map((product) => {
         const checkPending = pendingCheckId === product.id;
         const togglePending = pendingToggleId === product.id;
         const isConfirming = confirmingDeleteId === product.id;
         return (
-          <Card
+          <div
             key={product.id}
             id={`product-row-${product.id}`}
             tabIndex={-1}
-            className="grid min-w-0 gap-3 border-[var(--border-subtle)] p-3 transition-all motion-reduce:transition-none sm:grid-cols-[minmax(0,1fr)_auto] sm:items-center sm:gap-6 sm:p-5 sm:transition-all sm:hover:-translate-y-0.5 sm:hover:border-[var(--accent-ring)] sm:hover:shadow-lg"
+            className="grid min-w-0 gap-4 border-b border-[var(--border-subtle)] py-5 focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-inset focus-visible:ring-[var(--accent-ring)] sm:grid-cols-[minmax(0,1fr)_auto] sm:items-center sm:gap-6 sm:py-6"
           >
             <div className="flex min-w-0 items-start gap-3 sm:gap-4">
               {product.imagePath ? (
@@ -264,32 +263,32 @@ export function ProductList() {
                   aria-label={t("productList.openImage", {
                     name: product.name ?? product.url,
                   })}
-                  className="shrink-0 cursor-zoom-in self-start rounded-2xl focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-[var(--accent-ring)]"
+                  className="shrink-0 cursor-zoom-in self-start rounded-[4px] focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-[var(--accent-ring)] focus-visible:ring-offset-2 focus-visible:ring-offset-[var(--page)]"
                 >
                   <img
                     src={`/api/images/${product.id}`}
                     alt={product.name ?? product.url}
-                    className="h-14 w-14 shrink-0 overflow-hidden rounded-2xl bg-[var(--surface-muted)] object-cover sm:h-24 sm:w-24"
+                    className="h-16 w-16 shrink-0 overflow-hidden rounded-[4px] border border-[var(--border-subtle)] bg-[var(--surface-muted)] object-cover sm:h-24 sm:w-24"
                     loading="lazy"
                   />
                 </button>
               ) : (
-                <div className="grid h-14 w-14 shrink-0 place-items-center rounded-2xl bg-[var(--surface-muted)] text-[var(--accent)] sm:h-24 sm:w-24" aria-hidden="true">
-                  <svg viewBox="0 0 24 24" fill="none" className="h-7 w-7 sm:h-9 sm:w-9" stroke="currentColor" strokeWidth="1.7" strokeLinecap="round" strokeLinejoin="round">
+                <div className="grid h-16 w-16 shrink-0 place-items-center rounded-[4px] border border-[var(--border-subtle)] bg-[var(--surface-muted)] text-[var(--text-muted)] sm:h-24 sm:w-24" aria-hidden="true">
+                  <svg viewBox="0 0 24 24" fill="none" className="h-7 w-7 sm:h-9 sm:w-9" stroke="currentColor" strokeWidth="1.6" strokeLinecap="round" strokeLinejoin="round">
                     <path d="M5 8.5h14l-1.3 12H6.3L5 8.5Z" />
                     <path d="M9 9V6a3 3 0 0 1 6 0v3" />
                   </svg>
                 </div>
               )}
               <div className="min-w-0 flex-1 space-y-2">
-                <p className="truncate text-xs font-semibold text-[var(--text-muted)]">
+                <p className="truncate font-mono text-[11px] font-medium uppercase tracking-[0.06em] text-[var(--text-muted)]">
                   {storeLabel(product.url)}
                 </p>
                 <div className="flex min-w-0 flex-wrap items-center gap-1.5 sm:gap-2">
                   <Link
                     to={`/products/${product.id}`}
                     title={product.url}
-                    className={`min-w-0 max-w-full truncate text-base font-bold tracking-tight transition-colors hover:text-[var(--accent)] sm:text-lg ${
+                    className={`min-w-0 max-w-full truncate rounded-sm font-sans text-lg font-bold tracking-tight underline-offset-4 transition-colors hover:underline focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-[var(--accent-ring)] focus-visible:ring-offset-2 focus-visible:ring-offset-[var(--page)] sm:text-xl ${
                       product.active
                         ? "text-[var(--text)]"
                         : "text-[var(--text-muted)]"
@@ -315,7 +314,7 @@ export function ProductList() {
                   {product.currentPrice != null ? (
                     <>
                       <span
-                        className={`text-xl font-bold tracking-tight tabular-nums sm:text-2xl ${
+                        className={`font-serif text-2xl font-medium tracking-tight tabular-nums sm:text-[1.75rem] ${
                           product.active
                             ? "text-[var(--text)]"
                             : "text-[var(--text-muted)]"
@@ -342,9 +341,8 @@ export function ProductList() {
               </div>
             </div>
             <div className="flex w-full flex-wrap items-center justify-between gap-1.5 sm:w-auto sm:justify-end sm:gap-2">
-              <Button
+              <ButtonSecondary
                 aria-label={t("productList.checkNow")}
-                className="px-3 sm:px-4"
                 onClick={() => handleCheckNow(product.id)}
                 disabled={checkPending || togglePending}
               >
@@ -356,7 +354,7 @@ export function ProductList() {
                     <span className="hidden sm:inline">{t("productList.checkNow")}</span>
                   </>
                 )}
-              </Button>
+              </ButtonSecondary>
               <ButtonSecondary
                 aria-label={product.active ? t("productList.pause") : t("productList.resume")}
                 onClick={() => handleToggleActive(product.id)}
@@ -395,7 +393,6 @@ export function ProductList() {
                 </>
               ) : (
                 <ButtonDanger
-                  className="border-transparent bg-transparent px-2 text-[var(--text-muted)] shadow-none hover:bg-[var(--danger-muted)] hover:text-[var(--danger)] sm:px-3"
                   onClick={() => {
                     setActionError(null);
                     setConfirmingDeleteId(product.id);
@@ -406,9 +403,10 @@ export function ProductList() {
                 </ButtonDanger>
               )}
             </div>
-          </Card>
+          </div>
         );
       })}
+      </div>
 
       {lightbox ? (
         <Lightbox
@@ -498,7 +496,7 @@ const Lightbox = forwardRef<HTMLDivElement, LightboxProps>(function Lightbox(
       <img
         src={`/api/images/${imageId}`}
         alt={alt}
-        className="max-h-[85vh] max-w-[90vw] rounded-xl object-contain"
+        className="max-h-[85vh] max-w-[90vw] rounded-[4px] object-contain"
         onClick={(e) => e.stopPropagation()}
       />
     </div>

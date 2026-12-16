@@ -11,8 +11,7 @@ import { ProductEditForm } from "../components/product-edit-form";
 import { useI18n } from "../lib/i18n";
 import {
   Badge,
-  ButtonSecondary,
-  Card,
+  Button,
   ErrorBox,
   Spinner,
   formatDateTime,
@@ -79,7 +78,7 @@ export function ProductDetailPage() {
           <div className="mt-4">
             <Link
               to="/"
-              className="text-sm font-semibold text-[var(--text-muted)] transition-colors hover:text-[var(--accent-strong)]"
+              className="inline-flex min-h-10 items-center rounded-lg text-sm font-semibold text-[var(--text-muted)] transition-colors hover:text-[var(--text)] focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-[var(--accent-ring)] focus-visible:ring-offset-2 focus-visible:ring-offset-[var(--page)]"
             >
               {t("detail.back")}
             </Link>
@@ -101,54 +100,54 @@ export function ProductDetailPage() {
 
   return (
     <AuthGate>
-      <AppShell mainClassName="space-y-6">
-        <div className="space-y-4">
+      <AppShell mainClassName="space-y-10">
+        <div className="space-y-5">
           <Link
             to="/"
-            className="inline-flex min-h-10 items-center gap-2 rounded-xl px-3 text-sm font-semibold text-[var(--text-muted)] transition-colors hover:bg-[var(--surface-muted)] hover:text-[var(--accent-strong)] focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-[var(--accent-ring)]"
+            className="inline-flex min-h-10 items-center gap-2 rounded-lg text-[13px] font-semibold text-[var(--text-muted)] transition-colors hover:text-[var(--text)] focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-[var(--accent-ring)] focus-visible:ring-offset-2 focus-visible:ring-offset-[var(--page)]"
           >
             {t("detail.back")}
           </Link>
-          <Card className="overflow-hidden border-[var(--accent)]/10 bg-[linear-gradient(125deg,var(--surface),var(--surface-muted))] p-4 sm:p-6">
-            <div className="grid gap-5 sm:grid-cols-[minmax(0,1fr)_auto] sm:items-center">
+          <section className="rounded-xl border border-[var(--border-subtle)] bg-[var(--surface)] p-5 sm:p-8">
+            <div className="grid gap-6 sm:grid-cols-[minmax(0,1fr)_auto] sm:items-center">
               <div className="flex min-w-0 items-start gap-4 sm:gap-5">
                 {product.imagePath ? (
                   <img
                     src={`/api/images/${product.id}`}
                     alt={product.name ?? product.url}
-                    className="h-24 w-24 shrink-0 rounded-2xl border border-[var(--border-subtle)] bg-[var(--surface)] object-cover shadow-sm sm:h-32 sm:w-32"
+                    className="h-24 w-24 shrink-0 rounded-[4px] border border-[var(--border-subtle)] bg-[var(--surface-muted)] object-cover sm:h-32 sm:w-32"
                   />
                 ) : (
-                  <div className="grid h-24 w-24 shrink-0 place-items-center rounded-2xl bg-[var(--accent-muted)] text-[var(--accent-strong)] sm:h-32 sm:w-32" aria-hidden="true">
-                    <svg viewBox="0 0 24 24" fill="none" className="h-10 w-10" stroke="currentColor" strokeWidth="1.7" strokeLinecap="round" strokeLinejoin="round">
+                  <div className="grid h-24 w-24 shrink-0 place-items-center rounded-[4px] border border-[var(--border-subtle)] bg-[var(--surface-muted)] text-[var(--text-muted)] sm:h-32 sm:w-32" aria-hidden="true">
+                    <svg viewBox="0 0 24 24" fill="none" className="h-10 w-10" stroke="currentColor" strokeWidth="1.6" strokeLinecap="round" strokeLinejoin="round">
                       <path d="M5 8.5h14l-1.3 12H6.3L5 8.5Z" />
                       <path d="M9 9V6a3 3 0 0 1 6 0v3" />
                     </svg>
                   </div>
                 )}
-                <div className="min-w-0 space-y-2">
+                <div className="min-w-0 space-y-2.5">
                   <Badge tone={product.active ? "success" : "neutral"}>
                     {product.active ? t("detail.active") : t("detail.paused")}
                   </Badge>
-                  <h1 className="line-clamp-2 text-xl font-bold tracking-tight text-[var(--text)] sm:text-2xl" title={product.url}>
+                  <h1 className="line-clamp-2 text-2xl font-bold leading-tight tracking-tight text-[var(--text)] sm:text-3xl" title={product.url}>
                     {product.name ?? product.url}
                   </h1>
-                  <p className="max-w-xl truncate text-xs text-[var(--text-muted)] sm:text-sm">
+                  <p className="max-w-xl truncate font-mono text-[11px] text-[var(--text-muted)] sm:text-xs">
                     {product.url}
                   </p>
                 </div>
               </div>
-              <div className="flex flex-row items-end justify-between gap-4 border-t border-[var(--border-subtle)] pt-4 sm:min-w-56 sm:flex-col sm:items-end sm:border-0 sm:pt-0">
+              <div className="flex flex-row items-end justify-between gap-4 border-t border-[var(--border-subtle)] pt-4 sm:min-w-60 sm:flex-col sm:items-end sm:border-0 sm:pt-0">
                 <div className="space-y-1 sm:text-right">
-                  <p className="text-xs font-semibold uppercase tracking-wider text-[var(--text-muted)]">
+                  <p className="font-mono text-[11px] font-medium uppercase tracking-[0.12em] text-[var(--text-muted)]">
                     {t("detail.priceNow")}
                   </p>
                   {product.currentPrice != null ? (
-                    <p className="text-3xl font-bold tracking-tight text-[var(--text)] tabular-nums sm:text-4xl">
+                    <p className="font-serif text-4xl font-medium leading-none tracking-tight text-[var(--text)] tabular-nums sm:text-5xl">
                       {formatPrice(product.currentPrice, product.currency)}
                     </p>
                   ) : (
-                    <p className="text-lg font-semibold text-[var(--text-muted)]">
+                    <p className="text-lg font-medium text-[var(--text-muted)]">
                       {t("detail.noPrice")}
                     </p>
                   )}
@@ -160,8 +159,7 @@ export function ProductDetailPage() {
                     })}
                   </p>
                 </div>
-                <ButtonSecondary
-                  className="border-transparent bg-[var(--accent)] text-[var(--accent-fg)] shadow-sm hover:bg-[var(--accent-hover)]"
+                <Button
                   onClick={() => {
                     setCheckError(null);
                     checkNow.reset();
@@ -183,11 +181,11 @@ export function ProductDetailPage() {
                   ) : (
                     t("detail.checkNow")
                   )}
-                </ButtonSecondary>
+                </Button>
               </div>
             </div>
             {product.lastCheckStatus === "failed" && !checkNow.data ? (
-              <p className="mt-4 rounded-xl bg-[var(--warning-muted)] px-4 py-3 text-sm font-medium text-[var(--warning)]">
+              <p className="mt-5 rounded-lg border border-[var(--warning)]/20 bg-[var(--warning-muted)] px-4 py-3 text-sm font-medium text-[var(--warning)]">
                 {t("detail.checkFailed", {
                   reason:
                     product.lastCheckError ?? t("detail.checkFailedUnknown"),
@@ -195,12 +193,12 @@ export function ProductDetailPage() {
               </p>
             ) : null}
             {checkErrorMessage ? (
-              <div className="mt-4">
+              <div className="mt-5">
                 <ErrorBox message={checkErrorMessage} />
               </div>
             ) : null}
             {checkNow.data?.check.status === "changed" ? (
-              <p className="mt-4 rounded-xl bg-[var(--deal-muted)] px-4 py-3 text-sm font-semibold text-[var(--deal)]">
+              <p className="mt-5 rounded-lg border border-[var(--deal)]/20 bg-[var(--deal-muted)] px-4 py-3 text-sm font-semibold text-[var(--deal)]">
                 {t("detail.priceChanged", {
                   prices: `${
                     checkNow.data.check.oldPrice != null
@@ -214,32 +212,32 @@ export function ProductDetailPage() {
               </p>
             ) : null}
             {checkNow.data?.check.status === "unchanged" ? (
-              <p className="mt-4 text-sm text-[var(--text-muted)]">
+              <p className="mt-5 text-sm text-[var(--text-muted)]">
                 {t("detail.priceUnchanged", {
                   price: formatPrice(checkNow.data.check.price, product.currency),
                 })}
               </p>
             ) : null}
             {checkNow.data?.check.status === "unavailable" ? (
-              <p className="mt-4 text-sm font-medium text-[var(--warning)]">
+              <p className="mt-5 text-sm font-medium text-[var(--warning)]">
                 {t("detail.unavailable")}
               </p>
             ) : null}
             {checkNow.data?.check.status === "failed" ? (
-              <p className="mt-4 text-sm font-medium text-[var(--danger)]">
+              <p className="mt-5 text-sm font-medium text-[var(--danger)]">
                 {t("detail.checkFailed", { reason: checkNow.data.check.reason })}
               </p>
             ) : null}
-          </Card>
+          </section>
         </div>
 
-        <Card className="p-4 sm:p-6">
-          <div className="mb-4 flex flex-wrap items-center justify-between gap-3">
+        <section className="border-t border-[var(--border-subtle)] pt-8">
+          <div className="mb-5 flex flex-wrap items-center justify-between gap-3">
             <div>
-              <p className="text-xs font-semibold uppercase tracking-wider text-[var(--text-muted)]">
+              <p className="font-mono text-[11px] font-medium uppercase tracking-[0.12em] text-[var(--text-muted)]">
                 {t("detail.historyEyebrow")}
               </p>
-              <h2 className="mt-1 text-xl font-bold tracking-tight text-[var(--text)] sm:text-2xl">
+              <h2 className="mt-1 text-2xl font-bold tracking-tight text-[var(--text)] sm:text-[1.75rem]">
                 {t("detail.priceHistory")}
               </h2>
             </div>
@@ -251,14 +249,14 @@ export function ProductDetailPage() {
             fallbackPrice={product.currentPrice}
             fallbackCheckedAt={product.createdAt}
           />
-        </Card>
+        </section>
 
-        <Card>
-          <h2 className="mb-4 text-xl font-bold tracking-tight text-[var(--text)]">
+        <section className="border-t border-[var(--border-subtle)] pt-8">
+          <h2 className="mb-5 text-2xl font-bold tracking-tight text-[var(--text)] sm:text-[1.75rem]">
             {t("detail.settings")}
           </h2>
           <ProductEditForm product={product} />
-        </Card>
+        </section>
       </AppShell>
     </AuthGate>
   );

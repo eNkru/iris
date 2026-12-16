@@ -375,28 +375,30 @@ module.exports = {
 Use Tailwind v4 `@custom-variant dark` and semantic CSS variables for theme-specific
 brand/chart roles. Do not hardcode a light surface into shared components.
 
-Iris now uses a **bright shopping-companion palette** in
-`apps/web/src/index.css`:
+Iris uses a **warm editorial palette** in `apps/web/src/index.css`, based on
+[`docs/design-md/anthropic/DESIGN.md`](../../../docs/design-md/anthropic/DESIGN.md):
 
 | Role | Tokens | Light direction | Dark direction |
 |---|---|---|---|
-| Page/surface | `--page`, `--surface`, `--surface-raised`, `--surface-muted`, `--border-subtle` | Cream + warm white | Warm charcoal + cocoa |
-| Brand/action | `--accent`, `--accent-hover`, `--accent-fg`, `--accent-ring` | Contrast-safe coral | Soft coral with dark ink foreground |
-| Text on accent tint | `--accent-strong`, `--accent-muted` | Dark coral on blush | Pale coral on deep cocoa tint |
-| Savings / good deal | `--deal`, `--deal-muted` | Deep green on pale mint | Bright mint on dark green |
+| Page/surface | `--page`, `--surface`, `--surface-raised`, `--surface-muted`, `--border-subtle` | Ivory + oat | Warm charcoal + dark oat |
+| Brand/action | `--accent`, `--accent-hover`, `--accent-fg`, `--accent-ring` | Ink fill with ivory foreground | Ivory fill with ink foreground |
+| Text on accent tint | `--accent-strong`, `--accent-muted` | Ink on oat | Ivory on charcoal |
+| Savings / good deal | `--deal`, `--deal-muted` | Deep green on pale sage | Soft sage on dark green |
 | Caution/error | `--warning*`, `--danger*` | Separate amber/red semantics | Contrast-safe dark equivalents |
-| Chart | `--chart-grid`, `--chart-axis`, `--chart-line`, `--chart-dot`, `--chart-area*` | Coral series + warm grid | Coral series + warm charcoal grid |
+| Chart | `--chart-grid`, `--chart-axis`, `--chart-line`, `--chart-dot`, `--chart-area*` | Ink series + warm grid | Ivory series + charcoal grid |
+| Footer | `--footer`, `--footer-text`, `--footer-muted`, `--footer-hairline` | Near-black band | Deeper near-black band |
 
 Rules:
-- Use `--accent` for primary actions/brand, `--deal` only for savings or success;
-  do not use color alone to convey status.
+- Use `--accent` for primary actions; reserve `--deal` for savings or success.
+  Status must not be conveyed by color alone.
 - Keep utility status shades (`text-red-*`, `text-amber-*`, `text-emerald-*`)
   semantically distinct. Prefer `--warning` / `--danger` when coloring a full
   shared component; never repurpose a warning as a deal color.
-- The chart's SVG continues to use `var(--chart-*)`; both theme palettes must be
-  checked in the browser.
-- The Iris rainbow/sun mark and favicon remain static SVG brand assets; theme
-  changes do not rewrite them.
+- Use the local-only font stacks (`--font-sans`, `--font-serif`, `--font-mono`)
+  declared in `@theme`; do not add external font requests because CSP permits
+  fonts from `'self'` only.
+- The brand mark uses `currentColor` and follows the ink/ivory theme; the favicon
+  remains a static SVG asset. Theme changes must not rewrite that contract.
 - Theme persistence, the `.dark` class, system preference, and FOUC behavior are
   owned by `lib/theme.tsx` + `index.html`; redesign must not alter that contract.
 - Keep mobile navigation and controls touch-accessible; do not place a fixed

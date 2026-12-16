@@ -145,7 +145,7 @@ export function TelegramHelpTooltip({
         type="button"
         aria-label={t("tooltip.aria")}
         aria-describedby={open ? tooltipId : undefined}
-        className="grid h-11 w-11 shrink-0 place-items-center rounded-xl border border-[var(--border-subtle)] bg-[var(--surface)] text-[var(--text-muted)] shadow-sm transition-colors hover:bg-[var(--surface-muted)] focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-[var(--accent-ring)] sm:h-6 sm:w-6 sm:rounded-full sm:shadow-none"
+        className="grid h-11 w-11 shrink-0 place-items-center rounded-lg border border-[var(--border-subtle)] bg-[var(--surface)] text-[13px] font-semibold text-[var(--text-muted)] transition-colors hover:border-[var(--border-strong)] hover:bg-[var(--surface-muted)] hover:text-[var(--text)] focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-[var(--accent-ring)] sm:h-7 sm:w-7 sm:rounded-full"
         onClick={toggle}
       >
         ?
@@ -154,9 +154,9 @@ export function TelegramHelpTooltip({
         <span
           id={tooltipId}
           role="tooltip"
-          className="absolute bottom-full left-0 z-10 mb-2 w-72 rounded-2xl border border-[var(--border-subtle)] bg-[var(--surface)] p-4 text-xs text-[var(--text)] shadow-xl"
+          className="absolute bottom-full left-0 z-10 mb-2 w-72 rounded-xl border border-[var(--border-strong)] bg-[var(--surface)] p-4 text-xs leading-relaxed text-[var(--text)]"
         >
-          <span className="mb-1.5 block font-bold text-[var(--text)]">
+          <span className="mb-2 block font-mono text-[11px] font-medium uppercase tracking-[0.08em] text-[var(--text-muted)]">
             {heading}
           </span>
           <ol className="list-decimal space-y-1 pl-4">

@@ -9,18 +9,16 @@ import { useI18n } from "../lib/i18n";
 import { BrandMark } from "./brand-mark";
 import { LanguageToggle } from "./language-toggle";
 import { ThemeToggle } from "./theme-toggle";
-import { ButtonSecondary, Spinner } from "./ui";
+import { Spinner } from "./ui";
 
 /**
  * Sticky top navigation for authenticated pages: brand monogram + app links +
  * user email + sign out. Theme + language toggles live in the right cluster.
  * Project repo/issues links intentionally live only in the footer.
  *
- * Navigation swaps: `next/navigation` `usePathname`/`useRouter` and
- * `next/link` `<Link href>` → React Router `useLocation().pathname`/
- * `useNavigate` and `<Link to>`. `router.refresh()` (no SPA equivalent) is
- * replaced by `queryClient.clear()` (drops cached session/user data) then
- * `navigate("/login")`.
+ * Visual language (docs/design-md/anthropic/DESIGN.md): ivory canvas header
+ * separated by a hairline, serif wordmark, small rounded-full nav pills with
+ * the active section one oat step darker.
  */
 export function AppNav() {
   const pathname = useLocation().pathname;
@@ -40,8 +38,7 @@ export function AppNav() {
       navigate("/login", { replace: true });
     } catch {
       // Network/API failure: stay signed in, tell the user, keep the button
-      // usable for a retry. (An unhandled rejection here would hit the
-      // process-level handler on the server — but this is client-side.)
+      // usable for a retry.
       setSignOutError(true);
     } finally {
       setSigningOut(false);
@@ -59,10 +56,10 @@ export function AppNav() {
       <Link
         to={href}
         aria-current={active ? "page" : undefined}
-        className={`min-h-11 flex-1 rounded-xl px-2 py-2 text-center text-xs font-semibold transition-colors focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-[var(--accent-ring)] focus-visible:ring-offset-2 focus-visible:ring-offset-[var(--page)] sm:flex-none sm:px-3 sm:text-sm ${
+        className={`inline-flex min-h-11 flex-1 items-center justify-center rounded-full border px-3.5 text-center text-[13px] font-semibold tracking-[0.01em] transition-colors focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-[var(--accent-ring)] focus-visible:ring-offset-2 focus-visible:ring-offset-[var(--page)] sm:min-h-7 sm:flex-none sm:px-4 ${
           active
-            ? "bg-[var(--accent-muted)] text-[var(--accent-strong)]"
-            : "text-[var(--text-muted)] hover:bg-[var(--surface-muted)] hover:text-[var(--text)]"
+            ? "border-[var(--border-strong)] bg-[var(--surface-muted)] text-[var(--text)]"
+            : "border-[var(--border-subtle)] bg-[var(--surface)] text-[var(--text-muted)] hover:bg-[var(--surface-muted)] hover:text-[var(--text)]"
         }`}
       >
         {label}
@@ -71,30 +68,34 @@ export function AppNav() {
   };
 
   return (
-    <header className="sticky top-0 z-40 border-b border-[var(--border-subtle)]/80 bg-[var(--surface)]/90 backdrop-blur-xl">
-      <div className="mx-auto grid max-w-6xl grid-cols-[auto_minmax(0,1fr)] items-center gap-x-2 gap-y-2 px-3 py-2 sm:grid-cols-[auto_1fr_auto] sm:gap-x-5 sm:px-6 sm:py-3 lg:px-8">
+    <header className="sticky top-0 z-40 border-b border-[var(--border-subtle)] bg-[var(--page)]/95 backdrop-blur-md">
+      <div className="mx-auto grid max-w-6xl grid-cols-[auto_minmax(0,1fr)] items-center gap-x-2 gap-y-2 px-3 py-2.5 sm:grid-cols-[auto_1fr_auto] sm:gap-x-6 sm:px-6 sm:py-3 lg:px-8">
         <Link
           to="/"
-          className="inline-flex min-w-0 items-center gap-1.5 rounded-xl text-[var(--text)] focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-[var(--accent-ring)] focus-visible:ring-offset-2 focus-visible:ring-offset-[var(--page)] sm:gap-2"
+          className="inline-flex min-w-0 items-center gap-2 rounded-lg text-[var(--text)] focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-[var(--accent-ring)] focus-visible:ring-offset-2 focus-visible:ring-offset-[var(--page)]"
         >
           <BrandMark className="h-7 w-7 shrink-0" decorative />
-          <span className="text-lg font-bold tracking-tight sm:text-xl">
+          <span className="font-serif text-xl font-medium leading-none tracking-tight sm:text-2xl">
             {t("brand.name")}
           </span>
         </Link>
-        <nav className="col-span-2 row-start-2 flex gap-2 sm:col-span-1 sm:col-start-2 sm:row-start-auto sm:justify-start" aria-label={t("nav.main")}>
+        <nav
+          className="col-span-2 row-start-2 flex gap-2 sm:col-span-1 sm:col-start-2 sm:row-start-auto sm:justify-start"
+          aria-label={t("nav.main")}
+        >
           {navLink("/", t("nav.products"))}
           {navLink("/settings", t("nav.settings"))}
         </nav>
-        <div className="col-start-2 row-start-1 flex min-w-0 items-center justify-end gap-1 sm:col-start-3 sm:gap-2">
+        <div className="col-start-2 row-start-1 flex min-w-0 items-center justify-end gap-1.5 sm:col-start-3 sm:gap-2">
           <LanguageToggle />
           <ThemeToggle />
-          <span className="hidden max-w-[12rem] truncate text-sm text-[var(--text-muted)] xl:inline">
+          <span className="hidden max-w-[12rem] truncate font-mono text-[11px] uppercase tracking-[0.04em] text-[var(--text-muted)] xl:inline">
             {loaded ? user?.email ?? "" : "…"}
           </span>
-          <ButtonSecondary
+          <button
+            type="button"
             aria-label={signingOut ? t("nav.signingOut") : t("nav.signOut")}
-            className="min-h-10 w-10 px-2 text-xs sm:min-h-11 sm:w-auto sm:px-4 sm:text-sm"
+            className="inline-flex min-h-11 min-w-11 items-center justify-center gap-1.5 rounded-[10px] border border-[var(--border-strong)] bg-[var(--surface-muted)] px-2 text-xs font-semibold text-[var(--text)] transition-colors hover:border-[var(--accent-ring)] hover:bg-[var(--surface)] focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-[var(--accent-ring)] focus-visible:ring-offset-2 focus-visible:ring-offset-[var(--page)] disabled:cursor-not-allowed disabled:opacity-45 sm:min-h-9 sm:px-3.5 sm:text-[13px]"
             onClick={handleSignOut}
             disabled={signingOut}
             title={signOutError ? t("nav.signOutError") : undefined}
@@ -110,7 +111,7 @@ export function AppNav() {
                 <span className="hidden sm:inline">{t("nav.signOut")}</span>
               </>
             )}
-          </ButtonSecondary>
+          </button>
           {signOutError ? (
             <span role="alert" className="text-xs text-[var(--danger)]">
               {t("nav.signOutError")}

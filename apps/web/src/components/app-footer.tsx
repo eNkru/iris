@@ -33,25 +33,39 @@ function IssuesIcon({ className = "h-4 w-4" }: { className?: string }) {
   );
 }
 
-const externalLinkClass =
-  "inline-flex min-h-10 items-center gap-1.5 rounded-lg text-sm font-semibold text-[var(--text-muted)] transition-colors hover:text-[var(--accent-strong)] focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-[var(--accent-ring)] focus-visible:ring-offset-2 focus-visible:ring-offset-[var(--page)]";
+const linkBase =
+  "inline-flex min-h-10 items-center gap-1.5 rounded-lg text-[13px] font-semibold tracking-[0.01em] transition-colors focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-offset-2";
+
+const linkTones = {
+  light:
+    "text-[var(--text-muted)] hover:text-[var(--text)] focus-visible:ring-[var(--accent-ring)] focus-visible:ring-offset-[var(--page)]",
+  dark:
+    "text-[var(--footer-muted)] hover:text-[var(--footer-text)] focus-visible:ring-[var(--footer-text)] focus-visible:ring-offset-[var(--footer)]",
+} as const;
 
 /**
- * Shared project links (repo + issues). Used by the full app footer and the
- * compact login footer so URL/i18n stay in one place.
+ * Shared project links (repo + issues). Used by the full app footer (dark ink
+ * band) and the compact login footer (light canvas) so URL/i18n stay in one
+ * place.
  */
-export function ProjectLinks({ className = "" }: { className?: string }) {
+export function ProjectLinks({
+  className = "",
+  tone = "light",
+}: {
+  className?: string;
+  tone?: keyof typeof linkTones;
+}) {
   const { t } = useI18n();
   return (
     <nav
       aria-label={t("footer.navLabel")}
-      className={`flex flex-wrap items-center gap-x-4 gap-y-2 ${className}`}
+      className={`flex flex-wrap items-center gap-x-5 gap-y-2 ${className}`}
     >
       <a
         href={PROJECT_REPO_URL}
         target="_blank"
         rel="noopener noreferrer"
-        className={externalLinkClass}
+        className={`${linkBase} ${linkTones[tone]}`}
       >
         <GitHubIcon />
         {t("footer.repo")}
@@ -60,7 +74,7 @@ export function ProjectLinks({ className = "" }: { className?: string }) {
         href={PROJECT_ISSUES_URL}
         target="_blank"
         rel="noopener noreferrer"
-        className={externalLinkClass}
+        className={`${linkBase} ${linkTones[tone]}`}
       >
         <IssuesIcon />
         {t("footer.issues")}
@@ -70,18 +84,24 @@ export function ProjectLinks({ className = "" }: { className?: string }) {
 }
 
 /**
- * Authenticated-page footer: tagline + repo/issues entry points (footer-only
- * placement — no GitHub controls in the top nav).
+ * Authenticated-page footer: near-black closing band with the tagline in serif
+ * and repo/issues entry points (footer-only placement — no GitHub controls in
+ * the top nav).
  */
 export function AppFooter() {
   const { t } = useI18n();
   return (
-    <footer className="mt-auto border-t border-[var(--border-subtle)] bg-[var(--surface)]/80 pb-24 sm:pb-0">
-      <div className="mx-auto flex max-w-6xl flex-col gap-3 px-4 py-4 sm:flex-row sm:items-center sm:justify-between sm:px-6 lg:px-8">
-        <p className="text-sm text-[var(--text-muted)]">
-          {t("footer.tagline")}
-        </p>
-        <ProjectLinks />
+    <footer className="mt-auto bg-[var(--footer)] text-[var(--footer-muted)]">
+      <div className="mx-auto flex max-w-6xl flex-col gap-5 px-4 py-12 sm:flex-row sm:items-end sm:justify-between sm:px-6 sm:py-16 lg:px-8">
+        <div className="space-y-2">
+          <p className="font-mono text-[11px] uppercase tracking-[0.16em] text-[var(--footer-muted)]">
+            {t("brand.name")}
+          </p>
+          <p className="max-w-md font-serif text-xl leading-snug text-[var(--footer-text)] sm:text-2xl">
+            {t("footer.tagline")}
+          </p>
+        </div>
+        <ProjectLinks tone="dark" />
       </div>
     </footer>
   );
