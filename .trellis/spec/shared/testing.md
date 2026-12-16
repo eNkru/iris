@@ -44,6 +44,18 @@ through `pnpm test:acceptance`.
   `concurrency`, inject secrets through `env:` only, and fail (not skip) when the
   secret/service is unavailable. See `docs/acceptance-testing.md`.
 
+## Test toolchain versions
+
+- **vitest 5 + jest-dom 8 are coupled.** `@testing-library/jest-dom` 8 only
+  supports vitest >=5; jest-dom 7 does not support vitest 5. Upgrade them in
+  the same PR, including the root `pnpm-workspace.yaml` `vitest` override, and
+  regenerate `pnpm-lock.yaml` (Dependabot's vitest PR may omit the lockfile).
+- Keep `vitest.config.mts` on the `projects` shape (`unit`, `components`,
+  `acceptance`) with per-project `resolve.alias`; `projects` do not inherit
+  parent aliases.
+- Current verified baseline (2026-12-16): vitest 5.1.2, jest-dom 8.0.0,
+  22 test files / 224 tests.
+
 ## Related docs
 
 - [docs/acceptance-testing.md](../../../docs/acceptance-testing.md) — local
