@@ -145,7 +145,7 @@ export function TelegramHelpTooltip({
         type="button"
         aria-label={t("tooltip.aria")}
         aria-describedby={open ? tooltipId : undefined}
-        className="inline-flex h-6 w-6 items-center justify-center rounded-full border border-stone-300 text-xs font-semibold text-stone-500 transition-colors hover:bg-stone-100 focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-stone-500 dark:border-stone-700 dark:text-stone-400 dark:hover:bg-stone-800 dark:focus-visible:ring-stone-400"
+        className="grid h-11 w-11 shrink-0 place-items-center rounded-xl border border-[var(--border-subtle)] bg-[var(--surface)] text-[var(--text-muted)] shadow-sm transition-colors hover:bg-[var(--surface-muted)] focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-[var(--accent-ring)] sm:h-6 sm:w-6 sm:rounded-full sm:shadow-none"
         onClick={toggle}
       >
         ?
@@ -154,9 +154,9 @@ export function TelegramHelpTooltip({
         <span
           id={tooltipId}
           role="tooltip"
-          className="absolute bottom-full left-0 z-10 mb-2 w-72 rounded-md border border-stone-200 bg-white p-3 text-xs text-stone-700 shadow-lg dark:border-stone-800 dark:bg-stone-900 dark:text-stone-300"
+          className="absolute bottom-full left-0 z-10 mb-2 w-72 rounded-2xl border border-[var(--border-subtle)] bg-[var(--surface)] p-4 text-xs text-[var(--text)] shadow-xl"
         >
-          <span className="mb-1.5 block font-semibold text-stone-900 dark:text-stone-100">
+          <span className="mb-1.5 block font-bold text-[var(--text)]">
             {heading}
           </span>
           <ol className="list-decimal space-y-1 pl-4">

@@ -24,22 +24,22 @@ export function SettingsPage() {
         />
 
         <Card>
-          <h2 className="mb-4 text-base font-semibold tracking-tight text-stone-900 dark:text-stone-100">
+          <h2 className="mb-4 text-lg font-bold tracking-tight text-[var(--text)]">
             {t("settings.alertChannels")}
           </h2>
           <ChannelsSection />
         </Card>
 
         <Card>
-          <h2 className="mb-4 text-base font-semibold tracking-tight text-stone-900 dark:text-stone-100">
+          <h2 className="mb-4 text-lg font-bold tracking-tight text-[var(--text)]">
             {t("settings.yourSettings")}
           </h2>
           <UserSettingsSection />
         </Card>
 
         {isAdmin ? (
-          <Card>
-            <h2 className="mb-4 text-base font-semibold tracking-tight text-stone-900 dark:text-stone-100">
+          <Card className="border-[var(--accent)]/20">
+            <h2 className="mb-4 text-lg font-bold tracking-tight text-[var(--text)]">
               {t("settings.globalAdmin")}
             </h2>
             <AdminSettingsSection />

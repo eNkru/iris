@@ -74,13 +74,13 @@ export function UserSettingsSection() {
               }}
               disabled={updateUserSettings.isPending}
             />
-            <p className="mt-1 text-xs text-stone-500 dark:text-stone-400">
+            <p className="mt-1 text-xs text-[var(--text-muted)]">
               {t("userSettings.intervalHint")}
             </p>
           </div>
           {errorMessage ? <ErrorBox message={errorMessage} /> : null}
           {savedFlash ? (
-            <p className="text-sm text-emerald-700 dark:text-emerald-400">
+            <p className="text-sm font-semibold text-[var(--deal)]">
               {t("userSettings.saved")}
             </p>
           ) : null}

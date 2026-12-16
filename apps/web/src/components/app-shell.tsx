@@ -15,10 +15,10 @@ export function AppShell({
   mainClassName?: string;
 }) {
   return (
-    <div className="flex min-h-screen flex-col bg-stone-50 dark:bg-stone-950">
+    <div className="flex min-h-screen flex-col bg-[var(--page)] text-[var(--text)]">
       <AppNav />
       <main
-        className={`mx-auto w-full max-w-5xl flex-1 px-6 py-8 ${mainClassName}`}
+        className={`mx-auto w-full max-w-6xl flex-1 px-4 py-6 sm:px-6 sm:py-9 lg:px-8 ${mainClassName}`}
       >
         {children}
       </main>

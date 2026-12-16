@@ -122,7 +122,7 @@ export function ProductEditForm({ product }: { product: ProductOutput }) {
       {/* Programmatically associated with the input via aria-describedby
           so screen readers announce why the field is invalid. */}
       {invalid ? (
-        <p id={errorId} className="mt-1 text-xs text-amber-700 dark:text-amber-400">
+        <p id={errorId} className="mt-1 text-xs text-[var(--warning)]">
           {t("editForm.thresholdInvalid")}
         </p>
       ) : null}
@@ -145,12 +145,12 @@ export function ProductEditForm({ product }: { product: ProductOutput }) {
             setPollIntervalMinutes(e.target.value);
           }}
         />
-        <p className="mt-1 text-xs text-stone-500 dark:text-stone-400">
+        <p className="mt-1 text-xs text-[var(--text-muted)]">
           {t("editForm.intervalHint")}
         </p>
       </div>
 
-      <div className="space-y-3 rounded-md border border-stone-200 bg-stone-50 p-4 dark:border-stone-800 dark:bg-stone-900/50">
+      <div className="space-y-3 rounded-2xl border border-[var(--border-subtle)] bg-[var(--surface-muted)]/60 p-4">
         <div className="flex items-center gap-2">
           <input
             id="any-change"
@@ -159,7 +159,7 @@ export function ProductEditForm({ product }: { product: ProductOutput }) {
             onChange={(e) => {
               setAnyChange(e.target.checked);
             }}
-            className="h-4 w-4 rounded border-stone-300 dark:border-stone-700"
+            className="h-4 w-4 rounded border border-[var(--border-subtle)] accent-[var(--accent)]"
           />
           <Label htmlFor="any-change" className="mb-0">
             {t("editForm.anyChange")}
@@ -172,11 +172,11 @@ export function ProductEditForm({ product }: { product: ProductOutput }) {
           {numberField(riseAbsId, t("editForm.riseAbs"), riseAbs, setRiseAbs, !isThresholdValid(riseAbs))}
           {numberField(fallAbsId, t("editForm.fallAbs"), fallAbs, setFallAbs, !isThresholdValid(fallAbs))}
         </div>
-        <p className="text-xs text-stone-500 dark:text-stone-400">
+        <p className="mt-1 text-xs text-[var(--text-muted)]">
           {t("editForm.thresholdsHint")}
         </p>
         {silentConfig ? (
-          <div className="rounded-md border border-amber-200 bg-amber-50 px-3 py-2 text-sm text-amber-800 dark:border-amber-900 dark:bg-amber-950 dark:text-amber-300">
+          <div className="rounded-xl border border-[var(--warning)]/25 bg-[var(--warning-muted)] px-3 py-2 text-sm font-medium text-[var(--warning)]">
             {t("editForm.silent")}
           </div>
         ) : null}
@@ -186,7 +186,7 @@ export function ProductEditForm({ product }: { product: ProductOutput }) {
       {/* Field-level threshold errors render inline next to each input
           (aria-describedby) — no duplicate aggregate line here. */}
       {savedFlash ? (
-        <p className="text-sm text-emerald-700 dark:text-emerald-400">
+        <p className="text-sm font-semibold text-[var(--deal)]">
           {t("editForm.saved")}
         </p>
       ) : null}

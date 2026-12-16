@@ -103,17 +103,17 @@ export function ChannelsSection() {
             return (
               <div
                 key={channel.id}
-                className="flex items-center justify-between gap-3 rounded-md border border-stone-200 bg-white px-4 py-3 dark:border-stone-800 dark:bg-stone-900"
+                className="flex flex-col gap-3 rounded-2xl border border-[var(--border-subtle)] bg-[var(--surface-raised)] px-4 py-3 sm:flex-row sm:items-center sm:justify-between"
               >
                 <div>
-                  <p className="text-sm font-medium text-stone-900 dark:text-stone-100">
+                  <p className="text-sm font-semibold text-[var(--text)]">
                     {t("channels.rowTitle", { id: String(channel.config.chatId ?? "?") })}
                   </p>
-                  <p className="text-xs text-stone-500 dark:text-stone-400">
+                  <p className="text-xs text-[var(--text-muted)]">
                     {channel.enabled ? t("channels.enabled") : t("channels.disabled")}
                   </p>
                 </div>
-                <div className="flex items-center gap-2">
+                <div className="flex flex-wrap items-center gap-2">
                   <SegmentedControl
                     label={t("channels.languageLabel")}
                     options={LANGUAGE_OPTIONS}
@@ -157,7 +157,7 @@ export function ChannelsSection() {
           })}
         </div>
       ) : (
-        <p className="text-sm text-stone-500 dark:text-stone-400">{t("channels.empty")}</p>
+        <p className="text-sm text-[var(--text-muted)]">{t("channels.empty")}</p>
       )}
 
       <form onSubmit={onSubmit} className="max-w-md space-y-3">
@@ -173,9 +173,9 @@ export function ChannelsSection() {
             onChange={(e) => setChatId(e.target.value)}
             disabled={createChannel.isPending}
           />
-          <p className="mt-1 text-xs text-stone-500 dark:text-stone-400">
+          <p className="mt-1 text-xs text-[var(--text-muted)]">
             {t("channels.chatIdHint")}
-            <code className="ml-1 rounded bg-stone-100 px-1 dark:bg-stone-800">123456789</code>.
+            <code className="ml-1 rounded-md bg-[var(--surface-muted)] px-1.5 py-0.5 text-[var(--text)]">123456789</code>.
           </p>
         </div>
         <div>

@@ -79,7 +79,7 @@ export function ProductDetailPage() {
           <div className="mt-4">
             <Link
               to="/"
-              className="text-sm font-medium text-stone-500 transition-colors hover:text-[var(--accent)] dark:text-stone-400 dark:hover:text-[var(--accent)]"
+              className="text-sm font-semibold text-[var(--text-muted)] transition-colors hover:text-[var(--accent-strong)]"
             >
               {t("detail.back")}
             </Link>
@@ -102,100 +102,105 @@ export function ProductDetailPage() {
   return (
     <AuthGate>
       <AppShell mainClassName="space-y-6">
-        <div className="space-y-3">
+        <div className="space-y-4">
           <Link
             to="/"
-            className="inline-flex text-sm font-medium text-stone-500 transition-colors hover:text-[var(--accent)] dark:text-stone-400 dark:hover:text-[var(--accent)]"
+            className="inline-flex min-h-10 items-center gap-2 rounded-xl px-3 text-sm font-semibold text-[var(--text-muted)] transition-colors hover:bg-[var(--surface-muted)] hover:text-[var(--accent-strong)] focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-[var(--accent-ring)]"
           >
             {t("detail.back")}
           </Link>
-          <div className="flex flex-wrap items-start justify-between gap-3">
-            <div className="flex min-w-0 gap-4">
-              {product.imagePath ? (
-                <img
-                  src={`/api/images/${product.id}`}
-                  alt={product.name ?? product.url}
-                  className="h-48 w-48 shrink-0 rounded-lg border border-stone-200 object-cover dark:border-stone-700"
-                />
-              ) : null}
-              <div className="min-w-0 space-y-1">
-                <h1
-                  className="truncate text-2xl font-semibold tracking-tight text-stone-900 dark:text-stone-50"
-                  title={product.url}
+          <Card className="overflow-hidden border-[var(--accent)]/10 bg-[linear-gradient(125deg,var(--surface),var(--surface-muted))] p-4 sm:p-6">
+            <div className="grid gap-5 sm:grid-cols-[minmax(0,1fr)_auto] sm:items-center">
+              <div className="flex min-w-0 items-start gap-4 sm:gap-5">
+                {product.imagePath ? (
+                  <img
+                    src={`/api/images/${product.id}`}
+                    alt={product.name ?? product.url}
+                    className="h-24 w-24 shrink-0 rounded-2xl border border-[var(--border-subtle)] bg-[var(--surface)] object-cover shadow-sm sm:h-32 sm:w-32"
+                  />
+                ) : (
+                  <div className="grid h-24 w-24 shrink-0 place-items-center rounded-2xl bg-[var(--accent-muted)] text-[var(--accent-strong)] sm:h-32 sm:w-32" aria-hidden="true">
+                    <svg viewBox="0 0 24 24" fill="none" className="h-10 w-10" stroke="currentColor" strokeWidth="1.7" strokeLinecap="round" strokeLinejoin="round">
+                      <path d="M5 8.5h14l-1.3 12H6.3L5 8.5Z" />
+                      <path d="M9 9V6a3 3 0 0 1 6 0v3" />
+                    </svg>
+                  </div>
+                )}
+                <div className="min-w-0 space-y-2">
+                  <Badge tone={product.active ? "success" : "neutral"}>
+                    {product.active ? t("detail.active") : t("detail.paused")}
+                  </Badge>
+                  <h1 className="line-clamp-2 text-xl font-bold tracking-tight text-[var(--text)] sm:text-2xl" title={product.url}>
+                    {product.name ?? product.url}
+                  </h1>
+                  <p className="max-w-xl truncate text-xs text-[var(--text-muted)] sm:text-sm">
+                    {product.url}
+                  </p>
+                </div>
+              </div>
+              <div className="flex flex-row items-end justify-between gap-4 border-t border-[var(--border-subtle)] pt-4 sm:min-w-56 sm:flex-col sm:items-end sm:border-0 sm:pt-0">
+                <div className="space-y-1 sm:text-right">
+                  <p className="text-xs font-semibold uppercase tracking-wider text-[var(--text-muted)]">
+                    {t("detail.priceNow")}
+                  </p>
+                  {product.currentPrice != null ? (
+                    <p className="text-3xl font-bold tracking-tight text-[var(--text)] tabular-nums sm:text-4xl">
+                      {formatPrice(product.currentPrice, product.currency)}
+                    </p>
+                  ) : (
+                    <p className="text-lg font-semibold text-[var(--text-muted)]">
+                      {t("detail.noPrice")}
+                    </p>
+                  )}
+                  <p className="text-xs text-[var(--text-muted)]" title={formatDateTime(product.lastCheckedAt)}>
+                    {t("detail.lastChecked", {
+                      time: product.lastCheckedAt
+                        ? formatRelativeTime(product.lastCheckedAt, lang)
+                        : "—",
+                    })}
+                  </p>
+                </div>
+                <ButtonSecondary
+                  className="border-transparent bg-[var(--accent)] text-[var(--accent-fg)] shadow-sm hover:bg-[var(--accent-hover)]"
+                  onClick={() => {
+                    setCheckError(null);
+                    checkNow.reset();
+                    checkNow.mutate(
+                      { id: product.id },
+                      {
+                        onError: () =>
+                          setCheckError({
+                            id: product.id,
+                            message: t("detail.checkError"),
+                          }),
+                      },
+                    );
+                  }}
+                  disabled={checkNow.isPending}
                 >
-                  {product.name ?? product.url}
-                </h1>
-                <p className="truncate text-sm text-stone-500 dark:text-stone-400">
-                  {product.url}
-                </p>
+                  {checkNow.isPending ? (
+                    <Spinner label={t("detail.checking")} />
+                  ) : (
+                    t("detail.checkNow")
+                  )}
+                </ButtonSecondary>
               </div>
             </div>
-            <Badge tone={product.active ? "success" : "neutral"}>
-              {product.active ? t("detail.active") : t("detail.paused")}
-            </Badge>
-          </div>
-
-          <div className="flex flex-wrap items-center gap-x-4 gap-y-1 text-sm text-stone-600 dark:text-stone-300">
-            {product.currentPrice != null ? (
-              <span className="text-base font-semibold text-stone-900 dark:text-stone-100">
-                {t("detail.currentPrice", {
-                  price: formatPrice(product.currentPrice, product.currency),
-                })}
-              </span>
-            ) : (
-              <span>{t("detail.noPrice")}</span>
-            )}
-            <span title={formatDateTime(product.lastCheckedAt)}>
-              {t("detail.lastChecked", {
-                time: product.lastCheckedAt
-                  ? formatRelativeTime(product.lastCheckedAt, lang)
-                  : "—",
-              })}
-            </span>
-            {/* Persisted last-check failure (scheduler checks included). Hidden
-                while a fresh manual-check result is displayed below so the
-                same failure is not shown twice. */}
             {product.lastCheckStatus === "failed" && !checkNow.data ? (
-              <span className="text-amber-700 dark:text-amber-300">
+              <p className="mt-4 rounded-xl bg-[var(--warning-muted)] px-4 py-3 text-sm font-medium text-[var(--warning)]">
                 {t("detail.checkFailed", {
                   reason:
                     product.lastCheckError ?? t("detail.checkFailedUnknown"),
                 })}
-              </span>
+              </p>
             ) : null}
-          </div>
-
-          <div className="pt-1">
-            <ButtonSecondary
-              onClick={() => {
-                setCheckError(null);
-                checkNow.reset();
-                checkNow.mutate(
-                  { id: product.id },
-                  {
-                    onError: () =>
-                      setCheckError({
-                        id: product.id,
-                        message: t("detail.checkError"),
-                      }),
-                  },
-                );
-              }}
-              disabled={checkNow.isPending}
-            >
-              {checkNow.isPending ? (
-                <Spinner label={t("detail.checking")} />
-              ) : (
-                t("detail.checkNow")
-              )}
-            </ButtonSecondary>
             {checkErrorMessage ? (
-              <div className="mt-2">
+              <div className="mt-4">
                 <ErrorBox message={checkErrorMessage} />
               </div>
             ) : null}
             {checkNow.data?.check.status === "changed" ? (
-              <p className="mt-2 text-sm text-emerald-700 dark:text-emerald-400">
+              <p className="mt-4 rounded-xl bg-[var(--deal-muted)] px-4 py-3 text-sm font-semibold text-[var(--deal)]">
                 {t("detail.priceChanged", {
                   prices: `${
                     checkNow.data.check.oldPrice != null
@@ -209,34 +214,36 @@ export function ProductDetailPage() {
               </p>
             ) : null}
             {checkNow.data?.check.status === "unchanged" ? (
-              <p className="mt-2 text-sm text-stone-600 dark:text-stone-300">
+              <p className="mt-4 text-sm text-[var(--text-muted)]">
                 {t("detail.priceUnchanged", {
-                  price: formatPrice(
-                    checkNow.data.check.price,
-                    product.currency,
-                  ),
+                  price: formatPrice(checkNow.data.check.price, product.currency),
                 })}
               </p>
             ) : null}
             {checkNow.data?.check.status === "unavailable" ? (
-              <p className="mt-2 text-sm text-amber-700 dark:text-amber-300">
+              <p className="mt-4 text-sm font-medium text-[var(--warning)]">
                 {t("detail.unavailable")}
               </p>
             ) : null}
             {checkNow.data?.check.status === "failed" ? (
-              <p className="mt-2 text-sm text-red-700 dark:text-red-300">
-                {t("detail.checkFailed", {
-                  reason: checkNow.data.check.reason,
-                })}
+              <p className="mt-4 text-sm font-medium text-[var(--danger)]">
+                {t("detail.checkFailed", { reason: checkNow.data.check.reason })}
               </p>
             ) : null}
-          </div>
+          </Card>
         </div>
 
-        <Card>
-          <h2 className="mb-4 text-base font-semibold tracking-tight text-stone-900 dark:text-stone-100">
-            {t("detail.priceHistory")}
-          </h2>
+        <Card className="p-4 sm:p-6">
+          <div className="mb-4 flex flex-wrap items-center justify-between gap-3">
+            <div>
+              <p className="text-xs font-semibold uppercase tracking-wider text-[var(--text-muted)]">
+                {t("detail.historyEyebrow")}
+              </p>
+              <h2 className="mt-1 text-xl font-bold tracking-tight text-[var(--text)] sm:text-2xl">
+                {t("detail.priceHistory")}
+              </h2>
+            </div>
+          </div>
           <PriceChart
             history={history}
             currency={product.currency}
@@ -247,7 +254,7 @@ export function ProductDetailPage() {
         </Card>
 
         <Card>
-          <h2 className="mb-4 text-base font-semibold tracking-tight text-stone-900 dark:text-stone-100">
+          <h2 className="mb-4 text-xl font-bold tracking-tight text-[var(--text)]">
             {t("detail.settings")}
           </h2>
           <ProductEditForm product={product} />

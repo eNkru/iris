@@ -1,49 +1,93 @@
 @import "tailwindcss";
-
-/* Class-based dark mode (Tailwind v4): `.dark` on <html>, toggled by ThemeProvider. */
 @custom-variant dark (&:where(.dark, .dark *));
 
 /*
- * Design tokens — Iris (Ἶρις), goddess of the rainbow & golden-winged messenger.
- * Warm gold/amber accent + warm-neutral (stone) surfaces. Chart SVG colors need
- * CSS vars because Recharts stroke can't take Tailwind utilities directly.
+ * Iris: a bright, warm shopping companion. Coral is the action color; green
+ * signals savings. Keep these semantic tokens separate from Tailwind's stone
+ * and status utility scales so dark:* utilities retain their intended shades.
  */
 :root {
-  --accent: #f59e0b;
-  --accent-hover: #d97706;
-  --accent-fg: #1c1917;
-  --accent-strong: #92400e;
-  --accent-muted: #fef3c7;
-  --accent-ring: #f59e0b;
-  --surface: #ffffff;
-  --surface-muted: #fafaf9;
-  --border-subtle: #e7e5e4;
-  --text: #1c1917;
-  --text-muted: #78716c;
-  --chart-grid: #e7e5e4;
-  --chart-axis: #a8a29e;
-  --chart-line: #d97706;
-  --chart-dot: #d97706;
-  --chart-area: #d97706;
-  --chart-area-fill: #d9770619;
+  color-scheme: light;
+  --page: #fff8f2;
+  --surface: #fffefd;
+  --surface-raised: #ffffff;
+  --surface-muted: #fff0e7;
+  --border-subtle: #f0ddd1;
+  --text: #302821;
+  --text-muted: #786c62;
+  --accent: #c94b32;
+  --accent-hover: #ad3927;
+  --accent-fg: #ffffff;
+  --accent-strong: #a63f2b;
+  --accent-muted: #ffe7dd;
+  --accent-ring: #d96c53;
+  --deal: #167452;
+  --deal-muted: #e4f5ec;
+  --warning: #925718;
+  --warning-muted: #fff1d7;
+  --danger: #b42318;
+  --danger-muted: #ffebe8;
+  --chart-grid: #f0e4dc;
+  --chart-axis: #786c62;
+  --chart-line: #c94b32;
+  --chart-dot: #a63f2b;
+  --chart-area: #c94b32;
+  --chart-area-fill: #c94b321c;
 }
 
 .dark {
-  --accent: #fbbf24;
-  --accent-hover: #f59e0b;
-  --accent-fg: #1c1917;
-  --accent-strong: #fbbf24;
-  --accent-muted: #422006;
-  --accent-ring: #fbbf24;
-  --surface: #1c1917;
-  --surface-muted: #0c0a09;
-  --border-subtle: #292524;
-  --text: #fafaf9;
-  --text-muted: #a8a29e;
-  --chart-grid: #292524;
-  --chart-axis: #78716c;
-  --chart-line: #fbbf24;
-  --chart-dot: #fde68a;
-  --chart-area: #fbbf24;
-  --chart-area-fill: #fbbf2419;
+  color-scheme: dark;
+  --page: #191614;
+  --surface: #24201d;
+  --surface-raised: #2c2622;
+  --surface-muted: #30241f;
+  --border-subtle: #453830;
+  --text: #fff7f1;
+  --text-muted: #c2b2a7;
+  --accent: #ff896b;
+  --accent-hover: #ff9d83;
+  --accent-fg: #2b1711;
+  --accent-strong: #ffad96;
+  --accent-muted: #49291f;
+  --accent-ring: #ff9a80;
+  --deal: #79d5ad;
+  --deal-muted: #183b2d;
+  --warning: #f2c27a;
+  --warning-muted: #44351f;
+  --danger: #ff9b91;
+  --danger-muted: #472321;
+  --chart-grid: #403630;
+  --chart-axis: #c2b2a7;
+  --chart-line: #ff896b;
+  --chart-dot: #ffb49e;
+  --chart-area: #ff896b;
+  --chart-area-fill: #ff896b20;
+}
+
+@layer base {
+  html {
+    background: var(--page);
+  }
+
+  body {
+    min-width: 320px;
+    background:
+      radial-gradient(ellipse at 12% -18%, color-mix(in srgb, var(--accent-muted) 72%, transparent), transparent 42rem),
+      var(--page);
+    color: var(--text);
+    font-family: ui-sans-serif, system-ui, -apple-system, BlinkMacSystemFont, "Segoe UI", sans-serif;
+    -webkit-font-smoothing: antialiased;
+    -moz-osx-font-smoothing: grayscale;
+  }
+
+  button,
+  a,
+  [role="button"] {
+    -webkit-tap-highlight-color: transparent;
+  }
+
+  ::selection {
+    background: var(--accent-muted);
+    color: var(--text);
+  }
 }

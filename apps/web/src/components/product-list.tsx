@@ -15,6 +15,7 @@ import { useI18n } from "../lib/i18n";
 import { TelegramHelpTooltip } from "./telegram-help-tooltip";
 import {
   Badge,
+  Button,
   ButtonDanger,
   ButtonSecondary,
   Card,
@@ -24,6 +25,15 @@ import {
   formatDateTime,
   formatPrice,
 } from "./ui";
+
+/** Return only the store host for a quick shopping-list scan. */
+function storeLabel(url: string): string {
+  try {
+    return new URL(url).hostname.replace(/^www\./, "");
+  } catch {
+    return url;
+  }
+}
 
 /**
  * Product list for the home page: current price, last-checked time, and row
@@ -160,55 +170,73 @@ export function ProductList() {
     );
 
   const listToolbar = (
-    <div className="flex flex-wrap items-center justify-end gap-2">
+    <div className="flex flex-wrap items-center gap-3">
+      <div className="mr-auto flex items-baseline gap-2">
+        <h2 className="text-xl font-bold tracking-tight text-[var(--text)]">
+          {t("home.tracked")}
+        </h2>
+        <span className="rounded-full bg-[var(--surface-muted)] px-2.5 py-1 text-xs font-semibold text-[var(--text-muted)]">
+          {products.length}
+        </span>
+      </div>
       {summaryBox}
-      <div className="flex items-center gap-2">
+      <div className="flex min-w-0 flex-wrap items-center justify-end gap-2">
         <TelegramHelpTooltip />
         <ButtonSecondary
+          aria-label={t("productList.sendSummary")}
           onClick={handleSendSummary}
           disabled={sendSummary.isPending}
+          className="min-w-0 px-3 sm:px-4"
         >
           {sendSummary.isPending ? (
             <Spinner label={t("productList.sending")} />
           ) : (
-            t("productList.sendSummary")
+            <>
+              <span className="sm:hidden">{t("productList.summaryShort")}</span>
+              <span className="hidden sm:inline">{t("productList.sendSummary")}</span>
+            </>
           )}
         </ButtonSecondary>
+        {products.length > 0 ? (
+          <ButtonSecondary onClick={() => refetch()} disabled={isFetching}>
+            {isFetching ? (
+              <Spinner label={t("productList.refreshing")} />
+            ) : (
+              t("productList.refresh")
+            )}
+          </ButtonSecondary>
+        ) : null}
       </div>
-      {products.length > 0 ? (
-        <ButtonSecondary
-          onClick={() => refetch()}
-          disabled={isFetching}
-        >
-          {isFetching ? (
-            <Spinner label={t("productList.refreshing")} />
-          ) : (
-            t("productList.refresh")
-          )}
-        </ButtonSecondary>
-      ) : null}
     </div>
   );
 
   if (products.length === 0) {
     return (
-      <div className="space-y-4">
-        <Card className="flex flex-col items-center gap-2 py-10 text-center">
-          <p className="text-base font-medium text-stone-800 dark:text-stone-200">
+      <div className="space-y-5">
+        {listToolbar}
+        <Card className="flex min-h-56 flex-col items-center justify-center gap-3 bg-[linear-gradient(140deg,var(--surface),var(--surface-muted))] py-10 text-center">
+          <span className="grid h-14 w-14 place-items-center rounded-2xl bg-[var(--deal-muted)] text-[var(--deal)]" aria-hidden="true">
+            <svg viewBox="0 0 24 24" fill="none" className="h-7 w-7" stroke="currentColor" strokeWidth="1.8" strokeLinecap="round" strokeLinejoin="round">
+              <path d="M5 8.5h14l-1.3 12H6.3L5 8.5Z" />
+              <path d="M9 9V6a3 3 0 0 1 6 0v3" />
+              <path d="M9 13h6" />
+            </svg>
+          </span>
+          <p className="text-lg font-bold text-[var(--text)]">
             {t("productList.emptyTitle")}
           </p>
-          <p className="max-w-sm text-sm text-stone-500 dark:text-stone-400">
+          <p className="max-w-sm text-sm leading-relaxed text-[var(--text-muted)]">
             {t("productList.empty")}
           </p>
         </Card>
         {actionError ? <ErrorBox message={actionError} /> : null}
-        {listToolbar}
       </div>
     );
   }
 
   return (
     <div id="product-list" className="space-y-3">
+      {listToolbar}
       {actionError ? <ErrorBox message={actionError} /> : null}
       {products.map((product) => {
         const checkPending = pendingCheckId === product.id;
@@ -219,9 +247,9 @@ export function ProductList() {
             key={product.id}
             id={`product-row-${product.id}`}
             tabIndex={-1}
-            className="flex flex-col gap-4 p-4 outline-none focus-visible:ring-2 focus-visible:ring-[var(--accent-ring)] sm:flex-row sm:items-center sm:justify-between sm:p-5"
+            className="grid min-w-0 gap-3 border-[var(--border-subtle)] p-3 transition-all motion-reduce:transition-none sm:grid-cols-[minmax(0,1fr)_auto] sm:items-center sm:gap-6 sm:p-5 sm:transition-all sm:hover:-translate-y-0.5 sm:hover:border-[var(--accent-ring)] sm:hover:shadow-lg"
           >
-            <div className="flex min-w-0 gap-4">
+            <div className="flex min-w-0 items-start gap-3 sm:gap-4">
               {product.imagePath ? (
                 <button
                   type="button"
@@ -236,24 +264,35 @@ export function ProductList() {
                   aria-label={t("productList.openImage", {
                     name: product.name ?? product.url,
                   })}
-                  className="shrink-0 cursor-zoom-in self-start rounded-lg border border-stone-200 dark:border-stone-700"
+                  className="shrink-0 cursor-zoom-in self-start rounded-2xl focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-[var(--accent-ring)]"
                 >
                   <img
                     src={`/api/images/${product.id}`}
                     alt={product.name ?? product.url}
-                    className="h-20 w-20 rounded-lg object-cover"
+                    className="h-14 w-14 shrink-0 overflow-hidden rounded-2xl bg-[var(--surface-muted)] object-cover sm:h-24 sm:w-24"
                     loading="lazy"
                   />
                 </button>
-              ) : null}
-              <div className="min-w-0 flex-1 space-y-1.5">
-                <div className="flex flex-wrap items-center gap-2">
+              ) : (
+                <div className="grid h-14 w-14 shrink-0 place-items-center rounded-2xl bg-[var(--surface-muted)] text-[var(--accent)] sm:h-24 sm:w-24" aria-hidden="true">
+                  <svg viewBox="0 0 24 24" fill="none" className="h-7 w-7 sm:h-9 sm:w-9" stroke="currentColor" strokeWidth="1.7" strokeLinecap="round" strokeLinejoin="round">
+                    <path d="M5 8.5h14l-1.3 12H6.3L5 8.5Z" />
+                    <path d="M9 9V6a3 3 0 0 1 6 0v3" />
+                  </svg>
+                </div>
+              )}
+              <div className="min-w-0 flex-1 space-y-2">
+                <p className="truncate text-xs font-semibold text-[var(--text-muted)]">
+                  {storeLabel(product.url)}
+                </p>
+                <div className="flex min-w-0 flex-wrap items-center gap-1.5 sm:gap-2">
                   <Link
                     to={`/products/${product.id}`}
-                    className={`block truncate text-base font-semibold tracking-tight transition-colors hover:text-[var(--accent)] ${
+                    title={product.url}
+                    className={`min-w-0 max-w-full truncate text-base font-bold tracking-tight transition-colors hover:text-[var(--accent)] sm:text-lg ${
                       product.active
-                        ? "text-stone-900 dark:text-stone-100"
-                        : "text-stone-500 dark:text-stone-400"
+                        ? "text-[var(--text)]"
+                        : "text-[var(--text-muted)]"
                     }`}
                   >
                     {product.name ?? product.url}
@@ -272,55 +311,69 @@ export function ProductList() {
                     </Badge>
                   ) : null}
                 </div>
-                <p className="truncate text-xs text-stone-500 dark:text-stone-400">
-                  {product.url}
-                </p>
-                <p className="text-sm text-stone-500 dark:text-stone-400">
+                <div className="flex min-w-0 flex-wrap items-baseline gap-x-2 gap-y-1 text-sm text-[var(--text-muted)]">
                   {product.currentPrice != null ? (
                     <>
                       <span
-                        className={`text-base font-semibold tabular-nums ${
+                        className={`text-xl font-bold tracking-tight tabular-nums sm:text-2xl ${
                           product.active
-                            ? "text-stone-900 dark:text-stone-100"
-                            : "text-stone-500 dark:text-stone-400"
+                            ? "text-[var(--text)]"
+                            : "text-[var(--text-muted)]"
                         }`}
                       >
                         {formatPrice(product.currentPrice, product.currency)}
                       </span>
-                      {t("productList.checked")}
-                      <span title={formatDateTime(product.lastCheckedAt)}>
-                        {product.lastCheckedAt
-                          ? formatRelativeTime(product.lastCheckedAt, lang)
-                          : "—"}
+                      <span className="text-xs">
+                        {t("productList.checked")}
+                        <span
+                          title={formatDateTime(product.lastCheckedAt)}
+                          className="font-medium text-[var(--text-muted)]"
+                        >
+                          {product.lastCheckedAt
+                            ? formatRelativeTime(product.lastCheckedAt, lang)
+                            : "—"}
+                        </span>
                       </span>
                     </>
                   ) : (
-                    t("productList.noPrice")
+                    <span className="text-sm">{t("productList.noPrice")}</span>
                   )}
-                </p>
+                </div>
               </div>
             </div>
-            <div className="flex shrink-0 flex-wrap items-center gap-2">
-              <ButtonSecondary
+            <div className="flex w-full flex-wrap items-center justify-between gap-1.5 sm:w-auto sm:justify-end sm:gap-2">
+              <Button
+                aria-label={t("productList.checkNow")}
+                className="px-3 sm:px-4"
                 onClick={() => handleCheckNow(product.id)}
                 disabled={checkPending || togglePending}
               >
                 {checkPending ? (
                   <Spinner label={t("detail.checking")} />
                 ) : (
-                  t("productList.checkNow")
+                  <>
+                    <span className="sm:hidden">{t("productList.checkShort")}</span>
+                    <span className="hidden sm:inline">{t("productList.checkNow")}</span>
+                  </>
                 )}
-              </ButtonSecondary>
+              </Button>
               <ButtonSecondary
+                aria-label={product.active ? t("productList.pause") : t("productList.resume")}
                 onClick={() => handleToggleActive(product.id)}
                 disabled={checkPending || togglePending}
               >
                 {togglePending ? (
                   <Spinner label={t("productList.updating")} />
                 ) : product.active ? (
-                  t("productList.pause")
+                  <>
+                    <span className="sm:hidden">{t("productList.pauseShort")}</span>
+                    <span className="hidden sm:inline">{t("productList.pause")}</span>
+                  </>
                 ) : (
-                  t("productList.resume")
+                  <>
+                    <span className="sm:hidden">{t("productList.resumeShort")}</span>
+                    <span className="hidden sm:inline">{t("productList.resume")}</span>
+                  </>
                 )}
               </ButtonSecondary>
               {isConfirming ? (
@@ -342,6 +395,7 @@ export function ProductList() {
                 </>
               ) : (
                 <ButtonDanger
+                  className="border-transparent bg-transparent px-2 text-[var(--text-muted)] shadow-none hover:bg-[var(--danger-muted)] hover:text-[var(--danger)] sm:px-3"
                   onClick={() => {
                     setActionError(null);
                     setConfirmingDeleteId(product.id);
@@ -355,7 +409,6 @@ export function ProductList() {
           </Card>
         );
       })}
-      {listToolbar}
 
       {lightbox ? (
         <Lightbox
@@ -437,7 +490,7 @@ const Lightbox = forwardRef<HTMLDivElement, LightboxProps>(function Lightbox(
         ref={closeBtnRef}
         type="button"
         onClick={onClose}
-        className="absolute right-4 top-4 flex h-10 w-10 items-center justify-center rounded-full bg-white/10 text-2xl text-white transition-colors hover:bg-white/20"
+        className="absolute right-4 top-4 flex h-11 w-11 items-center justify-center rounded-full bg-black/35 text-2xl text-white transition-colors hover:bg-black/55 focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-white motion-reduce:transition-none"
         aria-label={t("productList.closeLightbox")}
       >
         ✕
