@@ -967,3 +967,44 @@ Merged Dependabot PR #82 (semver 7.8.5 → 7.8.6, resolves the moderate ReDoS ad
 ### Next Steps
 
 - Triage remaining major Dependabot PRs (#85 better-sqlite3 13, #86 vitest 5, #87 jest-dom 8) as separate compatibility tasks.
+
+
+## Session 27: Upgrade majors: better-sqlite3 13 and vitest 5 + jest-dom 8
+<!-- trellis-session: v=2 fp=66065338f7156e43 -->
+
+**Date**: 2026-12-16
+**Task**: Upgrade majors: better-sqlite3 13 and vitest 5 + jest-dom 8
+**Branch**: `main`
+
+### Summary
+
+Merged Dependabot major upgrades via PRs #90 and #89; resolved lockfile conflict, verified main, closed Dependabot PRs, archived parent and child tasks.
+
+### Main Changes
+
+- better-sqlite3 12.11.1 -> 13.2.0; removed obsolete Dockerfile bindings/file-uri-to-path COPY lines
+- vitest 4.1.12 -> 5.1.2 and jest-dom 7.0.1 -> 8.0.0; updated pnpm-workspace vitest override and regenerated combined lockfile
+- Updated dependencies.md and deployment.md specs; archived 12-16-upgrade-vitest-5-jest-dom-8, 12-16-upgrade-better-sqlite3-13, and 12-16-upgrade-major-dependencies
+
+### Git Commits
+
+| Hash | Message |
+|------|---------|
+| `afc31b0` | chore(deps): upgrade better-sqlite3 to 13 |
+| `844f639` | Merge branch 'main' into chore/upgrade-vitest-5-jest-dom-8 |
+| `d979c41` | Merge pull request #90 from eNkru/chore/upgrade-better-sqlite3-13 |
+| `2d57cf2` | Merge pull request #89 from eNkru/chore/upgrade-vitest-5-jest-dom-8 |
+
+### Testing
+
+- [OK] pnpm install --frozen-lockfile, pnpm -r typecheck, pnpm -r lint, pnpm test (22 files / 224 tests), pnpm -r build, pnpm audit (clean)
+- [OK] WSL sh scripts/docker-smoke.sh --build -> PASS for iris:2.0.0
+- [OK] Legacy v12 SQLite DB opens under v13 with no pending migrations and integrity_check ok
+
+### Status
+
+[OK] **Completed**
+
+### Next Steps
+
+- No active tasks; pick next backlog item or wait for Dependabot updates (jsdom 31, TypeScript 7, Node types 26 majors remain deferred).
