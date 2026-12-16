@@ -18,8 +18,8 @@
 
 ## 验收标准
 
-- [ ] GitHub API `GET /repos/eNkru/iris/automated-security-fixes` 的最终状态已确认并记录。
-- [ ] 若启用，`enabled=true` 且没有意外改变 Dependabot version-update 配置。
-- [ ] 若不能启用或选择不启用，文档包含权限/决策理由和后续人工检查方式。
-- [ ] `gh pr list`、Dependabot alerts 和 CI 状态均未因本任务产生意外变化。
-- [ ] 不提交 secrets、个人 token、临时 API 响应或无关代码改动。
+- [x] GitHub API `GET /repos/eNkru/iris/automated-security-fixes` 的最终状态已确认并记录。
+- [x] 若启用，`enabled=true` 且没有意外改变 Dependabot version-update 配置。
+- [x] 若不能启用或选择不启用，文档包含权限/决策理由和后续人工检查方式。
+- [x] `gh pr list`、Dependabot alerts 和 CI 状态均未因本任务产生意外变化。
+- [x] 不提交 secrets、个人 token、临时 API 响应或无关代码改动。
