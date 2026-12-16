@@ -931,3 +931,39 @@ Added an Argus acceptance preflight runner with distinct failure exit codes and 
 ### Next Steps
 
 - Review remaining Dependabot PRs (#82 semver security bump plus grouped majors) and decide whether to archive parent maintenance-backlog task.
+
+
+## Session 26: Close maintenance backlog after Dependabot merges
+<!-- trellis-session: v=2 fp=70b7472ff33d3ba9 -->
+
+**Date**: 2026-12-16
+**Task**: Close maintenance backlog after Dependabot merges
+**Branch**: `main`
+
+### Summary
+
+Merged Dependabot PR #82 (semver 7.8.5 → 7.8.6, resolves the moderate ReDoS advisory) and #84 (hono 5.0.2, tsx 4.23.16). pnpm audit is now clean, Dependabot alerts are 0, and the parent maintenance-backlog task was archived after final integration checks passed.
+
+### Main Changes
+
+- Merged #82 and #84; left major Dependabot PRs #85/#86/#87 open for separate compatibility review.
+- Ran final integration checks: frozen install, typecheck, lint, 224 tests, build, audit clean.
+- Archived 12-16-maintenance-backlog (4/4 children done), leaving no active Trellis tasks.
+
+### Git Commits
+
+| Hash | Message |
+|------|---------|
+| `241d52b` | Merge pull request #84 from eNkru/dependabot/npm_and_yarn/minor-and-patch-0f517cc57c |
+
+### Testing
+
+- [OK] pnpm install --frozen-lockfile, pnpm -r typecheck, pnpm -r lint, pnpm test (22 files / 224 tests), pnpm -r build pass; pnpm audit reports no known vulnerabilities; open Dependabot alerts = 0.
+
+### Status
+
+[OK] **Completed**
+
+### Next Steps
+
+- Triage remaining major Dependabot PRs (#85 better-sqlite3 13, #86 vitest 5, #87 jest-dom 8) as separate compatibility tasks.
