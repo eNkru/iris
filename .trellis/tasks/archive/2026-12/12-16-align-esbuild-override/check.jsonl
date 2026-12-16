@@ -1,0 +1,1 @@
+{"file": ".trellis/spec/shared/dependencies.md", "reason": "Verify the chosen esbuild version matches declared ranges and lockfile state."}

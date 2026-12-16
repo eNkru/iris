@@ -8,8 +8,8 @@
 
 <!-- @@@auto:current-status -->
 - **Active File**: `journal-1.md`
-- **Total Sessions**: 21
-- **Last Active**: 2026-09-11
+- **Total Sessions**: 22
+- **Last Active**: 2026-12-16
 <!-- @@@/auto:current-status -->
 
 ---
@@ -19,7 +19,7 @@
 <!-- @@@auto:active-documents -->
 | File | Lines | Status |
 |------|-------|--------|
-| `journal-1.md` | ~792 | Active |
+| `journal-1.md` | ~826 | Active |
 <!-- @@@/auto:active-documents -->
 
 ---
@@ -29,6 +29,7 @@
 <!-- @@@auto:session-history -->
 | # | Date | Title | Commits | Branch |
 |---|------|-------|---------|--------|
+| 22 | 2026-12-16 | Align workspace esbuild version | `a3d743a` | `fix/align-esbuild-override` |
 | 21 | 2026-09-11 | ponytail-audit: apply dedupe + stdlib + drop dotenv cuts | `784a8a1` | `refactor/ponytail-audit-cuts` |
 | 20 | 2026-09-08 | Patch all known pnpm audit vulnerabilities | `3be53fe` | `fix/security-vulnerabilities` |
 | 19 | 2026-09-07 | Fix scheduler auto-refresh disabled by NODE_ENV in stack deploy | `fa7a880` | `main` |

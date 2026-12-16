@@ -790,3 +790,37 @@ Repo-wide over-engineering audit; applied 5 of 6 ranked findings on branch refac
 ### Next Steps
 
 - None - task complete
+
+
+## Session 22: Align workspace esbuild version
+<!-- trellis-session: v=2 fp=c8efdb878e465fb3 -->
+
+**Date**: 2026-12-16
+**Task**: Align workspace esbuild version
+**Branch**: `fix/align-esbuild-override`
+
+### Summary
+
+Aligned the pnpm workspace esbuild override and lockfile to ^0.28.2, rebuilt server and migration bundles, and validated the workspace. Docker build succeeded but container boot is blocked by the pre-existing CRLF entrypoint issue; pnpm audit still reports a moderate transitive semver advisory. Archived the task per the requested finish-work flow.
+
+### Main Changes
+
+- Updated pnpm-workspace.yaml override and dependency spec; frozen lockfile now resolves esbuild 0.28.2.
+
+### Git Commits
+
+| Hash | Message |
+|------|---------|
+| `a3d743a` | fix(deps): align esbuild override with package ranges |
+
+### Testing
+
+- [OK] Frozen install, server/migrator bundles, typecheck, lint, 218 tests, workspace build, server HTTP smoke, Docker image build passed.
+
+### Status
+
+[OK] **Completed**
+
+### Next Steps
+
+- Address CRLF line endings in docker-entrypoint.sh so container can boot; separately evaluate existing semver audit advisory.
