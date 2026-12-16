@@ -1,0 +1,2 @@
+{"file": ".trellis/spec/shared/dependencies.md", "reason": "Confirm version/lockfile/spec consistency."}
+{"file": ".trellis/spec/frontend/deployment.md", "reason": "Verify Docker runtime smoke test and migration expectations."}
