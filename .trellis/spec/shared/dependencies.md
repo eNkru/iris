@@ -173,3 +173,51 @@ When updating dependencies:
 3. Run `pnpm install` from the root directory
 4. Run `pnpm type-check` to verify TypeScript compatibility
 5. Run `pnpm build` to ensure production build works
+
+---
+
+## Dependabot and automated security fixes
+
+Two independent GitHub controls are in play — `.github/dependabot.yml` cannot
+toggle the second one:
+
+| Control | Where | What it does |
+| --- | --- | --- |
+| Dependabot version updates | `.github/dependabot.yml` (repo file) | Weekly npm + GitHub Actions updates: minor/patch grouped into one PR, majors individual, max 5 open PRs. |
+| Dependabot security updates (`automated-security-fixes`) | GitHub repository setting (Settings → Code security) | Opens Dependabot PRs for advisories in Dependabot alerts. Not configurable from YAML. |
+
+### Current state (2026-12-16)
+
+- `automated-security-fixes`: **enabled** (`{"enabled":true,"paused":false}`).
+- Enabling it does not change the lockfile or current dependency versions; it
+  only lets GitHub open security PRs when an advisory matches.
+- Known open alert at the time of enabling: GHSA-rfgr-cjwv-66j6 (`semver`
+  ReDoS, moderate) reached via `better-sqlite3 → prebuild-install → node-abi`.
+  Review any Dependabot PR it produces like any other dependency PR.
+
+### Verify / change the setting
+
+Requires repo admin (the maintainer token has `repo` scope and admin on
+`eNkru/iris`). No body is accepted by the PUT endpoint.
+
+```bash
+# inspect current state
+gh api repos/eNkru/iris/automated-security-fixes
+# enable
+gh api -X PUT repos/eNkru/iris/automated-security-fixes
+# rollback / disable
+gh api -X DELETE repos/eNkru/iris/automated-security-fixes
+```
+
+Check the governance state after changing it:
+
+```bash
+gh pr list --state open
+gh api 'repos/eNkru/iris/dependabot/alerts?state=open'
+gh run list --branch main --limit 5
+```
+
+Version-update behaviour (weekly schedule, grouping, PR limit) stays in
+`.github/dependabot.yml`; do not move that policy into API calls or vice versa.
+
+---
