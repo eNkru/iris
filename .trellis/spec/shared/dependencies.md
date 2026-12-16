@@ -45,6 +45,7 @@
 
 | Package | Version | Description |
 |---------|---------|-------------|
+| better-sqlite3 | ^13.2.x | SQLite native driver; 13.x bundles platform prebuilds (`prebuilds/*.node`) and drops the `bindings` / `file-uri-to-path` / `prebuild-install` dependencies |
 | drizzle-orm | ^0.44.x | TypeScript ORM |
 | drizzle-kit | ^0.31.x | Drizzle CLI tools |
 | drizzle-zod | ^0.8.x | Drizzle + Zod integration |
@@ -183,6 +184,18 @@ When updating dependencies:
 only vitest >=5, and jest-dom 7 does not support vitest 5. Never merge one
 side alone. Verify `pnpm test` (224 tests) and the acceptance preflight (`exit 2`
 without `ARGUS_API_TOKEN`) after changing either.
+
+---
+
+## better-sqlite3 13 packaging note
+
+`better-sqlite3` 13.x ships prebuilt addons inside the package (`lib/binding.js`
+loads `prebuilds/<platform>-<arch>.node`), has no install script, and declares
+only `node-addon-api` (compile-time). The Docker runner must copy ONLY the
+`node_modules/.pnpm/better-sqlite3@*/node_modules/better-sqlite3` directory;
+copying `bindings` or `file-uri-to-path` fails because those packages are no
+longer in the dependency graph. An SQLite 3.53 DB created with v12 opens
+cleanly under v13 (SQLite 3.54.1) with no pending migrations.
 
 ---
 

@@ -4,14 +4,14 @@
 # (deployed from the argus repo); iris calls it over HTTP with bearer auth.
 #
 # Multi-stage build:
-#   - builder: installs build toolchain (build-essential/python3 for
-#     better-sqlite3's node-gyp) and builds the SPA, the esbuild server
-#     bundle, and the standalone migrate.cjs.
+#   - builder: installs a build toolchain as a fallback for native deps and
+#     builds the SPA, the esbuild server bundle, and the standalone
+#     migrate.cjs. better-sqlite3 13 ships platform prebuilds, so it normally
+#     needs no compilation.
 #   - runner: slim runtime carrying ONLY the SPA, the two bundled CJS
 #     bundles, the drizzle migration .sql files, and the better-sqlite3
-#     native addon (+ its tiny `bindings`/`file-uri-to-path` loaders). No
-#     pnpm, drizzle-kit, esbuild, tsx, typescript, or dev deps. Runs as the
-#     non-root `node` user.
+#     package (JS loader + platform prebuilt addon). No pnpm, drizzle-kit,
+#     esbuild, tsx, typescript, or dev deps. Runs as the non-root `node` user.
 
 # -----------------------------------------------------------------------------
 # Stage 1: builder
@@ -20,8 +20,8 @@ FROM node:22-bookworm-slim AS builder
 
 ENV DEBIAN_FRONTEND=noninteractive
 
-# build-essential + python3 are needed by better-sqlite3's node-gyp build
-# during `pnpm install`. ca-certificates for TLS.
+# build-essential + python3 are kept as a fallback for native deps that lack
+# a prebuild for the target platform; ca-certificates for TLS.
 RUN apt-get update \
     && apt-get install -y --no-install-recommends \
         build-essential \
@@ -95,20 +95,18 @@ WORKDIR /app
 # --- The runner ships ONLY these artifacts (see the size budget below). ---
 # Copy the SPA and the bundled server + migrator. Both CJS bundles were built
 # with `--external:better-sqlite3`, so the sole npm package either needs at
-# runtime is better-sqlite3 (native addon) + its tiny `bindings` loader.
+# runtime is better-sqlite3 itself (JS loader + prebuilt native addon).
 COPY --from=builder /app/apps/web/dist ./apps/web/dist
 COPY --from=builder /app/apps/web/dist-server/server.cjs ./apps/web/dist-server/server.cjs
 COPY --from=builder /app/packages/database/dist/migrate.cjs ./packages/database/dist/migrate.cjs
 COPY --from=builder /app/packages/database/drizzle/migrations ./packages/database/drizzle/migrations
 
-# better-sqlite3 native addon + its JS wrapper, plus `bindings` and
-# `file-uri-to-path` (the `bindings` loader resolves `build/Release/*.node`
-# relative to the better-sqlite3 package dir). Preserve the real package
-# dirs (resolved through the pnpm virtual store) under /app/node_modules so
-# Node's require("better-sqlite3") / require("bindings") resolve cleanly.
+# better-sqlite3 13 bundles its own JS loader and platform prebuilds under
+# `prebuilds/` and no longer depends on `bindings` or `file-uri-to-path`, so
+# only the package directory is needed. Preserve its real directory (resolved
+# through the pnpm virtual store) under /app/node_modules so Node's
+# require("better-sqlite3") resolves cleanly.
 COPY --from=builder /app/node_modules/.pnpm/better-sqlite3@*/node_modules/better-sqlite3 ./node_modules/better-sqlite3
-COPY --from=builder /app/node_modules/.pnpm/bindings@*/node_modules/bindings ./node_modules/bindings
-COPY --from=builder /app/node_modules/.pnpm/file-uri-to-path@*/node_modules/file-uri-to-path ./node_modules/file-uri-to-path
 
 # The SQLite database lives under /app/data; ensure the non-root `node` user
 # (uid 1000, shipped by the node base image) can write it. Only /app/data

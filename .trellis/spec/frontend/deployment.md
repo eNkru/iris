@@ -140,9 +140,13 @@ documents the same procedure for operators.
 ## Single-image SQLite deployment
 
 Native `better-sqlite3` is a direct server dependency and is externalized from
-the esbuild bundle (`--external:better-sqlite3`). Docker includes the native
-build toolchain as a fallback for architectures without a prebuilt addon.
-Validate the image with both health endpoints and a full container restart.
+the esbuild bundle (`--external:better-sqlite3`). Since better-sqlite3 13.x the
+package ships its own platform prebuilds (`prebuilds/linux-x64.node`, etc.) and
+no longer needs `bindings` / `file-uri-to-path`; the Dockerfile copies only the
+`better-sqlite3@*` package directory into the runner's `/app/node_modules`, and
+the builder keeps `build-essential`/`python3` only as a fallback for other
+native deps. Validate the image with both health endpoints and a full container
+restart (`scripts/docker-smoke.sh --build`).
 Since the 2026-08-20 argus migration there is no supervisord and no in-image
 browser — the container runs exactly one Node process.
 
