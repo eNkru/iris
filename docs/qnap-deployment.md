@@ -50,6 +50,48 @@ docker image inspect iris:1.0.0 --format '{{.Os}}/{{.Architecture}}'
 # expect: linux/amd64 (or linux/arm64 if you run an ARM QNAP)
 ```
 
+### Runtime smoke test (recommended before shipping)
+
+A successful build does not prove the image boots: the bundled migrator, the
+health endpoint, the SPA shell and the auth gate only run at runtime.
+`scripts/docker-smoke.sh` starts a throwaway container from the image and checks
+them without reading `.env`, touching production data, or calling argus:
+
+```bash
+# Linux / macOS from the repo root
+scripts/docker-smoke.sh --image iris:1.0.0          # or: --build to build first
+
+# On Windows run it inside WSL, where Docker is reachable
+wsl -e bash -lc 'cd /mnt/c/Works/iris && scripts/docker-smoke.sh --build'
+```
+
+What it verifies:
+
+- `docker-entrypoint.sh` runs the bundled migrator and creates a fresh SQLite
+  database in a throwaway named volume at `/app/data/iris.db`.
+- The container becomes `healthy` through the same
+  `wget -qO- http://localhost:3000/api/rpc/health/check` command the compose
+  healthcheck uses, and that endpoint returns `{ success: true, status: "ok" }`.
+- `GET /` redirects an unauthenticated request to `/login?redirectTo=%2F`;
+  `GET /login` returns the SPA shell and its fingerprinted `/assets/*.js`
+  returns 200.
+- The process runs as uid 1000 (`node`) and `/app/data` is writable.
+- Restarting the container re-runs migrations idempotently
+  (`no pending migrations`) and leaves the applied-migration count unchanged.
+- The container, volume and logs are removed on exit (`--keep` keeps the
+  container and volume for debugging; `--dry-run` prints the plan without
+  calling Docker). No host port is published, so nothing is left listening.
+
+Only throwaway values are used: a per-run smoke `BETTER_AUTH_SECRET`, an
+unreachable `ARGUS_BASE_URL` and a fake `ARGUS_API_TOKEN`. The production
+scheduler starts and logs connection failures to the discard port (`127.0.0.1:9`)
+— that is expected and no real argus request is made.
+
+> **Line endings**: `docker-entrypoint.sh` must be LF in the image. On Windows
+> checkouts (`core.autocrlf=true`) a CRLF copy makes the container fail with
+> `exec: /usr/local/bin/iris-app-start: not found`. `.gitattributes` pins
+> `*.sh` to LF and the Dockerfile strips CR before `chmod` as defense in depth.
+
 ## 2. Save and transfer the image
 
 ```bash

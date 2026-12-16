@@ -116,7 +116,12 @@ COPY --from=builder /app/node_modules/.pnpm/file-uri-to-path@*/node_modules/file
 RUN mkdir -p /app/data && chown -R node:node /app/data
 
 COPY docker-entrypoint.sh /usr/local/bin/iris-app-start
-RUN chmod +x /usr/local/bin/iris-app-start
+# Normalize to LF before chmod: a Windows checkout (core.autocrlf=true) can
+# carry CRLF in the build context, and the kernel then rejects the shebang with
+# `exec: /usr/local/bin/iris-app-start: not found`. .gitattributes pins *.sh to
+# LF; this sed is defense in depth for tarball/zip build contexts.
+RUN sed -i 's/\r$//' /usr/local/bin/iris-app-start \
+    && chmod +x /usr/local/bin/iris-app-start
 
 # Drop privileges — run as the non-root `node` user.
 USER node

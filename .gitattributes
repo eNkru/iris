@@ -7,3 +7,10 @@
 # picking either side (task state lives in task.json, not index.md). See
 # .trellis/spec/cli/backend/directory-structure.md for details.
 .trellis/workspace/*/journal-*.md merge=union
+
+# Shell scripts must stay LF on every platform. On Windows checkouts
+# (core.autocrlf=true) a CRLF docker-entrypoint.sh gets copied into the image
+# and the container dies with `exec: /usr/local/bin/iris-app-start: not found`
+# because the kernel sees the `sh\r` shebang. The Dockerfile also strips CR as
+# defense in depth for tarball/zip build contexts.
+*.sh text eol=lf
