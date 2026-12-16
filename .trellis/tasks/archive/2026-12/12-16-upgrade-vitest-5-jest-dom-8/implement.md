@@ -14,3 +14,9 @@
 - `pnpm install --frozen-lockfile`, `pnpm -r typecheck`, `pnpm -r lint`, `pnpm test` (22 files / 224 tests on vitest 5.1.2 + jest-dom 8.0.0), `pnpm -r build` all pass.
 - `pnpm test:acceptance:check` without `ARGUS_API_TOKEN` still exits 2.
 - Dependabot #86/#87 to be closed after this combined PR merges.
+
+## Merge note (2026-12-16)
+
+- Combined PR #89 merged as `2d57cf2` (`dbe1297` original commit).
+- `main` had already merged #90 (better-sqlite3 13), causing a `pnpm-lock.yaml` conflict; resolved by merging `main` into the branch and regenerating the lockfile with both upgrades (`vitest 5.1.2`, `@testing-library/jest-dom 8.0.0`, `better-sqlite3 13.2.0`). No old versions remain in the lockfile.
+- Dependabot #86 and #87 auto-closed as up-to-date; comments reference #89 / `2d57cf2`.
