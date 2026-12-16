@@ -56,16 +56,16 @@ export class ErrorBoundary extends Component<ErrorBoundaryProps, ErrorBoundarySt
 function ErrorFallback({ error }: { error: Error }) {
   const { t } = useI18n();
   return (
-    <main className="flex min-h-screen items-center justify-center bg-stone-50 px-6 py-16 dark:bg-stone-950">
+    <main className="flex min-h-screen items-center justify-center bg-[var(--page)] px-4 py-16 sm:px-6">
       <Card className="max-w-md space-y-4">
-        <h1 className="text-xl font-semibold text-stone-900 dark:text-stone-50">
+        <h1 className="text-xl font-bold text-[var(--text)]">
           {t("errorBoundary.title")}
         </h1>
-        <p className="text-sm leading-relaxed text-stone-500 dark:text-stone-400">
+        <p className="text-sm leading-relaxed text-[var(--text-muted)]">
           {t("errorBoundary.description")}
         </p>
         {import.meta.env.DEV && error.message ? (
-          <pre className="overflow-auto rounded-lg bg-stone-100 p-3 text-xs text-stone-600 dark:bg-stone-800 dark:text-stone-300">
+          <pre className="overflow-auto rounded-xl bg-[var(--surface-muted)] p-3 text-xs text-[var(--text-muted)]">
             {error.message}
           </pre>
         ) : null}
@@ -77,7 +77,7 @@ function ErrorFallback({ error }: { error: Error }) {
             reload (which would drop in-memory state anyway). */}
         <a
           href="/"
-          className="text-sm font-medium text-stone-500 underline transition-colors hover:text-[var(--accent)] dark:text-stone-400 dark:hover:text-[var(--accent)]"
+          className="text-sm font-semibold text-[var(--text-muted)] underline transition-colors hover:text-[var(--accent-strong)]"
         >
           {t("errorBoundary.backProducts")}
         </a>

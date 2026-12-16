@@ -67,7 +67,7 @@ export function AddProductForm() {
 
       {error ? <ErrorBox message={error} /> : null}
       {createProduct.data?.check.status === "changed" ? (
-        <p className="text-sm text-emerald-700 dark:text-emerald-400">
+        <p className="text-sm font-semibold text-[var(--deal)]">
           {t("addProduct.addedChanged", {
             price: formatPrice(
               createProduct.data.check.newPrice,
@@ -77,7 +77,7 @@ export function AddProductForm() {
         </p>
       ) : null}
       {createProduct.data?.check.status === "unchanged" ? (
-        <p className="text-sm text-stone-600 dark:text-stone-300">
+        <p className="text-sm text-[var(--text-muted)]">
           {t("addProduct.addedUnchanged", {
             price: formatPrice(
               createProduct.data.check.price,

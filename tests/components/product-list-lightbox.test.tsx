@@ -41,9 +41,13 @@ vi.mock("../../apps/web/src/lib/i18n", () => ({
         "productList.active": "Active",
         "productList.paused": "Paused",
         "productList.noPrice": "No price recorded yet",
+        "productList.checkFailed": "Check failed",
         "productList.closeLightbox": "Close",
         "productList.checked": " checked ",
         "productList.checkNow": "Check now",
+        "productList.checkShort": "Check",
+        "productList.pauseShort": "Pause",
+        "productList.resumeShort": "Resume",
         "productList.checking": "Checking...",
         "productList.pause": "Pause",
         "productList.resume": "Resume",
@@ -54,6 +58,7 @@ vi.mock("../../apps/web/src/lib/i18n", () => ({
         "productList.refresh": "Refresh",
         "productList.deleteError": "Failed to delete product.",
         "productList.sendSummary": "Send summary",
+        "productList.summaryShort": "Summary",
         "productList.sending": "Sending...",
         "productList.summarySent": "Summary sent ({n} {items})",
         "productList.summarySent.one": "item",
@@ -130,6 +135,55 @@ function setHookDefaults() {
 
 describe("ProductList lightbox accessibility", () => {
   beforeEach(() => setHookDefaults());
+
+  it("shows the store host and keeps the full product URL on the product link", () => {
+    renderProductList();
+
+    expect(screen.getByText("shop.test")).toBeInTheDocument();
+    expect(screen.getByRole("link", { name: "Widget" })).toHaveAttribute(
+      "title",
+      "https://shop.test/widget",
+    );
+    expect(screen.getByText("$100.00")).toBeInTheDocument();
+  });
+
+  it("keeps full accessible names when showing compact card actions", () => {
+    renderProductList();
+
+    expect(screen.getByRole("button", { name: "Check now" })).toHaveTextContent("Check");
+    expect(screen.getByRole("button", { name: "Pause" })).toHaveTextContent("Pause");
+  });
+
+  it("shows unavailable prices and paused/failed states together", () => {
+    mockUseProducts.mockReturnValue({
+      data: {
+        products: [
+          productWithImage,
+          {
+            ...productWithImage,
+            id: "paused-no-price",
+            name: "Table lamp",
+            url: "https://home.test/lamp",
+            imagePath: null,
+            currentPrice: null,
+            active: false,
+            lastCheckStatus: "failed",
+            lastCheckError: "Temporary failure",
+          },
+        ],
+      },
+      isLoading: false,
+      isError: false,
+      error: null,
+      refetch: vi.fn(),
+    });
+
+    renderProductList();
+
+    expect(screen.getByText("No price recorded yet")).toBeInTheDocument();
+    expect(screen.getByText("Check failed")).toBeInTheDocument();
+    expect(screen.getByRole("button", { name: "Resume" })).toBeInTheDocument();
+  });
 
   it("opens a dialog with role=dialog + aria-modal and an accessible name (AC4)", async () => {
     const user = userEvent.setup();

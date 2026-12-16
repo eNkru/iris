@@ -88,7 +88,7 @@ export function AdminSettingsSection() {
               }}
               disabled={updateGlobalSettings.isPending}
             />
-            <p className="mt-1 text-xs text-stone-500 dark:text-stone-400">
+            <p className="mt-1 text-xs text-[var(--text-muted)]">
               {t("adminSettings.intervalHint")}
             </p>
           </div>
@@ -106,7 +106,7 @@ export function AdminSettingsSection() {
               }}
               disabled={updateGlobalSettings.isPending}
             />
-            <p className="mt-1 text-xs text-stone-500 dark:text-stone-400">
+            <p className="mt-1 text-xs text-[var(--text-muted)]">
               {data?.settings.telegramBotToken
                 ? t("adminSettings.botTokenStored", {
                     token: data.settings.telegramBotToken,
@@ -118,7 +118,7 @@ export function AdminSettingsSection() {
                 <span className="mt-1 flex items-center gap-2">
                   <button
                     type="button"
-                    className="text-xs font-medium text-red-700 underline transition-colors hover:text-red-600 disabled:cursor-not-allowed disabled:opacity-50 dark:text-red-400"
+                    className="inline-flex min-h-10 items-center px-2 text-xs font-semibold text-[var(--danger)] underline transition-colors hover:opacity-80 disabled:cursor-not-allowed disabled:opacity-50"
                     disabled={updateGlobalSettings.isPending}
                     onClick={async () => {
                       setConfirmingClearToken(false);
@@ -138,7 +138,7 @@ export function AdminSettingsSection() {
                   </button>
                   <button
                     type="button"
-                    className="text-xs font-medium text-stone-500 underline transition-colors hover:text-stone-700 disabled:cursor-not-allowed disabled:opacity-50 dark:text-stone-400 dark:hover:text-stone-200"
+                    className="inline-flex min-h-10 items-center px-2 text-xs font-semibold text-[var(--text-muted)] underline transition-colors hover:text-[var(--text)] disabled:cursor-not-allowed disabled:opacity-50"
                     disabled={updateGlobalSettings.isPending}
                     onClick={() => setConfirmingClearToken(false)}
                   >
@@ -148,7 +148,7 @@ export function AdminSettingsSection() {
               ) : (
                 <button
                   type="button"
-                  className="mt-1 text-xs font-medium text-stone-500 underline transition-colors hover:text-red-600 disabled:cursor-not-allowed disabled:opacity-50 dark:text-stone-400 dark:hover:text-red-400"
+                  className="mt-1 inline-flex min-h-10 items-center px-2 text-xs font-semibold text-[var(--text-muted)] underline transition-colors hover:text-[var(--danger)] disabled:cursor-not-allowed disabled:opacity-50"
                   disabled={updateGlobalSettings.isPending}
                   onClick={() => setConfirmingClearToken(true)}
                 >
@@ -160,7 +160,7 @@ export function AdminSettingsSection() {
 
           {errorMessage ? <ErrorBox message={errorMessage} /> : null}
           {savedFlash ? (
-            <p className="text-sm text-emerald-700 dark:text-emerald-400">
+            <p className="text-sm font-semibold text-[var(--deal)]">
               {t("adminSettings.saved")}
             </p>
           ) : null}

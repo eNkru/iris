@@ -72,7 +72,7 @@ function LoginForm() {
   if (sent) {
     return (
       <div className="space-y-4">
-        <div className="rounded-lg border border-stone-200 bg-stone-50 px-4 py-3 text-sm text-stone-700 dark:border-stone-800 dark:bg-stone-900/50 dark:text-stone-300">
+        <div className="rounded-xl border border-[var(--border-subtle)] bg-[var(--surface-muted)] px-4 py-3 text-sm text-[var(--text)]">
           {t("login.sent", { email: email.trim() })}
         </div>
         {error ? <ErrorBox message={error} /> : null}
@@ -81,7 +81,7 @@ function LoginForm() {
             type="button"
             onClick={onResend}
             disabled={isSubmitting}
-            className="w-full"
+            className="w-full bg-[var(--accent)] text-[var(--accent-fg)] hover:bg-[var(--accent-hover)]"
           >
             {isSubmitting ? t("login.sending") : t("login.resend")}
           </Button>
@@ -110,7 +110,7 @@ function LoginForm() {
 
       {error ? <ErrorBox message={error} /> : null}
 
-      <Button type="submit" disabled={isSubmitting} className="w-full">
+      <Button type="submit" disabled={isSubmitting} className="w-full bg-[var(--accent)] text-[var(--accent-fg)] hover:bg-[var(--accent-hover)]">
         {isSubmitting ? t("login.sending") : t("login.sendLink")}
       </Button>
     </form>
@@ -120,33 +120,69 @@ function LoginForm() {
 export function LoginPage() {
   const { t } = useI18n();
   return (
-    <main className="relative flex min-h-screen flex-col items-center justify-center bg-stone-50 p-6 dark:bg-stone-950 sm:p-8">
+    <main className="relative flex min-h-screen items-center bg-[var(--page)] px-4 py-16 sm:px-8">
       <div className="absolute right-4 top-4 flex items-center gap-2 sm:right-6 sm:top-6">
         <LanguageToggle />
         <ThemeToggle />
       </div>
 
-      <div className="w-full max-w-sm space-y-6">
-        <Card className="space-y-6 p-6 sm:p-7">
-          <div className="space-y-3 text-center sm:text-left">
-            <div className="flex items-center justify-center gap-2.5 sm:justify-start">
-              <BrandMark className="h-9 w-9" decorative />
-              <h1 className="text-2xl font-semibold tracking-tight text-stone-900 dark:text-stone-50">
-                {t("login.brand")}
-              </h1>
-            </div>
-            <p className="text-sm leading-relaxed text-stone-500 dark:text-stone-400">
+      <div className="mx-auto grid w-full max-w-5xl gap-8 lg:grid-cols-[1.05fr_.95fr] lg:items-center lg:gap-14">
+        <section className="hidden space-y-6 lg:block">
+          <div className="inline-flex items-center gap-3 rounded-full border border-[var(--border-subtle)] bg-[var(--surface)] px-4 py-2 text-sm font-semibold text-[var(--text-muted)] shadow-sm">
+            <BrandMark className="h-6 w-6" decorative />
+            <span>{t("login.brand")}</span>
+          </div>
+          <div className="space-y-4">
+            <p className="text-sm font-bold uppercase tracking-[.18em] text-[var(--accent-strong)]">
+              {t("home.welcome")}
+            </p>
+            <h1 className="max-w-xl text-5xl font-bold leading-[1.05] tracking-tight text-[var(--text)] xl:text-6xl">
+              {t("login.heroTitle")}
+            </h1>
+            <p className="max-w-lg text-lg leading-relaxed text-[var(--text-muted)]">
               {t("login.tagline")}
             </p>
           </div>
-          <LoginForm />
-        </Card>
+          <div className="relative h-52 max-w-xl overflow-hidden rounded-[2rem] border border-[var(--border-subtle)] bg-[linear-gradient(135deg,var(--surface),var(--surface-muted))] p-6 shadow-[0_24px_70px_-50px_rgba(48,40,33,.45)]">
+            <div className="absolute -right-6 -top-12 h-48 w-48 rounded-full bg-[var(--accent)]/10 blur-2xl" />
+            <div className="relative flex h-full items-end justify-between">
+              <div className="space-y-2">
+                <p className="text-sm font-semibold text-[var(--text-muted)]">{t("login.goodPrice")}</p>
+                <p className="text-4xl font-bold tracking-tight text-[var(--deal)]">{t("login.goodDeal")}</p>
+              </div>
+              <svg viewBox="0 0 250 120" fill="none" className="absolute bottom-2 right-0 h-32 w-64 text-[var(--deal)]" aria-hidden="true">
+                <path d="M12 94c24-4 34-8 54-7s34 17 54 5 28-41 47-34 30 29 68-30" stroke="currentColor" strokeWidth="5" strokeLinecap="round" strokeDasharray="0 0" />
+                <circle cx="235" cy="28" r="7" fill="var(--accent)" />
+              </svg>
+            </div>
+          </div>
+        </section>
 
-        <div className="flex flex-col items-center gap-2 text-center">
-          <p className="text-xs font-medium uppercase tracking-wide text-stone-500 dark:text-stone-400">
-            {t("login.projectLinks")}
-          </p>
-          <ProjectLinks className="justify-center" />
+        <div className="mx-auto w-full max-w-md space-y-5">
+          <Card className="space-y-6 p-6 sm:p-8">
+            <div className="space-y-3">
+              <div className="flex items-center gap-2.5 lg:hidden">
+                <BrandMark className="h-9 w-9" decorative />
+                <span className="text-2xl font-bold tracking-tight text-[var(--text)]">
+                  {t("login.brand")}
+                </span>
+              </div>
+              <h2 className="text-2xl font-bold tracking-tight text-[var(--text)] lg:sr-only">
+                {t("login.signInTitle")}
+              </h2>
+              <p className="text-sm leading-relaxed text-[var(--text-muted)]">
+                {t("login.instruction")}
+              </p>
+            </div>
+            <LoginForm />
+          </Card>
+
+          <div className="flex flex-col items-center gap-2 text-center">
+            <p className="text-xs font-semibold uppercase tracking-wide text-[var(--text-muted)]">
+              {t("login.projectLinks")}
+            </p>
+            <ProjectLinks className="justify-center" />
+          </div>
         </div>
       </div>
     </main>

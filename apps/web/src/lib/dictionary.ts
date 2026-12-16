@@ -31,10 +31,11 @@ const en = {
   "footer.issues": "Issues",
 
   // Home page
-  "home.title": "Products",
-  "home.intro": "Add a product URL to start tracking its price. The first check runs immediately.",
-  "home.tracked": "Tracked products",
-  "home.addSection": "Add a product",
+  "home.title": "Your price watch",
+  "home.intro": "Keep an eye on the things you love. We’ll let you know when the price moves.",
+  "home.tracked": "On your list",
+  "home.addSection": "Find a better price",
+  "home.welcome": "A little closer to a good deal.",
 
   // Add product form
   "addProduct.label": "Product URL",
@@ -52,15 +53,18 @@ const en = {
   // Product list
   "productList.loading": "Loading products…",
   "productList.loadError": "Failed to load products.",
-  "productList.empty": "No products yet — add your first product URL above.",
-  "productList.emptyTitle": "Nothing tracked yet",
+  "productList.empty": "Add a product link and we’ll keep watch for you.",
+  "productList.emptyTitle": "Let’s find you a good deal",
   "productList.active": "Active",
   "productList.paused": "Paused",
   "productList.noPrice": "No price recorded yet",
   "productList.checked": " · checked ",
   "productList.checkNow": "Check now",
+  "productList.checkShort": "Check",
   "productList.pause": "Pause",
+  "productList.pauseShort": "Pause",
   "productList.resume": "Resume",
+  "productList.resumeShort": "Resume",
   "productList.delete": "Delete",
   "productList.confirmDelete": "Confirm delete",
   "productList.deleting": "Deleting…",
@@ -71,6 +75,7 @@ const en = {
   "productList.closeLightbox": "Close image view",
   "productList.deleteError": "Failed to delete product.",
   "productList.sendSummary": "Send summary to Telegram",
+  "productList.summaryShort": "Summary",
   "productList.sending": "Sending…",
   "productList.summarySent": "Summary sent to your Telegram ({n} {items})",
   "productList.summarySent.one": "item",
@@ -200,7 +205,12 @@ const en = {
   "login.sending": "Sending…",
   "login.sendLink": "Send login link",
   "login.brand": "Iris",
-  "login.tagline": "Price tracking & alerts. Enter your email and we'll send you a sign-in link.",
+  "login.heroTitle": "A good deal is closer than you think.",
+  "login.goodPrice": "We’ll keep an eye on it",
+  "login.goodDeal": "Nice price, found.",
+  "login.signInTitle": "Your wishlist, on watch",
+  "login.tagline": "A happier way to keep an eye on prices. Add your favourites and we’ll watch for a better deal.",
+  "login.instruction": "Enter your email and we’ll send you a sign-in link.",
   "login.projectLinks": "Open source on GitHub",
 
   // Settings page
@@ -216,6 +226,7 @@ const en = {
   "detail.loadError": "Failed to load product.",
   "detail.back": "← Back to products",
   "detail.currentPrice": "Current price: {price}",
+  "detail.priceNow": "Price right now",
   "detail.noPrice": "No price recorded yet",
   "detail.lastChecked": "Last checked: {time}",
   "detail.active": "Active",
@@ -230,6 +241,7 @@ const en = {
   "detail.checkFailedUnknown": "Unknown error",
   "detail.checkFailed": "Check failed: {reason}",
   "detail.priceHistory": "Price history",
+  "detail.historyEyebrow": "How the price has moved",
   "detail.settings": "Settings",
 
   // Global error boundary (render-path errors)
@@ -270,10 +282,11 @@ const zh: Dictionary = {
   "footer.issues": "问题反馈",
 
   // Home page
-  "home.title": "商品",
-  "home.intro": "添加商品链接即可开始追踪价格，首次检查会立即执行。",
-  "home.tracked": "追踪中的商品",
-  "home.addSection": "添加商品",
+  "home.title": "你的省钱清单",
+  "home.intro": "喜欢的商品交给 Iris 看着，价格有变化时我们会告诉你。",
+  "home.tracked": "清单里的商品",
+  "home.addSection": "看看有没有好价",
+  "home.welcome": "离好价格又近了一点。",
 
   // Add product form
   "addProduct.label": "商品链接",
@@ -291,15 +304,18 @@ const zh: Dictionary = {
   // Product list
   "productList.loading": "正在加载商品…",
   "productList.loadError": "加载商品失败。",
-  "productList.empty": "还没有商品 — 先在上方添加第一个商品链接。",
-  "productList.emptyTitle": "还没有追踪中的商品",
+  "productList.empty": "添加喜欢的商品链接，价格变化就交给我们留意。",
+  "productList.emptyTitle": "一起找找好价格吧",
   "productList.active": "活跃",
   "productList.paused": "已暂停",
   "productList.noPrice": "暂无价格记录",
   "productList.checked": " · 检查于 ",
   "productList.checkNow": "立即检查",
+  "productList.checkShort": "检查",
   "productList.pause": "暂停",
+  "productList.pauseShort": "暂停",
   "productList.resume": "恢复",
+  "productList.resumeShort": "恢复",
   "productList.delete": "删除",
   "productList.confirmDelete": "确认删除",
   "productList.deleting": "删除中…",
@@ -310,6 +326,7 @@ const zh: Dictionary = {
   "productList.closeLightbox": "关闭图片查看",
   "productList.deleteError": "删除商品失败。",
   "productList.sendSummary": "发送摘要到 Telegram",
+  "productList.summaryShort": "摘要",
   "productList.sending": "发送中…",
   "productList.summarySent": "摘要已发送到你的 Telegram（{n} {items}）",
   "productList.summarySent.one": "个商品",
@@ -439,7 +456,12 @@ const zh: Dictionary = {
   "login.sending": "发送中…",
   "login.sendLink": "发送登录链接",
   "login.brand": "Iris",
-  "login.tagline": "价格追踪与提醒。输入你的邮箱，我们会发送一条登录链接。",
+  "login.heroTitle": "好价格，也许比想象中更近。",
+  "login.goodPrice": "交给我们帮你留意",
+  "login.goodDeal": "好价，刚好遇见。",
+  "login.signInTitle": "喜欢的商品，我们替你盯着",
+  "login.tagline": "轻松关注喜欢的商品，遇到更好的价格，我们会提醒你。",
+  "login.instruction": "输入邮箱，我们会发送登录链接。",
   "login.projectLinks": "在 GitHub 上开源",
 
   // Settings page
@@ -455,6 +477,7 @@ const zh: Dictionary = {
   "detail.loadError": "加载商品失败。",
   "detail.back": "← 返回商品列表",
   "detail.currentPrice": "当前价格：{price}",
+  "detail.priceNow": "此刻售价",
   "detail.noPrice": "暂无价格记录",
   "detail.lastChecked": "上次检查：{time}",
   "detail.active": "活跃",
@@ -469,6 +492,7 @@ const zh: Dictionary = {
   "detail.checkFailedUnknown": "未知错误",
   "detail.checkFailed": "检查失败：{reason}",
   "detail.priceHistory": "价格历史",
+  "detail.historyEyebrow": "价格走势一目了然",
   "detail.settings": "设置",
 
   // Global error boundary (render-path errors)

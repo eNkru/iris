@@ -370,62 +370,37 @@ module.exports = {
 </div>
 ```
 
-### Dark Mode
+### Dark Mode & Semantic Color Tokens
 
-Use Tailwind v4 `@custom-variant dark` and semantic CSS variables, not
-hardcoded colors. Never put an opaque light color inline that breaks in dark
-mode.
+Use Tailwind v4 `@custom-variant dark` and semantic CSS variables for theme-specific
+brand/chart roles. Do not hardcode a light surface into shared components.
 
-Iris brand tokens live in `apps/web/src/index.css` (`:root` + `.dark`):
+Iris now uses a **bright shopping-companion palette** in
+`apps/web/src/index.css`:
 
-| Role | Token(s) | Palette |
-|---|---|---|
-| Accent (buttons, links, focus, spinner) | `--accent`, `--accent-hover`, `--accent-ring`, `--accent-muted` | amber/gold |
-| Text on bright gold buttons | `--accent-fg` | stone-900 (dark text on gold) |
-| Text on amber-muted tint only | `--accent-strong` | light: amber-800; dark: = `--accent` |
-| Surfaces / borders | `--surface`, `--surface-muted`, `--border-subtle` | stone (warm neutral) |
-| Charts | `--chart-grid`, `--chart-axis`, `--chart-line`, `--chart-dot` | gold + stone mid-tones |
+| Role | Tokens | Light direction | Dark direction |
+|---|---|---|---|
+| Page/surface | `--page`, `--surface`, `--surface-raised`, `--surface-muted`, `--border-subtle` | Cream + warm white | Warm charcoal + cocoa |
+| Brand/action | `--accent`, `--accent-hover`, `--accent-fg`, `--accent-ring` | Contrast-safe coral | Soft coral with dark ink foreground |
+| Text on accent tint | `--accent-strong`, `--accent-muted` | Dark coral on blush | Pale coral on deep cocoa tint |
+| Savings / good deal | `--deal`, `--deal-muted` | Deep green on pale mint | Bright mint on dark green |
+| Caution/error | `--warning*`, `--danger*` | Separate amber/red semantics | Contrast-safe dark equivalents |
+| Chart | `--chart-grid`, `--chart-axis`, `--chart-line`, `--chart-dot`, `--chart-area*` | Coral series + warm grid | Coral series + warm charcoal grid |
 
-```css
-/* apps/web/src/index.css — shape only; hex values live in the file */
-@import "tailwindcss";
-@custom-variant dark (&:where(.dark, .dark *));
-:root {
-  --accent: /* amber-500 */; --accent-strong: /* amber-800 */;
-  --surface: #ffffff; --surface-muted: /* stone-50 */;
-  --chart-line: /* amber-600 */; /* … */
-}
-.dark {
-  --accent: /* amber-400 */; --accent-strong: /* = --accent */;
-  --surface: /* stone-900 */; --surface-muted: /* stone-950 */;
-  --chart-line: /* amber-400 */; /* … */
-}
-```
-
-**Conventions (do not regress):**
-
-- **Neutrals are `stone-*`, never `slate-*`.** Slate has a blue undertone; raw
-  Tailwind surface/border/text utilities must stay on the stone scale (1:1
-  numeric swap). Grep for `slate-` in `apps/web/src` + `index.html` before
-  shipping UI color work.
-- **Do not put indigo/blue hex back into `--accent*` / `--chart-*`.** Multicolor
-  is allowed only in the brand mark (rainbow arc), not in UI chrome.
-- **`--accent-strong` for text-on-tint only.** Gold is too light to double as
-  both button-bg and text-on-`--accent-muted`. Call-sites today: active nav in
-  `app-nav.tsx`, amber Badge light side in `ui.tsx`. Do not use `--accent-strong`
-  for button backgrounds.
-- **Semantic red is separate.** `text-red-*` / `bg-red-*` / `border-red-*` on
-  destructive controls stay red — never migrate them with a neutral swap.
-- **Charts (Recharts)**: never hardcode SVG fill/stroke colors. Reference CSS
-  variables (`var(--chart-*)`) defined in both `:root` and `.dark` so a single
-  series reads correctly in both themes. A chart that looked fine in light mode
-  but was near-invisible in dark is a bug, not a surprise.
-- **Brand mark** (`brand-mark.tsx` / `public/icon.svg`): geometric rainbow arc +
-  gold sun; colors are **static** SVG attrs (not `var(--accent)`). Favicon uses
-  3 bands on stone-950 for 16px legibility; in-app mark uses 5 bands.
-- Theme is applied via a `.dark` class on `<html>` (see
-  `apps/web/src/lib/theme.tsx` `ThemeProvider`); FOUC script + SSR mounted-guard
-  stay behavior-only — recolors never touch theme persistence / OS-follow.
+Rules:
+- Use `--accent` for primary actions/brand, `--deal` only for savings or success;
+  do not use color alone to convey status.
+- Keep utility status shades (`text-red-*`, `text-amber-*`, `text-emerald-*`)
+  semantically distinct. Prefer `--warning` / `--danger` when coloring a full
+  shared component; never repurpose a warning as a deal color.
+- The chart's SVG continues to use `var(--chart-*)`; both theme palettes must be
+  checked in the browser.
+- The Iris rainbow/sun mark and favicon remain static SVG brand assets; theme
+  changes do not rewrite them.
+- Theme persistence, the `.dark` class, system preference, and FOUC behavior are
+  owned by `lib/theme.tsx` + `index.html`; redesign must not alter that contract.
+- Keep mobile navigation and controls touch-accessible; do not place a fixed
+  navigation rail over content without adding appropriate page inset.
 
 ## Best Practices Summary
 

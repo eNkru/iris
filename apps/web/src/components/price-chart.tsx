@@ -421,7 +421,7 @@ export function PriceChart({
 
   if (data.length === 0) {
     return (
-      <div className="flex flex-col items-center gap-2 py-8 text-sm text-stone-500 dark:text-stone-400">
+      <div className="flex flex-col items-center gap-2 py-8 text-sm text-[var(--text-muted)]">
         <span>{t("chart.empty")}</span>
         <span className="text-xs">{t("chart.emptyHint")}</span>
       </div>
@@ -527,7 +527,7 @@ export function PriceChart({
   return (
     <div>
       <div className="mb-2 flex items-center gap-2">
-        <span className="text-sm font-medium text-stone-700 dark:text-stone-300">
+        <span className="text-sm font-semibold text-[var(--text)]">
           {t("chart.range")}
         </span>
         <SegmentedControl
@@ -787,7 +787,7 @@ export function PriceChart({
           in-plot marker disappears when the low is older than the window, this
           line does not. */}
       {summaryParts.length > 0 ? (
-        <p className="mt-1 text-xs text-stone-500 dark:text-stone-400">
+        <p className="mt-1 text-xs text-[var(--text-muted)]">
           {summaryParts.join(" · ")}
         </p>
       ) : null}

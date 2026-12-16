@@ -14,7 +14,7 @@ export function LanguageToggle() {
 
   if (!mounted) {
     return (
-      <div className="h-8 w-24 rounded-lg border border-stone-200 bg-white shadow-sm dark:border-stone-700 dark:bg-stone-900" />
+      <div className="h-10 w-10 rounded-xl border border-[var(--border-subtle)] bg-[var(--surface)] shadow-sm sm:h-11 sm:w-11" />
     );
   }
 

@@ -45,6 +45,8 @@ vi.mock("../../apps/web/src/lib/i18n", () => ({
   useI18n: () => ({
     t: (key: string, vars?: Record<string, string | number>) => {
       const translations: Record<string, string> = {
+        "home.tracked": "On your list",
+        "productList.summaryShort": "Summary",
         "productList.loading": "Loading products...",
         "productList.loadError": "Failed to load products.",
         "productList.empty": "No products yet",

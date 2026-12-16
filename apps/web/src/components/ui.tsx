@@ -11,13 +11,12 @@ import type {
  * Small Tailwind-styled primitives shared across pages. Kept intentionally
  * dependency-free (no clsx/tailwind-merge) — plain template strings.
  *
- * All color utilities include `dark:` variants so the app follows the
- * class-based dark mode toggled by `lib/theme.tsx`. Primary actions use the
- * cool accent tokens from `globals.css` for a more professional brand feel.
+ * All surfaces and states use the semantic CSS tokens in `index.css`; the
+ * component primitives stay dependency-free and theme-aware.
  */
 
 const focusRing =
-  "focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-[var(--accent-ring)] focus-visible:ring-offset-1 dark:focus-visible:ring-offset-stone-950";
+  "focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-[var(--accent-ring)] focus-visible:ring-offset-2 focus-visible:ring-offset-[var(--page)]";
 
 export function Button({
   className = "",
@@ -25,7 +24,7 @@ export function Button({
 }: ButtonHTMLAttributes<HTMLButtonElement>) {
   return (
     <button
-      className={`inline-flex items-center justify-center gap-2 rounded-lg bg-[var(--accent)] px-4 py-2 text-sm font-medium text-[var(--accent-fg)] shadow-sm transition-colors hover:bg-[var(--accent-hover)] ${focusRing} disabled:cursor-not-allowed disabled:opacity-50 ${className}`}
+      className={`inline-flex min-h-11 items-center justify-center gap-2 rounded-xl bg-[var(--accent)] px-5 py-2.5 text-sm font-semibold text-[var(--accent-fg)] shadow-[0_8px_18px_-10px_var(--accent)] transition-all hover:-translate-y-px hover:bg-[var(--accent-hover)] hover:shadow-md motion-reduce:transform-none motion-reduce:transition-none ${focusRing} disabled:cursor-not-allowed disabled:opacity-50 ${className}`}
       {...props}
     />
   );
@@ -37,7 +36,7 @@ export function ButtonSecondary({
 }: ButtonHTMLAttributes<HTMLButtonElement>) {
   return (
     <button
-      className={`inline-flex items-center justify-center gap-2 rounded-lg border border-stone-200 bg-white px-3 py-1.5 text-sm font-medium text-stone-700 shadow-sm transition-colors hover:bg-stone-50 ${focusRing} disabled:cursor-not-allowed disabled:opacity-50 dark:border-stone-700 dark:bg-stone-900 dark:text-stone-200 dark:hover:bg-stone-800 ${className}`}
+      className={`inline-flex min-h-11 items-center justify-center gap-2 rounded-xl border border-[var(--border-subtle)] bg-[var(--surface)] px-4 py-2 text-sm font-semibold text-[var(--text)] shadow-sm transition-colors hover:border-[var(--accent-ring)] hover:bg-[var(--surface-muted)] ${focusRing} disabled:cursor-not-allowed disabled:opacity-50 ${className}`}
       {...props}
     />
   );
@@ -49,7 +48,7 @@ export function ButtonDanger({
 }: ButtonHTMLAttributes<HTMLButtonElement>) {
   return (
     <button
-      className={`inline-flex items-center justify-center gap-2 rounded-lg border border-red-200 bg-white px-3 py-1.5 text-sm font-medium text-red-700 shadow-sm transition-colors hover:bg-red-50 ${focusRing} disabled:cursor-not-allowed disabled:opacity-50 dark:border-red-900/80 dark:bg-stone-900 dark:text-red-400 dark:hover:bg-red-950 ${className}`}
+      className={`inline-flex min-h-11 items-center justify-center gap-2 rounded-xl border border-[var(--danger-muted)] bg-[var(--surface)] px-4 py-2 text-sm font-semibold text-[var(--danger)] shadow-sm transition-colors hover:bg-[var(--danger-muted)] ${focusRing} disabled:cursor-not-allowed disabled:opacity-50 ${className}`}
       {...props}
     />
   );
@@ -61,7 +60,7 @@ export function Input({
 }: InputHTMLAttributes<HTMLInputElement>) {
   return (
     <input
-      className={`w-full rounded-lg border border-stone-200 bg-white px-3 py-2 text-sm shadow-sm placeholder:text-stone-400 transition-colors focus:border-[var(--accent-ring)] focus:outline-none focus:ring-1 focus:ring-[var(--accent-ring)] dark:border-stone-700 dark:bg-stone-900 dark:text-stone-100 dark:placeholder:text-stone-500 ${className}`}
+      className={`min-h-11 w-full rounded-xl border border-[var(--border-subtle)] bg-[var(--surface)] px-4 py-2.5 text-sm text-[var(--text)] shadow-sm placeholder:text-[var(--text-muted)] transition-colors focus:border-[var(--accent)] focus:outline-none focus:ring-2 focus:ring-[var(--accent-ring)]/35 disabled:cursor-not-allowed disabled:opacity-60 ${className}`}
       {...props}
     />
   );
@@ -73,7 +72,7 @@ export function Label({
 }: LabelHTMLAttributes<HTMLLabelElement>) {
   return (
     <label
-      className={`mb-1.5 block text-sm font-medium text-stone-700 dark:text-stone-300 ${className}`}
+      className={`mb-1.5 block text-sm font-semibold text-[var(--text)] ${className}`}
       {...props}
     />
   );
@@ -89,7 +88,7 @@ export function Card({
 } & Omit<HTMLAttributes<HTMLDivElement>, "className">) {
   return (
     <div
-      className={`rounded-xl border border-stone-200/90 bg-white p-5 shadow-sm dark:border-stone-800 dark:bg-stone-900/80 ${className}`}
+      className={`rounded-2xl border border-[var(--border-subtle)] bg-[var(--surface)] p-5 shadow-[0_12px_34px_-28px_rgba(66,39,24,.36)] sm:p-6 ${className}`}
       {...rest}
     >
       {children}
@@ -99,9 +98,9 @@ export function Card({
 
 export function Spinner({ label }: { label?: string }) {
   return (
-    <div className="flex items-center gap-2 text-sm text-stone-500 dark:text-stone-400">
+    <div className="flex items-center gap-2 text-sm text-[var(--text-muted)]">
       <span
-        className="inline-block h-4 w-4 animate-spin rounded-full border-2 border-stone-200 border-t-[var(--accent)] dark:border-stone-700 dark:border-t-[var(--accent)]"
+        className="inline-block h-4 w-4 animate-spin rounded-full border-2 border-[var(--border-subtle)] border-t-[var(--accent)]"
         aria-hidden
       />
       {label ? <span>{label}</span> : null}
@@ -113,7 +112,7 @@ export function ErrorBox({ message }: { message: string }) {
   return (
     <div
       role="alert"
-      className="rounded-lg border border-red-200 bg-red-50 px-4 py-3 text-sm text-red-700 dark:border-red-900 dark:bg-red-950/60 dark:text-red-300"
+      className="rounded-xl border border-[var(--danger-muted)] bg-[var(--danger-muted)]/55 px-4 py-3 text-sm font-medium text-[var(--danger)]"
     >
       {message}
     </div>
@@ -124,7 +123,7 @@ export function SuccessBox({ message }: { message: string }) {
   return (
     <div
       role="status"
-      className="rounded-lg border border-emerald-200 bg-emerald-50 px-4 py-3 text-sm text-emerald-700 dark:border-emerald-900 dark:bg-emerald-950/60 dark:text-emerald-300"
+      className="rounded-xl border border-[var(--deal)]/20 bg-[var(--deal-muted)] px-4 py-3 text-sm font-medium text-[var(--deal)]"
     >
       {message}
     </div>
@@ -148,18 +147,18 @@ export function Badge({
 }) {
   const tones: Record<NonNullable<typeof tone>, string> = {
     neutral:
-      "bg-stone-100 text-stone-600 dark:bg-stone-800 dark:text-stone-300",
+      "bg-[var(--surface-muted)] text-[var(--text-muted)]",
     success:
-      "bg-emerald-50 text-emerald-700 dark:bg-emerald-950 dark:text-emerald-300",
+      "bg-[var(--deal-muted)] text-[var(--deal)]",
     warning:
-      "bg-amber-50 text-amber-800 dark:bg-amber-950 dark:text-amber-200",
+      "bg-[var(--warning-muted)] text-[var(--warning)]",
     accent:
-      "bg-[var(--accent-muted)] text-[var(--accent-strong)] dark:text-[var(--accent)]",
+      "bg-[var(--accent-muted)] text-[var(--accent-strong)]",
   };
   return (
     <span
       title={title}
-      className={`inline-flex shrink-0 items-center rounded-md px-1.5 py-0.5 text-xs font-medium ${tones[tone]} ${className}`}
+      className={`inline-flex shrink-0 items-center rounded-full px-2.5 py-1 text-xs font-semibold ${tones[tone]} ${className}`}
     >
       {children}
     </span>
@@ -185,11 +184,11 @@ export function PageHeader({
       className={`flex flex-col gap-3 sm:flex-row sm:items-start sm:justify-between ${className}`}
     >
       <div className="min-w-0 space-y-1.5">
-        <h1 className="text-2xl font-semibold tracking-tight text-stone-900 dark:text-stone-50">
+        <h1 className="text-3xl font-bold tracking-tight text-[var(--text)] sm:text-4xl">
           {title}
         </h1>
         {description ? (
-          <div className="max-w-2xl text-sm leading-relaxed text-stone-500 dark:text-stone-400">
+          <div className="max-w-2xl text-sm leading-relaxed text-[var(--text-muted)] sm:text-base">
             {description}
           </div>
         ) : null}
@@ -242,7 +241,7 @@ export function SegmentedControl<T extends string>({
     <div
       role="group"
       aria-label={label}
-      className="inline-flex rounded-lg border border-stone-200 bg-white p-0.5 shadow-sm dark:border-stone-700 dark:bg-stone-900"
+      className="inline-flex rounded-xl border border-[var(--border-subtle)] bg-[var(--surface)] p-1 shadow-sm"
     >
       {options.map((option) => {
         const active = option.value === value;
@@ -253,10 +252,10 @@ export function SegmentedControl<T extends string>({
             aria-pressed={active}
             disabled={disabled}
             onClick={() => onChange(option.value)}
-            className={`rounded-md px-3 py-1 text-sm font-medium transition-colors ${focusRing} ${
+            className={`min-h-11 rounded-lg px-3 py-1.5 text-sm font-semibold transition-colors ${focusRing} ${
               active
                 ? "bg-[var(--accent)] text-[var(--accent-fg)] shadow-sm"
-                : "text-stone-600 hover:text-stone-900 dark:text-stone-400 dark:hover:text-stone-100"
+                : "text-[var(--text-muted)] hover:bg-[var(--surface-muted)] hover:text-[var(--text)]"
             }`}
           >
             {option.label}
