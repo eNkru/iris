@@ -1008,3 +1008,38 @@ Merged Dependabot major upgrades via PRs #90 and #89; resolved lockfile conflict
 ### Next Steps
 
 - No active tasks; pick next backlog item or wait for Dependabot updates (jsdom 31, TypeScript 7, Node types 26 majors remain deferred).
+
+
+## Session 28: Anthropic editorial design refresh
+<!-- trellis-session: v=2 fp=d10e9a4a0d63e003 -->
+
+**Date**: 2026-12-17
+**Task**: Anthropic editorial design refresh
+**Branch**: `feat/anthropic-design-refresh`
+
+### Summary
+
+Implemented the warm editorial frontend redesign, previewed signed-in pages across themes and mobile, and opened PR #91.
+
+### Main Changes
+
+- Archived upstream design analysis with attribution/license and applied its tokens to the Iris frontend; brand mark is monochrome.
+- Updated frontend CSS/component specs and archived the completed task.
+
+### Git Commits
+
+| Hash | Message |
+|------|---------|
+| `a982b7f` | feat(web): refresh UI with editorial design system |
+
+### Testing
+
+- [OK] pnpm -r typecheck; pnpm -r lint; pnpm test (224); pnpm -r build.
+
+### Status
+
+[OK] **Completed**
+
+### Next Steps
+
+- Review and merge PR #91.

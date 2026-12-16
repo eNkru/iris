@@ -8,8 +8,8 @@
 
 <!-- @@@auto:current-status -->
 - **Active File**: `journal-1.md`
-- **Total Sessions**: 27
-- **Last Active**: 2026-12-16
+- **Total Sessions**: 28
+- **Last Active**: 2026-12-17
 <!-- @@@/auto:current-status -->
 
 ---
@@ -19,7 +19,7 @@
 <!-- @@@auto:active-documents -->
 | File | Lines | Status |
 |------|-------|--------|
-| `journal-1.md` | ~1010 | Active |
+| `journal-1.md` | ~1045 | Active |
 <!-- @@@/auto:active-documents -->
 
 ---
@@ -29,6 +29,7 @@
 <!-- @@@auto:session-history -->
 | # | Date | Title | Commits | Branch |
 |---|------|-------|---------|--------|
+| 28 | 2026-12-17 | Anthropic editorial design refresh | `a982b7f` | `feat/anthropic-design-refresh` |
 | 27 | 2026-12-16 | Upgrade majors: better-sqlite3 13 and vitest 5 + jest-dom 8 | `afc31b0`, `844f639`, `d979c41`, `2d57cf2` | `main` |
 | 26 | 2026-12-16 | Close maintenance backlog after Dependabot merges | `241d52b` | `main` |
 | 25 | 2026-12-16 | Add Argus acceptance preflight and docs | `f4f3bd5` | `main` |
