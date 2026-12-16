@@ -860,3 +860,38 @@ Added scripts/docker-smoke.sh to verify container boot, migration, healthcheck, 
 ### Next Steps
 
 - Pick the next maintenance child task (dependabot security fixes or Argus acceptance workflow).
+
+
+## Session 24: Enable Dependabot security updates
+<!-- trellis-session: v=2 fp=58459a82fe1dfc24 -->
+
+**Date**: 2026-12-16
+**Task**: Enable Dependabot security updates
+**Branch**: `main`
+
+### Summary
+
+Enabled GitHub automated security fixes and documented the Dependabot governance split between repository settings and dependabot.yml. Dependabot opened PR #82 for the existing semver advisory. PR #83 merged and the task was archived.
+
+### Main Changes
+
+- Enabled repos/eNkru/iris automated-security-fixes (enabled=true, paused=false).
+- Documented both Dependabot controls, verification/rollback commands and the known semver alert.
+
+### Git Commits
+
+| Hash | Message |
+|------|---------|
+| `5be2b5d` | docs(deps): enable Dependabot security updates and document governance |
+
+### Testing
+
+- [OK] GET automated-security-fixes enabled=true; typecheck, lint, 218 tests pass; no lockfile changes.
+
+### Status
+
+[OK] **Completed**
+
+### Next Steps
+
+- Start the last maintenance child task: argus-acceptance-test-workflow.
