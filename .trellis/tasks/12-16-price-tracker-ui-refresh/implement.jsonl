@@ -1,0 +1,6 @@
+{"file":".trellis/spec/frontend/index.md","reason":"Frontend stack, app route/component boundaries, design-system documentation index and frontend architecture."}
+{"file":".trellis/spec/frontend/components.md","reason":"Shared component conventions, semantics, and chart-specific price-history contracts that must remain intact during redesign."}
+{"file":".trellis/spec/frontend/css-layout.md","reason":"Responsive layout, touch-target, spacing and cross-environment visual checks."}
+{"file":".trellis/spec/frontend/quality.md","reason":"Accessibility, reduced-motion, testing and frontend quality/validation checklist."}
+{"file":".trellis/spec/frontend/state-management.md","reason":"Theme, language and URL-backed state constraints; visual redesign must preserve these behaviors."}
+{"file":".trellis/spec/shared/code-quality.md","reason":"Cross-project TypeScript, quality checks and platform-independent coding requirements."}

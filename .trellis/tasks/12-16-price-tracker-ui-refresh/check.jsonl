@@ -1,0 +1,6 @@
+{"file":".trellis/spec/frontend/index.md","reason":"Confirm the redesign stays within this Vite SPA architecture and follows the current frontend guidelines index."}
+{"file":".trellis/spec/frontend/components.md","reason":"Review reusable component, chart, accessibility and semantic behavior for regressions."}
+{"file":".trellis/spec/frontend/css-layout.md","reason":"Check responsive behavior, touch targets, visual layout and cross-environment requirements."}
+{"file":".trellis/spec/frontend/quality.md","reason":"Audit keyboard/focus, contrast, reduced motion, tests and frontend verification requirements."}
+{"file":".trellis/spec/frontend/state-management.md","reason":"Verify that persisted theme/language and URL-backed chart state are preserved."}
+{"file":".trellis/spec/shared/code-quality.md","reason":"Apply shared code-quality and validation expectations."}
