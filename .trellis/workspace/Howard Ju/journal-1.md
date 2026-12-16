@@ -824,3 +824,39 @@ Aligned the pnpm workspace esbuild override and lockfile to ^0.28.2, rebuilt ser
 ### Next Steps
 
 - Address CRLF line endings in docker-entrypoint.sh so container can boot; separately evaluate existing semver audit advisory.
+
+
+## Session 23: Add Docker runtime smoke test
+<!-- trellis-session: v=2 fp=7f59b458afaae1de -->
+
+**Date**: 2026-12-16
+**Task**: Add Docker runtime smoke test
+**Branch**: `main`
+
+### Summary
+
+Added scripts/docker-smoke.sh to verify container boot, migration, healthcheck, SPA assets, non-root user and restart idempotency; fixed the CRLF entrypoint bug on Windows checkouts via .gitattributes and Dockerfile normalization; documented the smoke flow. PR #81 merged and the task was archived.
+
+### Main Changes
+
+- Added scripts/docker-smoke.sh with cleanup, --build/--keep/--dry-run flags and throwaway smoke env.
+- Pinned *.sh to LF in .gitattributes; Dockerfile strips CR from the entrypoint before chmod.
+- Documented the runtime smoke flow in docs/qnap-deployment.md and the deployment spec.
+
+### Git Commits
+
+| Hash | Message |
+|------|---------|
+| `17eec49` | test(docker): add container runtime smoke script and LF-safe entrypoint |
+
+### Testing
+
+- [OK] sh scripts/docker-smoke.sh --image iris:2.0.0 --build (WSL) PASS; typecheck, lint, 218 tests, build pass; audit shows only pre-existing moderate semver advisory.
+
+### Status
+
+[OK] **Completed**
+
+### Next Steps
+
+- Pick the next maintenance child task (dependabot security fixes or Argus acceptance workflow).
