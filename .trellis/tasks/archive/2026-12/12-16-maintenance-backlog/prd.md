@@ -26,11 +26,11 @@
 
 ## 父任务验收标准
 
-- [ ] 四个子任务均有明确的需求、验收标准和验证命令。
-- [ ] 子任务完成后，`pnpm -r typecheck`、`pnpm -r lint`、`pnpm test`、`pnpm -r build` 和 `pnpm audit` 仍通过。
-- [ ] 若启用了新的 CI job、GitHub 设置或 Docker smoke 流程，均有明确的 secret、外部服务和失败行为说明。
-- [ ] 不新增明文 secrets，不改变默认开发环境必须依赖 Argus 的行为。
-- [ ] 完成的子任务归档前，更新相关 Trellis spec 或文档，避免同一问题重复出现。
+- [x] 四个子任务均有明确的需求、验收标准和验证命令。
+- [x] 子任务完成后，`pnpm -r typecheck`、`pnpm -r lint`、`pnpm test`、`pnpm -r build` 和 `pnpm audit` 仍通过。
+- [x] 若启用了新的 CI job、GitHub 设置或 Docker smoke 流程，均有明确的 secret、外部服务和失败行为说明。
+- [x] 不新增明文 secrets，不改变默认开发环境必须依赖 Argus 的行为。
+- [x] 完成的子任务归档前，更新相关 Trellis spec 或文档，避免同一问题重复出现。
 
 ## 非目标
 
