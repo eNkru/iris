@@ -1043,3 +1043,38 @@ Implemented the warm editorial frontend redesign, previewed signed-in pages acro
 ### Next Steps
 
 - Review and merge PR #91.
+
+
+## Session 29: Bundle local fonts for consistent typography
+<!-- trellis-session: v=2 fp=58e32d7845c03d91 -->
+
+**Date**: 2026-12-17
+**Task**: Bundle local fonts for consistent typography
+**Branch**: `feat/bundled-local-fonts`
+
+### Summary
+
+Bundled local variable WOFF2 fonts for Inter, Source Serif 4, and JetBrains Mono, updated SVG chart typography and frontend specs, verified tests/build and opened PR #92.
+
+### Main Changes
+
+- Added three locally served fonts with SIL OFL notices and attribution; the design utility roles now load identical faces across devices.
+- Opened PR #92 for review; did not rebuild/export the NAS image.
+
+### Git Commits
+
+| Hash | Message |
+|------|---------|
+| `ad62b0c` | fix(web): bundle fonts for consistent typography |
+
+### Testing
+
+- [OK] pnpm -r typecheck; pnpm -r lint; pnpm test (224); pnpm --filter @iris/web build; verified dist/fonts files and live font loading.
+
+### Status
+
+[OK] **Completed**
+
+### Next Steps
+
+- Review PR #92, then rebuild/export the NAS image separately if desired.
