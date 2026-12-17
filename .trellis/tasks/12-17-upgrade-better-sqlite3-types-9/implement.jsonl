@@ -1,0 +1,1 @@
+{"file": ".trellis/spec/shared/dependencies.md", "reason": "Keep runtime better-sqlite3 version separate from development type package"}
