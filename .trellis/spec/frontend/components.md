@@ -324,8 +324,10 @@ CSS variables declared in `apps/web/src/index.css`. Keep page surfaces on warm
 ivory/oat, primary actions ink-filled, and use hairline borders instead of
 shadows. Use `font-serif` for reading-oriented copy and prices, `font-mono`
 uppercase for metadata, and keep the brand mark on `currentColor` so it follows
-the active ink/ivory theme. Fonts must remain local-only (system fallbacks are
-required; no remote font imports).
+the active ink/ivory theme. `apps/web/public/fonts/` provides the bundled Inter,
+Source Serif 4, and JetBrains Mono variable WOFF2 faces for consistent typography
+across deployment platforms. Keep their SIL OFL notices and do not add remote
+font requests.
 
 When restyling lists or settings sections, prefer ruled rows (`border-t`,
 `divide-y`) over nested cards. Keep image thumbnails at 4px radius, cards at or

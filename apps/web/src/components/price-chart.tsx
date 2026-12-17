@@ -547,6 +547,7 @@ export function PriceChart({
         <svg
           width="100%"
           height={CHART_HEIGHT}
+          fontFamily="var(--font-sans)"
           onMouseMove={handleMouseMove}
           onMouseLeave={() => setHovered(null)}
         >

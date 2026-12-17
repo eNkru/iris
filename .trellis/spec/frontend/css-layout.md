@@ -394,9 +394,12 @@ Rules:
 - Keep utility status shades (`text-red-*`, `text-amber-*`, `text-emerald-*`)
   semantically distinct. Prefer `--warning` / `--danger` when coloring a full
   shared component; never repurpose a warning as a deal color.
-- Use the local-only font stacks (`--font-sans`, `--font-serif`, `--font-mono`)
-  declared in `@theme`; do not add external font requests because CSP permits
-  fonts from `'self'` only.
+- `apps/web/public/fonts/` bundles the Inter, Source Serif 4, and JetBrains Mono
+  variable WOFF2 faces under `Iris Sans`, `Iris Serif`, and `Iris Mono`, loaded by
+  local `@font-face` declarations in `index.css`. Keep all three font roles local
+  and retain their SIL OFL notices; do not add external font requests because
+  CSP permits fonts from `'self'` only. SVG chart labels inherit
+  `fontFamily="var(--font-sans)"` from the root `<svg>` so they match the UI.
 - The brand mark uses `currentColor` and follows the ink/ivory theme; the favicon
   remains a static SVG asset. Theme changes must not rewrite that contract.
 - Theme persistence, the `.dark` class, system preference, and FOUC behavior are
