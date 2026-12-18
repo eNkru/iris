@@ -21,7 +21,7 @@
     "@iris/database": "workspace:*",
     "@iris/utils": "workspace:*",
     "drizzle-orm": "^0.45.4",
-    "p-limit": "^6.0.0",
+    "p-limit": "^7.3.3",
     "zod": "^4.6.7"
   },
   "devDependencies": {

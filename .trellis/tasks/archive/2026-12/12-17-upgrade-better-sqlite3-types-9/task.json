@@ -1,0 +1,28 @@
+{
+  "id": "upgrade-better-sqlite3-types-9",
+  "name": "upgrade-better-sqlite3-types-9",
+  "title": "Upgrade better-sqlite3 types to 9",
+  "description": "Upgrade @types/better-sqlite3 from 7 to 9 and verify database build and type safety.",
+  "status": "completed",
+  "dev_type": null,
+  "scope": null,
+  "package": null,
+  "priority": "P2",
+  "creator": "Howard Ju",
+  "assignee": "Howard Ju",
+  "createdAt": "2026-12-17",
+  "completedAt": "2026-12-17",
+  "branch": "chore/upgrade-better-sqlite3-types-9",
+  "base_branch": "main",
+  "worktree_path": null,
+  "commit": null,
+  "pr_url": null,
+  "subtasks": [],
+  "children": [],
+  "parent": "12-17-remaining-major-dependencies",
+  "relatedFiles": [],
+  "notes": "",
+  "meta": {
+    "pr_url": "https://github.com/eNkru/iris/pull/96"
+  }
+}
