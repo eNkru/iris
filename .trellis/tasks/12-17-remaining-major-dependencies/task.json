@@ -27,6 +27,6 @@
   ],
   "parent": null,
   "relatedFiles": [],
-  "notes": "",
+  "notes": "2026-12-18 integration complete. All three implemented children merged into main: #96 @types/better-sqlite3 9 (4798522, 12-17), #94 p-limit 7 (00701d1), #95 @types/node 26 (e70b92f). #95 needed a main sync (6066cfd) because packages/database/package.json conflicted after #94 landed: kept @types/better-sqlite3 ^9.6.0 from main AND @types/node ^26.6.12 from the branch, then regenerated pnpm-lock.yaml via `pnpm install --lockfile-only` instead of hand-merging hunks. Post-merge gates on main all pass: frozen-lockfile install, typecheck, lint, 224/224 tests, build, prod audit clean. Lockfile resolves @types/node@26.6.12 + @types/better-sqlite3@9.6.0 + p-limit@7.3.3; engines.node unchanged at >=22.22.0. Still blocked: TypeScript 7 (typescript-eslint peer <6.1.0) and jsdom 31 (needs Node >=22.22.2).",
   "meta": {}
 }
