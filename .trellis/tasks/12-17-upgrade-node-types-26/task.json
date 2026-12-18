@@ -1,0 +1,28 @@
+{
+  "id": "upgrade-node-types-26",
+  "name": "upgrade-node-types-26",
+  "title": "Upgrade Node.js type definitions to 26",
+  "description": "Upgrade workspace @types/node from 22 to 26 and verify compilation compatibility.",
+  "status": "in_progress",
+  "dev_type": null,
+  "scope": null,
+  "package": null,
+  "priority": "P2",
+  "creator": "Howard Ju",
+  "assignee": "Howard Ju",
+  "createdAt": "2026-12-17",
+  "completedAt": null,
+  "branch": "chore/upgrade-node-types-26",
+  "base_branch": "main",
+  "worktree_path": null,
+  "commit": null,
+  "pr_url": null,
+  "subtasks": [],
+  "children": [],
+  "parent": "12-17-remaining-major-dependencies",
+  "relatedFiles": [],
+  "notes": "",
+  "meta": {
+    "pr_url": "https://github.com/eNkru/iris/pull/95"
+  }
+}
