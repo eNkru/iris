@@ -1,0 +1,1 @@
+{"file": ".trellis/spec/shared/dependencies.md", "reason": "Compiler upgrades must pass package version policy and all workspace gates"}

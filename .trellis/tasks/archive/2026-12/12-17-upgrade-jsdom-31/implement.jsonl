@@ -1,0 +1,1 @@
+{"file": ".trellis/spec/shared/dependencies.md", "reason": "Keep jsdom test environment isolated and update lockfile following policy"}

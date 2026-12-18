@@ -1,0 +1,29 @@
+{
+  "id": "upgrade-jsdom-31",
+  "name": "upgrade-jsdom-31",
+  "title": "Upgrade jsdom to 31",
+  "description": "Upgrade the component-test jsdom environment from 30 to 31 and verify test compatibility.",
+  "status": "completed",
+  "dev_type": null,
+  "scope": null,
+  "package": null,
+  "priority": "P2",
+  "creator": "Howard Ju",
+  "assignee": "Howard Ju",
+  "createdAt": "2026-12-17",
+  "completedAt": "2026-12-18",
+  "branch": "chore/upgrade-jsdom-31",
+  "base_branch": "main",
+  "worktree_path": null,
+  "commit": null,
+  "pr_url": null,
+  "subtasks": [],
+  "children": [],
+  "parent": "12-17-remaining-major-dependencies",
+  "relatedFiles": [],
+  "notes": "Investigation completed; upgrade remains blocked. jsdom@31.3.0 requires Node ^22.22.2, ^24.15.0, or >=26, exceeding the current engines.node >=22.22.0 contract. Do not raise the runtime floor implicitly.",
+  "meta": {
+    "status": "blocked",
+    "notes": "Blocked: jsdom@31.3.0 engine requires Node ^22.22.2, ^24.15.0, or >=26; project engine is >=22.22.0. No runtime engine change made."
+  }
+}

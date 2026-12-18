@@ -1,0 +1,1 @@
+{"file": ".trellis/spec/shared/code-quality.md", "reason": "Do not weaken strict type safety to accommodate unsupported compiler tooling"}

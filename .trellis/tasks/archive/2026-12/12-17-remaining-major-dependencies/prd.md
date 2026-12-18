@@ -13,11 +13,11 @@ Upgrade remaining major dependencies in separate, independently reviewable child
 
 ## Planned Children and Current Outcomes
 
-- TypeScript 5.9.3 → 7.0.2: **blocked**. Current `typescript-eslint@8.76.0` peer range is `>=4.8.4 <6.1.0`; do not upgrade until compatible tooling is available.
-- jsdom 30.0.1 → 31.3.0: **blocked**. jsdom 31.3.0 requires Node `^22.22.2 || ^24.15.0 || >=26`, while the project promises Node `>=22.22.0`. Do not change the runtime floor without explicit review.
-- `p-limit` 6.2.0 → 7.3.3: **merged** via PR #94 (`00701d1`). Node engine `>=20` is compatible with the project floor.
-- `@types/node` 22.20.1 → 26.6.12: **merged** via PR #95 (`e70b92f`). Runtime engine stays `>=22.22.0`.
-- `@types/better-sqlite3` 7.6.13 → 9.6.0: **merged** via PR #96 (`4798522`). Runtime better-sqlite3 remains 13.2.x.
+- TypeScript 5.9.3 → 7.0.2: **blocked; investigation archived** in `.trellis/tasks/archive/2026-12/12-17-upgrade-typescript-7/`. Current `typescript-eslint@8.76.0` peer range is `>=4.8.4 <6.1.0`; revisit when compatible tooling is available.
+- jsdom 30.0.1 → 31.3.0: **blocked; investigation archived** in `.trellis/tasks/archive/2026-12/12-17-upgrade-jsdom-31/`. jsdom 31.3.0 requires Node `^22.22.2 || ^24.15.0 || >=26`, while the project promises Node `>=22.22.0`. Do not change the runtime floor without explicit review.
+- `p-limit` 6.2.0 → 7.3.3: **merged** via PR #94 (`00701d1`); child record archived at `.trellis/tasks/archive/2026-12/12-17-upgrade-p-limit-7/`. Node engine `>=20` is compatible with the project floor.
+- `@types/node` 22.20.1 → 26.6.12: **merged** via PR #95 (`e70b92f`); child record archived at `.trellis/tasks/archive/2026-12/12-17-upgrade-node-types-26/`. Runtime engine stays `>=22.22.0`.
+- `@types/better-sqlite3` 7.6.13 → 9.6.0: **merged** via PR #96 (`4798522`); child record archived at `.trellis/tasks/archive/2026-12/12-17-upgrade-better-sqlite3-types-9/`. Runtime better-sqlite3 remains 13.2.x.
 
 ## Acceptance Criteria
 
@@ -27,8 +27,8 @@ Upgrade remaining major dependencies in separate, independently reviewable child
 
 ## Integration Verification (2026-12-18)
 
-All three implemented children are merged into `main`. Post-merge gates on
-`main` at `e70b92f`:
+All three implemented children are merged into `main`. Post-merge gates were
+run on `main` after PR #95 (`e70b92f`) and are recorded in the parent task notes:
 
 | Gate | Result |
 | --- | --- |

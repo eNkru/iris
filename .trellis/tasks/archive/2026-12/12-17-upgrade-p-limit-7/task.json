@@ -1,0 +1,28 @@
+{
+  "id": "upgrade-p-limit-7",
+  "name": "upgrade-p-limit-7",
+  "title": "Upgrade p-limit to 7",
+  "description": "Upgrade p-limit from 6 to 7 and verify concurrency integration compatibility.",
+  "status": "completed",
+  "dev_type": null,
+  "scope": null,
+  "package": null,
+  "priority": "P2",
+  "creator": "Howard Ju",
+  "assignee": "Howard Ju",
+  "createdAt": "2026-12-17",
+  "completedAt": "2026-12-17",
+  "branch": "chore/upgrade-p-limit-7",
+  "base_branch": "main",
+  "worktree_path": null,
+  "commit": null,
+  "pr_url": null,
+  "subtasks": [],
+  "children": [],
+  "parent": "12-17-remaining-major-dependencies",
+  "relatedFiles": [],
+  "notes": "",
+  "meta": {
+    "pr_url": "https://github.com/eNkru/iris/pull/94"
+  }
+}

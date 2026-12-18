@@ -3,7 +3,7 @@
   "name": "upgrade-node-types-26",
   "title": "Upgrade Node.js type definitions to 26",
   "description": "Upgrade workspace @types/node from 22 to 26 and verify compilation compatibility.",
-  "status": "in_progress",
+  "status": "completed",
   "dev_type": null,
   "scope": null,
   "package": null,
@@ -11,7 +11,7 @@
   "creator": "Howard Ju",
   "assignee": "Howard Ju",
   "createdAt": "2026-12-17",
-  "completedAt": null,
+  "completedAt": "2026-12-18",
   "branch": "chore/upgrade-node-types-26",
   "base_branch": "main",
   "worktree_path": null,
@@ -21,7 +21,7 @@
   "children": [],
   "parent": "12-17-remaining-major-dependencies",
   "relatedFiles": [],
-  "notes": "",
+  "notes": "PR #95 merged as e70b92f on 2026-12-18. After merge, synced main and resolved conflicts: preserved @types/better-sqlite3 ^9.6.0 and @types/node ^26.6.12 in packages/database/package.json; regenerated pnpm-lock.yaml from manifests. Local checks and CI passed.",
   "meta": {
     "pr_url": "https://github.com/eNkru/iris/pull/95"
   }

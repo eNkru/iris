@@ -1,0 +1,30 @@
+{
+  "id": "upgrade-typescript-7",
+  "name": "upgrade-typescript-7",
+  "title": "Upgrade TypeScript to 7",
+  "description": "Upgrade the workspace TypeScript compiler from 5.9 to 7 and verify project compatibility.",
+  "status": "completed",
+  "dev_type": null,
+  "scope": null,
+  "package": null,
+  "priority": "P2",
+  "creator": "Howard Ju",
+  "assignee": "Howard Ju",
+  "createdAt": "2026-12-17",
+  "completedAt": "2026-12-17",
+  "branch": "chore/upgrade-typescript-7",
+  "base_branch": "main",
+  "worktree_path": null,
+  "commit": null,
+  "pr_url": null,
+  "subtasks": [],
+  "children": [],
+  "parent": "12-17-remaining-major-dependencies",
+  "relatedFiles": [],
+  "notes": "",
+  "meta": {
+    "status": "blocked",
+    "notes": "Blocked: typescript-eslint@8.76.0 peer range is TypeScript >=4.8.4 <6.1.0; do not change compiler until compatible stable lint tooling is published.",
+    "pr_url": ""
+  }
+}
