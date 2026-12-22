@@ -115,7 +115,7 @@ export function ProductDetailPage() {
                   <img
                     src={`/api/images/${product.id}`}
                     alt={product.name ?? product.url}
-                    className="h-24 w-24 shrink-0 rounded-[4px] border border-[var(--border-subtle)] bg-[var(--surface-muted)] object-cover sm:h-32 sm:w-32"
+                    className="h-24 w-24 shrink-0 rounded-[4px] border border-[var(--border-subtle)] bg-[var(--surface-muted)] p-1.5 object-contain sm:h-32 sm:w-32"
                   />
                 ) : (
                   <div className="grid h-24 w-24 shrink-0 place-items-center rounded-[4px] border border-[var(--border-subtle)] bg-[var(--surface-muted)] text-[var(--text-muted)] sm:h-32 sm:w-32" aria-hidden="true">
