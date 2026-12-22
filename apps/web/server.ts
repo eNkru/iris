@@ -166,6 +166,7 @@ app.get("/api/images/:id", async (c) => {
     png: "image/png",
     gif: "image/gif",
     webp: "image/webp",
+    avif: "image/avif",
   };
   const contentType = contentTypes[ext];
   if (!contentType) {
