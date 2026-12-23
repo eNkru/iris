@@ -153,7 +153,7 @@
 |---------|---------|-------------|
 | vitest | ^5.1.x | Unit/component/acceptance test runner (paired with @testing-library/jest-dom 8) |
 | @testing-library/jest-dom | ^8.0.x | DOM matchers for vitest 5+ only |
-| jsdom | ^30.x | Component test DOM environment |
+| jsdom | ^31.x | Component test DOM environment (requires `engines.node >=22.22.2`) |
 | @playwright/test | ^1.x | E2E testing (not currently wired) |
 
 ---
