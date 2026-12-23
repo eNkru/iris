@@ -4,7 +4,7 @@
   "private": true,
   "packageManager": "pnpm@11.29.1",
   "engines": {
-    "node": ">=22.22.0"
+    "node": ">=22.22.2"
   },
   "scripts": {
     "dev": "pnpm --filter @iris/web dev",
