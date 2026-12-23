@@ -17,10 +17,10 @@
     "lint": "eslint ."
   },
   "dependencies": {
-    "@better-auth/drizzle-adapter": "^1.7.30",
+    "@better-auth/drizzle-adapter": "^1.7.31",
     "@iris/database": "workspace:*",
     "@iris/utils": "workspace:*",
-    "better-auth": "^1.7.30",
+    "better-auth": "^1.7.31",
     "drizzle-orm": "^0.45.4",
     "nodemailer": "^10.6.7",
     "react": "^19.3.1"

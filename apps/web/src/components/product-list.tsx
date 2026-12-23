@@ -268,7 +268,7 @@ export function ProductList() {
                   <img
                     src={`/api/images/${product.id}`}
                     alt={product.name ?? product.url}
-                    className="h-16 w-16 shrink-0 overflow-hidden rounded-[4px] border border-[var(--border-subtle)] bg-[var(--surface-muted)] object-cover sm:h-24 sm:w-24"
+                    className="h-16 w-16 shrink-0 overflow-hidden rounded-[4px] border border-[var(--border-subtle)] bg-[var(--image-surface)] object-contain mix-blend-multiply dark:mix-blend-normal sm:h-24 sm:w-24"
                     loading="lazy"
                   />
                 </button>
